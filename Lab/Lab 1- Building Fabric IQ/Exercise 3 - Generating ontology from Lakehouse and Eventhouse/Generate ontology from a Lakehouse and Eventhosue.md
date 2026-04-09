@@ -1,6 +1,6 @@
-# Exercise 5: 🧩 Generating an Ontology from a Semantic Model
+# Exercise 3: 🧩 Generating an Ontology from Lakehouse and Eventhouse
 
-In this section, you will build an **Ontology** from the previously created **Semantic Model** to map datasets into governed entities and relationships. This forms the foundation for **Data Agents** and enables context-aware analytics across the enterprise.
+In this section, you will build an **Ontology** from the previously created **Lakehouse** and **Eventhouse** with binded attributes to map datasets into governed entities and relationships. This forms the foundation for **Data Agents** and enables context-aware analytics across the enterprise.
 
 **Ontology IQ** introduces a business-centric semantic layer that defines entities, relationships, and contextual meaning — enabling intuitive data discovery and accurate natural language insights.
 This marks a breakthrough moment in transitioning from structured data to business-understandable intelligence.
@@ -18,106 +18,95 @@ This marks a breakthrough moment in transitioning from structured data to busine
 - AI-ready business language layer enabled for Data Agents
 
 
-## Task 5.1: Generate ontology from a semantic model
+## Task 3.1: Generate ontology from package
+#### Step 1: Import notebook 
+1. Navigate to your **Fabric workspace**.
 
-1. Navigate to your Fabric Workspace from the left panel, click on the **Filter** option at the top right, select **Semantic model** under Type, and from the filtered list locate and click on the semantic model that was created in previous Excercise (e.g., **FabricIQ_SM**) to open it.
+2. On the workspace homepage, click on the **Import** option.
 
-      ![SMnavigation](../../media/SMnavigation.png)
+3. From the available options, select **Notebook**. 
 
-2. Click on **Generate Ontology** icon at top right menu.
+4. Choose **From this computer** as the source.
 
-    ![Step 11 Image](../../media/SelectOntology.png)
+    ![Notebookimport](../../media/Notebookimport.png) 
 
-3. Select your Fabric **Workspace** and provide the Ontology **Name** field and then click on **Create** button.
+5. Click on **Upload** to import the notebook.
 
-    ![Step 11 Image](../../media/GenerateOntology.png)
+    ![UploadNotebook](../../media/UploadNotebook.png) 
 
-4. In Ontology page, we can see all the entities published. Click on **inventory** entity type.
+6. Redirect to appropriate folder structure and select notebook **Create Ontology from Package** to upload.
 
-    ![Step 11 Image](../../media/Entity.png)
+7. After upload, notebook will be listed in the workspace area.
 
-## Task 5.2: Additional attributes (stream data) to enrich the ontology's capabilities
-1. In the **Entity type configuration** pane, click on **Bindings** and Click on **Add data to entity type**.
+    ![OntologyNotebook](../../media/OntologyNotebook.png)
 
-    ![Step 11 Image](../../media/EntityTypeConfig.png)
+#### Step 2: Execute notebook
+1. Click **Create Ontology from Package** notebook from the list.
 
-2. Click on **Retail_EventHouse** Eventhouse and click on **Connect**.
+2. Notebook will open in a different tab without binding with any datastore(Lakehouse)
 
-    ![Step 11 Image](../../media/EventhouseSelection.png)
+    ![NotebookwithoutLakehouse](../../media/NotebookwithoutLakehouse.png) 
 
-3. Select **inventory** table and click on **Next** button.
+3. Click **Add data items** and select **From OneLake catalog** to open OneLake ares.
 
-    ![Step 11 Image](../../media/RTITable1.png)
+    ![ChooseOneLake](../../media/ChooseOneLake.png) 
 
-4. Select **EventProcessedUtctime** for **Source data timestamp column** field, select Static and Timeseries columns and then click on **Save** button.
+4. Select above created Lakehosue and click **Add** to include in the notebook execution.
 
-    ![Step 11 Image](../../media/RTITableMapping1.png)
+    ![LakehouseSelection](../../media/LakehouseSelection.png) 
 
-5. Verify the Properties.
+5. Now, selected **Lakehouse** will be binded with Notebook.
 
-    ![Step 11 Image](../../media/PropertyVerify1.png)
+    ![BindLakehouse](../../media/BindLakehouse.png) 
 
-6. Repeat above steps if you want to bind other real time data to any entity.
+    >Now, we are good to run this notebook.
 
-    ![AllProperty1](../../media/Allproperty1.png)
+6. For the notebook configuration, please move to 2nd cell(Out of two cells) and replace the value for 
+    ![Configuration](../../media/Configuration.png) 
 
-## Task 5.3: Validate the attribute binding and key attributes for establishing ontology relationships
-1. Check the different entity types and verify the key. If no key exists, click **Add entity type key**, 
+    - ontology_item_name: `Provide Ontology Name(Unique)`
+    - binding_lakehouse_name: `Lakehouse name created in last exercise`
+    - binding_eventhouse_name: `Eventhouse name created in last exercise`
+    - binding_eventhouse_cluster_uri: `Query URI copied from last exercise`
+    - binding_eventhouse_database_name: `Database name from Eventhouse`
 
-    ![EntityTypekey](../../media/EntityTypekey.png)
+7. After configuration, click **Run all** button at top banner and execute entire notebook cell by cell.
+    - First cell will install .wlh file to execute all refrerenced files.
+    - Second cell will execute ontology package to create **Ontology**
 
-2. Select the key column, and then click **Save**.
+8. Below is the response from successful run
 
-    | Entity        | Key                      |
-    |---------------|--------------------------|
-    | feedback      | feedbackid               |
-    | shiftschedule | ShiftID                  |
-    | thermostat   | DeviceId                 |
-    | Store         | StoreId                 |
-    | webtraffic    | SessionID                |
-    | onlinesales   | TransactionID            |
-    | product       | productID                |
-    | offlinesales  | TransactionID            |
-    | inventory     | ProductID                |
-    | campaigns     | ProductID                |
-    | storemanager  | CombinedID               |
-    | customer      | customerID               |
-    | clickstream   | SessionID                |
+    ![SuccessRun](../../media/SuccessRun.png) 
 
-3. After adding keys for all entities, validate the relationships between them.Click on any **entity** in the graph view. You will notice that **relationships are automatically created** between related entities. Click on any **relationship line/name** in the graph (for example, **campaigndata_has_product**).  
+9. Navigate to the workspace area to see the new Ontology created.
 
-4. Once selected, the **Relationship configuration** panel will open on the right side, where you can View the **Source entity** and View the **Target entity** and  Understand how the entities are connected (join columns)
-     
-     For example, if the relationship name is **campaigns_has_product**:
-      - **Source** → campaigns  
-      - **Target** → product  
+    ![OntologyCreated](../../media/OntologyCreated.png) 
 
-    Verify that all relationships are correctly mapped based on the entity names and data.
+10. Click **Ontology**. It will redirect to a different page to see its details.
 
-      ![Rel Config](../../media/RelationshipConfiguration1.png)
+    ![OntologyArea](../../media/OntologyArea.png) 
+    > 
+    - Left area will hold all the entities binded from Lakehouse and Eventhouse
+    - Middle area wll provide relational view of each selected entity.
+    - Right area will show its properties and binding details.
 
-5. If a relationship is not created automatically, select the required **entity** from the Entity Types list, then click on **Add relationship** from the top menu. In the dialog box, enter a **relationship name**, select the appropriate **Source entity type** and **Target entity type**, and then click on **Add relationship type** to create the relationship.
+## Task 3.2: Ontology Validation
+1. To validate each entities and its detials, please select any. In below case, I have selected Product.
 
-     ![Relationcnfgr2](../../media/relationcnfgr2.png)
+2. Product entity build relationship with "OrderLine", "Shipment", "Region", "Customer", and "Return"
 
-6. In the Relationship configuration panel, select the appropriate **Workspace**, **Lakehouse**, and **Table**, then map the **Source column (CustomerID)** to the corresponding **Target entity key column (CustomerID)**, ensuring both sides are correctly linked, and finally click on **Create** to establish the relationship.
+    ![ProductEntity](../../media/ProductEntity.png) 
 
-    ![Relationshipcnfg3](../../media/relationshipcnfg3.png)
+3. Click **Entity type overview** from top banner to see the graph views
 
-7. Repeat above two steps for each and every entity to create proper relationship.
+    ![GraphView](../../media/GraphView.png) 
 
-8. Click on any entity type.
+4. Click **Properties** from right side configuration area to see all attributes details binded from Lakehosue(Static) and Eventhouse(Timeseries)
 
-    ![Entity](../../media/Entity.png)
+    ![PropertiesView](../../media/PropertiesView.png) 
 
-9. Click on "Entity type overview".
+5. Click **Bindings** to validate both statis and timeseries data binding.
 
-    ![Step 11 Image](../../media/EntityType.png)
+    ![BindingView](../../media/BindingView.png) 
 
-10. Click on **Last 30 days - Automatic - Average** and select **Time range** as **Last 24 hours** and then click on **Apply**.
-
-    ![Step 11 Image](../../media/TimeRange.png)
-
-11. Now Ontology IQ is ready for all the entities for business usage. We can click any entity to check its overview. Below I have select **Product**
-
-    ![Step 11 Image](../../media/EntityOverview.png)
+    > Please validate attribute details which were provision for static and timeseries.

@@ -130,15 +130,11 @@ To address this need, EVA enhances the data model with:
 
     ![UploadNotebook](../../media/UploadNotebook.png) 
 
-6. Redirect to appropriate folder structure and select both notebooks to upload.
+6. Redirect to appropriate folder structure and select notebook **Generate Ontology Data** to upload.
 
-7. After upload, both notebook will be listed in the workspace area.
+7. After upload, notebook will be listed in the workspace area.
 
     ![NotebookList](../../media/NotebookList.png) 
-
-    >**Note:** Notebooks are:
-    > - Generate Ontology Data 
-    > - Create Ontology from Package
 
 #### Step 2: Execute notebook
 1. Click **Generate Ontology Data** notebook from the list.

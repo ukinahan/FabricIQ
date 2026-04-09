@@ -1,4 +1,4 @@
-# Exercise 4: ⚡ Build Real-Time Intelligence and Operations Agent
+# Exercise 5: ⚡ Build Real-Time Intelligence and Operations Agent
 
 In this section of the workshop, you will create an **Eventhouse**, ingest streaming events, and enable fast **KQL-based queries** to power live dashboards and support operational intelligence use cases.
 
@@ -21,7 +21,7 @@ To address this need, EVA enhances the data model with:
 
 
 
-## Task 4.1: Create an Eventhouse for real-time data
+## Task 5.1: Create an Eventhouse for real-time data
 This task to creates an Eventhouse in the workspace to load real-time data. 
 
 1. Follow the above steps to navigate and choose the appropriate Fabric Workspace.
@@ -41,7 +41,7 @@ This task to creates an Eventhouse in the workspace to load real-time data.
 
     ![Eventhouse Database](../../media/KQLDatabase.png)
 
-## Task 4.2: Ingest streaming telemetry into Eventhouse
+## Task 5.2: Ingest streaming telemetry into Eventhouse
 In this task, you will configure a real-time data stream using Eventstream and connect it to the Eventhouse created in the previous lab. You will also generate streaming data and ingest it into a KQL database table.
 
 #### Step 1: Creating Eventstream
@@ -239,7 +239,7 @@ In this task, you will configure a real-time data stream using Eventstream and c
     > - If no data appears, wait a few seconds and click Run again.
     > - Ensure the Eventstream is in Live mode and the notebook executed successfully.
 
-## Task 4.3: Create Operations Agent (Fabric IQ)
+## Task 5.3: Create Operations Agent (Fabric IQ)
 1. Select Fabric Workspace and click **New Item**.
 2. In the search box type **Opertion** keyword to get Operation Agent. Click **Operation Agent**.
 
@@ -337,7 +337,7 @@ In this task, you will configure a real-time data stream using Eventstream and c
 
 14. Now, Operation Agent is ready to track, monitor, and sending alert message if any anomaly detected.
 
-## Task 4.4: Observe agent behavior in real-time
+## Task 5.4: Observe agent behavior in real-time
 1. Creating **Custom Action** with clicking **Add action**
 
     ![ActionCreation](../../media/ActionCreation.png)

@@ -48,6 +48,8 @@ Instead of writing complex SQL queries, Serena interacts directly with a **Fabri
     
 2. Click on **Agent instructions** from the top menu.
 
+     ![AgentInstruction](../../media/AgentInstruction.png) 
+
 3. In the **Agent instructions** section, remove any existing default content present in the instruction box, provide guidance to control how the agent responds by entering instructions. 
 
      

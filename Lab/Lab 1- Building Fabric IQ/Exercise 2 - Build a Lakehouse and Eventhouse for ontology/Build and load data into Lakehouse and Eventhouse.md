@@ -14,7 +14,6 @@ All ingested data is consolidated into **Microsoft OneLake**, eliminating data s
 - Structured tables prepared for data modeling  
 - Foundational layer established for business semantics
 
-
 ## Task 2.1: Building a Lakehouse
 In this task of the workshop, you will be creating a Lakehouse.
 
@@ -29,8 +28,8 @@ In this task of the workshop, you will be creating a Lakehouse.
 3. In the **New Lakehouse** dialog box, Enter a **Name** for the Lakehouse and Ensure the **Lakehouse schemas** option is enabled
 
     ![Lakehouse](../../media/LakehouseName.png)
-    > **Note:**  
-    > - Enabling **Lakehouse schemas** allows organizing tables into logical schemas (e.g., `sales`, `marketing`).  
+    
+    >**Note:** Workspace will be selected by default. Otherwise select appropriate
 
 4. Click on **Create**.
 
@@ -41,7 +40,41 @@ In this task of the workshop, you will be creating a Lakehouse.
 7. Verify the following components are available:
    - **Tables** section
    - **Files** section
-   
+
+    ![BlankLakehouse](../../media/BlankLakehouse.png)
+
+   >**Note:** Both Tables and Files section is empty.
+
+8. To upload files, click **...** in Files section. Mouseover the **Upload** option and click **Upload files** option.
+
+    ![MouseoverUploadFiles](../../media/MouseoverUploadFiles.png)
+
+9. **Click** folder icon at right side to open and choose file path.
+
+    ![ClickFolder](../../media/ClickFolder.png)
+
+10. Below files should be present at appropriate **File Explorer** path.
+
+    ![OntologyPackageFiles](../../media/OntologyPackageFiles.png)
+
+11. Select **retail_ontology_package.iq** file and click **Upload**
+
+    ![UploadFiles](../../media/UploadFiles.png)
+
+    > Rename this file and remove .zip after all update completed.
+
+12. Repeat point 11 to upload **fabriciq_ontology_accelerator-0.1.0-py3-none-any.whl** file
+
+13. Close the upload window once both file uploaded.
+
+    ![CurrentUpload](../../media/CurrentUpload.png)
+
+14. Now, the **Files** section of the Lakehosue will how both files. 
+
+    ![LakehouseWithFiles](../../media/LakehouseWithFiles.png)
+
+    > Dont forget to rename **retail_ontology_package.iq.zip** file and remove .zip after all update completed.
+
 ## Task 2.2: Building a Eventhouse
 In this section of the workshop, you will create an **Eventhouse**, ingest streaming events, and enable fast **KQL-based queries** to power live dashboards and support operational intelligence use cases.
 
@@ -75,6 +108,11 @@ To address this need, EVA enhances the data model with:
 
     ![Eventhouse Dashboard](../../media/EventhouseDashboard.png)
 
+    > Currently we have empty database
+
+5. Please navigate to right side to locate **Eventhouse Details**. Click the Copy icon for the **Query URI** and save it at safe place.
+
+    ![EventhouseDetails](../../media/EventhouseDetails.png)
 
 ## Task 2.3: Loading data into Lakehouse and Eventhouse
 #### Step 1: Import notebook 
@@ -90,175 +128,57 @@ To address this need, EVA enhances the data model with:
 
 5. Click on **Upload** to import the notebook.
 
-    ![uploadss](../../media/uploadss.png) 
+    ![UploadNotebook](../../media/UploadNotebook.png) 
+
+6. Redirect to appropriate folder structure and select both notebooks to upload.
+
+7. After upload, both notebook will be listed in the workspace area.
+
+    ![NotebookList](../../media/NotebookList.png) 
+
+    >**Note:** Notebooks are:
+    > - Generate Ontology Data 
+    > - Create Ontology from Package
 
 #### Step 2: Execute notebook
+1. Click **Generate Ontology Data** notebook from the list.
 
-#### Step 1: Create Shortcut to ADLS Gen2
+2. Notebook will open in a different tab without binding with any datastore(Lakehouse)
 
-1. Navigate to your Fabric workspace and open the **Lakehouse** created in the previous task.
+    ![NotebookwithoutLakehouse](../../media/NotebookwithoutLakehouse.png) 
 
-      ![Lakehousedirection](../../media/Lakehousedirection.png)
+3. Click **Add data items** and select **From OneLake catalog** to open OneLake ares.
 
-2. Go to the **Files** section.
+    ![ChooseOneLake](../../media/ChooseOneLake.png) 
 
-3. Click on **New shortcut**.
- 
-    ![Shortcut](../../media/Shortcut.png)
+4. Select above created Lakehosue and click **Add** to include in the notebook execution.
 
-4. Select **Azure Data Lake Storage Gen2** as the source.
- 
-    ![ADLSlogo](../../media/ADLSlogo.png)
+    ![LakehouseSelection](../../media/LakehouseSelection.png) 
 
-5. In the **New shortcut** window,click on **New connection**.
+5. Now, selected **Lakehouse** will be binded with Notebook.
 
-    ![Newconnection](../../media/Newconnection.png)
+    ![BindLakehouse](../../media/BindLakehouse.png) 
 
-6. Under **Connection settings**, paste the Storage Account endpoint in the **URL** field: 
-  https://storage{LAB_INSTANCE_ID}.dfs.core.windows.net/ .
-   > **Note:** Wait for the screen to load. The connection details may be auto-populated.
+    >Now, we are good to run this notebook.
 
-7. Under **Connection credentials**:
-- Select **Authentication kind** as **Account key**
-- Paste the **Account key** in the provided field
-   > **Note:** Wait for the Account Key to be validated. If details are not auto-filled, ensure the correct key is provided.
+6. For the notebook configuration, please move to last cell(Create kusto tables) and replace the value for **eventhouse_cluster_uri** and **eventhouse_database**
 
-8. Click on **Next**.
-  
-     ![ADLSconnection](../../media/ADLSconnection.png) 
-     
-9. In the Select a bucket or directory window, select both the **returnpolicy** and **fabriciqlabdata** containers from the left panel, and then click on the **Next** button to proceed.
- 
-    ![fabriclabdata](../../media/fabriclabdata.png)
+    ![NotebookConfiguration](../../media/NotebookConfiguration.png) 
 
-10. In the Transform to Delta screen,You will see a message indicating that the data is not in Delta format.Click on **Skip** to continue.
+7. After configuration, click **Run all** button at top banner and execute entire notebook cell by cell.
+    - First cell will install .wlh file to execute all refrerenced files.
+    - Second cell will execute ontology package and load data in the Lakehouse
 
-      ![skip](../../media/skip.png)
+        ![LakehouseDataCreation](../../media/LakehouseDataCreation.png) 
+    - Third and last cell will load data in the Eventhouse.
+        ![EventhouseKustoTableCreation](../../media/EventhouseKustoTableCreation.png) 
 
-11. Review the Target type and Shortcut location and Verify the items listed under Preview shortcuts next Click on **Create** to complete the shortcut creation
+8. Let's validate both Lakehouse and Eventhouse whether data is loaded or not.
 
-     ![create](../../media/create.png) 
+9. Refresh **Tables** section in the Lakehouse to load all table under **dbo** schema.
 
-12. Verify that the shortcut is created under the **Files** section and that the CSV files are visible and Confirm that the file list is populated
+    ![LakehouseData](../../media/LakehouseData.png) 
 
-    ![csv](../../media/csv.png) 
+10. Refresh Eventhouse database to see **kusto** table.
 
-#### Step 2: Import Notebook
-
-1. Navigate to your **Fabric workspace**.
-
-2. On the workspace homepage, click on the **Import** option.
-
-3. From the available options, select **Notebook**. 
-
-4. Choose **From this computer** as the source.
-
-    ![Notebookimport](../../media/Notebookimport.png) 
-
-5. Click on **Upload** to import the notebook.
-
-    ![uploadss](../../media/uploadss.png) 
-
-6. To browse the notebooks from your virtual machine, open File Explorer. Click on the address bar, type the path `C:\FabricIQLab\Notebooks`, then select the **Auto create tables from Files** notebook file and click on the **Open** button.
- 
-     ![NB_tables](../../media/NB_tables.png)
-
-7. Once the notebook is imported, open it from the workspace.
-
-     ![NB_navigation](../../media/NB_navigation.png)
-
-8. Verify that:
-   - The notebook opens successfully
-   - All code cells are visible and properly loaded
-
-   > **Note:**  
-   > - The **URL** represents the Storage Account.  
-   > - Ensure correct values are provided to avoid    connection errors.
-
-#### Step 3: Configure Notebook
-
-1. Open the imported notebook.
-
-    ![NB_navigation](../../media/NB_navigation.png)
-
-2. Update the following parameters in the notebook:
-
-   - **Workspace ID**
-   - **Lakehouse ID**
-
-    ![iddetails](../../media/iddetails.png) 
-
-3. To get these values:
-
-  - Navigate to your Fabric workspace and open the **Lakehouse** created in the previous task.
-
-    ![Lakehousedirection](../../media/Lakehousedirection.png)
-
-  - Observe the URL in the browser address bar. It will look similar to:
-     ```
-     https://app.fabric.microsoft.com/groups/<workspace-id>/lakehouses/<lakehouse-id>
-
-     ```
-    ![LHURL](../../media/LHURL.png)
-
-    - Identify the values as follows:
-    - The value after **`groups/`** is the **Workspace ID**
-    - The value after **`lakehouses/`** is the **Lakehouse ID**
-    - The **Lakehouse ID** should be copied only up to the question mark **(?)** in the URL. Ignore anything that appears after ?.
-
-4. Example:
-   
-   https://app.fabric.microsoft.com/groups/12345-abcde/lakehouses/67890-fghij
-
-    - From this URL:
-    - The value between **`groups/`** and **`/lakehouses`** is the **Workspace ID**  
-    👉 Example: `12345-abcde`
-    - The value after **`lakehouses/`** is the **Lakehouse ID**  
-    👉 Example: `67890-fghij`
-    - Copy both values carefully and use them in the notebook.
-
-    > **Note:**  
-    > - Make sure you copy the IDs correctly    without extra spaces. 
-    > - These IDs are required for the notebook     to access your Lakehouse files.
-
-
-#### Step 4: Attach Lakehouse and Run Notebook
-
-1. In the notebook, go to the **Explorer** pane on the left side.
-
-2. Click on **+ Add data items**.
-
-3. From the options displayed, select **From OneLake catalog**.
- 
-    ![LHAttachment](../../media/LHAttachment.png)
-
-4. Browse and select the **Lakehouse** created in the previous steps.
-
-5. Click **Add** to attach the Lakehouse to the notebook.
-
-    ![LHaddition](../../media/LHaddition.png)
-
-6. Verify that the Lakehouse is successfully attached:
-   - The Lakehouse appears under the **Data items** section
-   - You can see **Tables** and **Files** folders
-
-7. Once the Lakehouse is attached, click on **Run All** (or the **Run ▶️** button) to execute the notebook.
-  
-   ![LHchecking](../../media/LHchecking.png)
-      
-8. Wait for the execution to complete successfully.
-
-9. After execution:
-   - Navigate back to the **Lakehouse**
-   - Go to the **Tables** section
-   - Click on the three dots (⋯) menu and select **Refresh** to update the tables view
-
-10. Verify that:
-   - Tables are created automatically
-   - Tables are organized under appropriate schemas (e.g., `dbo`, `marketing`, `ontology`)
-
-    ![TablesCreated](../../media/TablesCreated.png)
-
-    > **Note:**  
-    > - Attaching the Lakehouse is mandatory    before running the notebook.  
-    > - The notebook reads CSV files and    creates Delta tables automatically in the  Lakehouse.
+    ![EventhouseData](../../media/EventhouseData.png) 

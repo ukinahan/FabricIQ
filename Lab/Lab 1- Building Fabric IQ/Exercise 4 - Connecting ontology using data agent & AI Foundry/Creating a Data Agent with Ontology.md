@@ -42,7 +42,7 @@ Instead of writing complex SQL queries, Serena interacts directly with a **Fabri
 
 ## Task 4.2: Validate the data agent using natural language queries
 
-1. Verify that the **Ontology (e.g., IQ_Ontology)** is successfully added under the **Data** tab in the Explorer pane.
+1. Verify that the **Ontology (e.g., Retail_Ontology)** is successfully added under the **Data** tab in the Explorer pane.
   
      ![Agentinstr](../../media/Agentinstr.png)     
     
@@ -58,7 +58,7 @@ Instead of writing complex SQL queries, Serena interacts directly with a **Fabri
     Copy the below instructions and paste them into the **Agent instructions** section:
 
      ```
-     This data agent supports retail business     analytics by answering questions related to      sales, customers, marketing campaigns,  inventory, store operations, and website      activity using the IQ_Ontology(IQ Ontology)  dataset.
+     This data agent supports retail business     analytics by answering questions related to      sales, customers, marketing campaigns,  inventory, store operations, and website      activity using the Retail_Ontology(Ontology)  dataset.
 
      The agent should interpret natural language  questions and return clear business      insights, summaries, and metrics derived     from the relevant data tables.
 

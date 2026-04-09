@@ -1,5 +1,6 @@
-# Exercise 2: Build a Lakehouse for Ontology
-Fabric **Lakehouse** provides the governed data layer from which the **Semantic Model** is created, enabling **Ontology IQ** to understand business entities, metrics, and relationships for intelligent AI-driven analytics.
+# Exercise 2: Build a Lakehouse and Eventhouse for Ontology
+Fabric **Lakehouse** and **Eventhouse** architecture integrates batch and real-time data into a unified platform. The Lakehouse scalable storage and the Eventhouse processes streaming data
+enables **Ontology IQ** to understand business entities, metrics, and relationships for intelligent AI-driven analytics.
 
 **EVA** ingests data from multiple enterprise and operational sources, including:
 - **Store Inventory Systems**
@@ -41,8 +42,57 @@ In this task of the workshop, you will be creating a Lakehouse.
    - **Tables** section
    - **Files** section
    
-## Task 2.2: Load batch data into the Lakehouse
-This task demonstrates how to perform a batch load of multiple CSV files into the Lakehouse and automatically create tables using a PySpark notebook.
+## Task 2.2: Building a Eventhouse
+In this section of the workshop, you will create an **Eventhouse**, ingest streaming events, and enable fast **KQL-based queries** to power live dashboards and support operational intelligence use cases.
+
+**April (CEO)** requires real-time visibility into inventory performance during promotional campaigns.
+
+To address this need, EVA enhances the data model with:
+- Eventhouse for high-throughput event data storage  
+- Streaming inventory updates  
+- An Operations Agent to detect and monitor anomalies in real time  
+
+> *“Don’t tell me about yesterday’s stock outs — tell me before they happen.”*
+
+## ✅ Outcome
+- Eventstream and Eventhouse successfully configured  
+- Real-time inventory monitoring enabled  
+- KQL-powered queries available for live dashboards  
+- Proactive operational intelligence for promotion performance
+- Operations Agent monitors inventory anomalies
+- RTI dashboard supports live decisions
+
+1. Follow the above steps to navigate and choose the appropriate Fabric Workspace.
+2. Click **New Item** to create Eventhouse.
+
+    ![Eventhouse Creation](../../media/EventhouseCreate.png)
+
+3. Provide proper name and click the **Apply** button to create the Eventhouse
+
+    ![Eventhouse Name](../../media/EventhouseName.png)
+
+4. Wait for a few moments for the Eventhouse to be created. Once created, you will be redirect to the dashboard. KQL database will be created by default.
+
+    ![Eventhouse Dashboard](../../media/EventhouseDashboard.png)
+
+
+## Task 2.3: Loading data into Lakehouse and Eventhouse
+#### Step 1: Import notebook 
+1. Navigate to your **Fabric workspace**.
+
+2. On the workspace homepage, click on the **Import** option.
+
+3. From the available options, select **Notebook**. 
+
+4. Choose **From this computer** as the source.
+
+    ![Notebookimport](../../media/Notebookimport.png) 
+
+5. Click on **Upload** to import the notebook.
+
+    ![uploadss](../../media/uploadss.png) 
+
+#### Step 2: Execute notebook
 
 #### Step 1: Create Shortcut to ADLS Gen2
 

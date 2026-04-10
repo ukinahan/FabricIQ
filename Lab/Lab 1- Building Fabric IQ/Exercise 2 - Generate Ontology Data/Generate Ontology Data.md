@@ -132,17 +132,14 @@ In this section of the workshop, you will create an **Eventhouse**, ingest strea
 To address this need, EVA enhances the data model with:
 - Eventhouse for high-throughput event data storage  
 - Streaming inventory updates  
-- An Operations Agent to detect and monitor anomalies in real time  
+- An Operations Agent to detect and monitor anomalies in real time data streaming 
 
 > *“Don’t tell me about yesterday’s stock outs — tell me before they happen.”*
 
 ## ✅ Outcome
-- Eventstream and Eventhouse successfully configured  
-- Real-time inventory monitoring enabled  
+- Creating Eventhouse  
+- Loading real-time data in the Eventhouse kusto table.  
 - KQL-powered queries available for live dashboards  
-- Proactive operational intelligence for promotion performance
-- Operations Agent monitors inventory anomalies
-- RTI dashboard supports live decisions
 
 1. Follow the above steps to navigate and choose the appropriate Fabric Workspace.
 2. Click **New Item** to create Eventhouse.

@@ -160,6 +160,8 @@ To address this need, EVA enhances the data model with:
 
     ![EventhouseDetails](../../media/EventhouseDetails.png)
 
+    > **Note:** The Eventhouse Name is the name you provided while creating the Eventhouse, and the Database Name is the same as the Eventhousename by default.
+
 ## Task 2.3: Loading data into Lakehouse and Eventhouse
 #### Step 1: Import notebook 
 1. Navigate to your **Fabric workspace**.

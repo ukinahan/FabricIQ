@@ -162,6 +162,14 @@ Note: Before validating the workflow, test the individual agents and approve the
 
   ![Step 7.png](../../media/image75.png)
 
+
+8. Enter prompt  `Which products are driving high return volumes that are impacting available inventory levels, and how should inventory planning be adjusted to minimize these returns?`    
+The **response** of the agents can be seen on the right side (See image pointer/box 1).  You can also see the **called Agents** during the process on the right side and in  the workflow (See image pointers/boxes 2 and 3).
+
+> It might take few seconds to get response.
+
+  ![Step 7.png](../../media/image100.png)
+
 ### Task 4.3: Inspect the execution path using the Trace tool
 
 1. In the Workflow page, click on **Traces**, then click on **Create or connect**.

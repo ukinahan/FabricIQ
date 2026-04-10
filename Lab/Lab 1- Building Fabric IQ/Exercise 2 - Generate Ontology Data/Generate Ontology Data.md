@@ -1,4 +1,4 @@
-# Exercise 2: Build a Lakehouse and Eventhouse for Ontology
+# Exercise 2: Generate Ontology Data
 Fabric **Lakehouse** and **Eventhouse** architecture integrates batch and real-time data into a unified platform. The Lakehouse scalable storage and the Eventhouse processes streaming data
 enables **Ontology IQ** to understand business entities, metrics, and relationships for intelligent AI-driven analytics.
 

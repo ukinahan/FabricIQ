@@ -1,4 +1,4 @@
-# Exercise 3: 🧩 Generating an Ontology from Lakehouse and Eventhouse
+# Exercise 3: 🧩 Create Ontology from Package
 
 In this section, you will build an **Ontology** from the previously created **Lakehouse** and **Eventhouse** with binded attributes to map datasets into governed entities and relationships. This forms the foundation for **Data Agents** and enables context-aware analytics across the enterprise.
 

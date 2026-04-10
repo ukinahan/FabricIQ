@@ -152,7 +152,7 @@ Note: Before validating the workflow, test the individual agents and approve the
 
   ![Step 5.png](../../media/image73.png)
 
-6. Enter prompt  `Why are shipments getting delayed in certain regions, and what actions should be taken to avoid stockouts?`, then click on **Send button**.
+6. Enter prompt  `Which products are at risk of stockout, and how can we optimize inventory to avoid shortages?`, then click on **Send button**.
 
   ![Step 6.png](../../media/image74.png)
 

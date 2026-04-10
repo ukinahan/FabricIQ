@@ -1,6 +1,6 @@
 # Exercise 4: 🤖 Creating a Data Agent with Ontology
 
-In this section, you will create a **Fabric Data Agent**, connect it to the Ont language queries to retrieve business insights from enterprise data.
+In this section, you will create a Fabric Data Agent and connect it to the ontology to enable natural language queries for retrieving business insights from enterprise data.
 
 **Serena (Data Analyst)** now asks:
 > *“Which stores had the highest stock outs and highest demand last quarter?”*

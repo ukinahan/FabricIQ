@@ -71,7 +71,7 @@ This marks a breakthrough moment in transitioning from structured data to busine
     - binding_eventhouse_database_name: `Database name from Eventhouse`
 
 7. After configuration, click **Run all** button at top banner and execute entire notebook cell by cell.
-    - First cell will install .wlh file to execute all refrerenced files.
+    - First cell will install .whl file to execute all refrerenced files.
     - Second cell will execute ontology package to create **Ontology**
 
 8. Below is the response from successful run

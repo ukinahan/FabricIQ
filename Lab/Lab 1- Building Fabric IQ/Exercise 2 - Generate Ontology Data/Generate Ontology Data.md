@@ -146,7 +146,7 @@ To address this need, EVA enhances the data model with:
 
     ![Eventhouse Creation](../../media/EventhouseCreate.png)
 
-3. Provide proper name and click the **Apply** button to create the Eventhouse
+3. Provide proper name and click the **Create** button to create the Eventhouse
 
     ![Eventhouse Name](../../media/EventhouseName.png)
 
@@ -156,7 +156,7 @@ To address this need, EVA enhances the data model with:
 
     > Currently we have empty database
 
-5. Please navigate to right side to locate **Eventhouse Details**. Click the Copy icon for the **Query URI** and save it at safe place.
+5. Please Navigate to the right side to locate **Eventhouse Details**, copy the **Query URI**, and note down the **Eventhouse Name** and **Database Name**, keeping all three details safe for use in the next exercises.
 
     ![EventhouseDetails](../../media/EventhouseDetails.png)
 
@@ -208,7 +208,7 @@ To address this need, EVA enhances the data model with:
     ![NotebookConfiguration](../../media/NotebookConfiguration.png) 
 
 7. After configuration, click **Run all** button at top banner and execute entire notebook cell by cell.
-    - First cell will install .wlh file to execute all refrerenced files.
+    - First cell will install .whl file to execute all refrerenced files.
     - Second cell will execute ontology package and load data in the Lakehouse
 
         ![LakehouseDataCreation](../../media/LakehouseDataCreation.png) 
@@ -221,6 +221,6 @@ To address this need, EVA enhances the data model with:
 
     ![LakehouseData](../../media/LakehouseData.png) 
 
-10. Refresh Eventhouse database to see **kusto** table.
+10. Refresh Eventhouse database to see all **real time tables**.
 
     ![EventhouseData](../../media/EventhouseData.png) 

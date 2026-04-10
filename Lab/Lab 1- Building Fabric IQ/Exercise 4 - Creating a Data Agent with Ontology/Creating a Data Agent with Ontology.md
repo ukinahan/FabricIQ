@@ -1,4 +1,4 @@
-# Exercise 4: 🤖 Connecting ontology using data agent & AI Foundry
+# Exercise 4: 🤖 Creating a Data Agent with Ontology
 
 In this section, you will create a **Fabric Data Agent**, connect it to the Ont language queries to retrieve business insights from enterprise data.
 

@@ -208,7 +208,7 @@ To address this need, EVA enhances the data model with:
     ![NotebookConfiguration](../../media/NotebookConfiguration.png) 
 
 7. After configuration, click **Run all** button at top banner and execute entire notebook cell by cell.
-    - First cell will install .wlh file to execute all refrerenced files.
+    - First cell will install .whl file to execute all refrerenced files.
     - Second cell will execute ontology package and load data in the Lakehouse
 
         ![LakehouseDataCreation](../../media/LakehouseDataCreation.png) 

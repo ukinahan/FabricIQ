@@ -6,9 +6,12 @@ In this section, you will build an **Ontology** from the previously created **La
 This marks a breakthrough moment in transitioning from structured data to business-understandable intelligence.
 
 **EVA** generates a **Fabric IQ Ontology** where:
-- Stores are represented as business entities  
-- Products, Inventory, and Campaigns are modeled as relationships  
-- Business meaning and operational context become explicit  
+- Manages customer data and marketing interactions 
+- Defines products, product_categories, and assortment performance 
+- Supports demand forecasting and trend analysis 
+- Manages inventory, logistics, and supply operations
+- Tracks store performance and operational activities
+- Defines regions for geographic performance analysis
 
 > *“This is how our business actually works — not just how data is stored.”*
 

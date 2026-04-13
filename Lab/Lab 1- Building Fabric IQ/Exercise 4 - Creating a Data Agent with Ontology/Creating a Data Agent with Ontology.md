@@ -94,7 +94,7 @@ Instead of writing complex SQL queries, Serena interacts directly with a **Fabri
      - Region → regional performance
    
    **Terminology Standardization**
-   - Revenue = Sum(OrderLine.amount)
+   - Revenue = Sum(OrderLine.LineTotalAmount)
    - Sales Volume = Sum(OrderLine.quantity)
    - Inventory Level = Available stock in Inventory
    - Demand = Forecast or DemandSignal depending on    context

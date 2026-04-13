@@ -1,6 +1,6 @@
 # Exercise 2: Generate Ontology Data
-Fabric **Lakehouse** and **Eventhouse** architecture integrates batch and real-time data into a unified platform. The Lakehouse scalable storage and the Eventhouse processes streaming data
-enables **Ontology IQ** to understand business entities, metrics, and relationships for intelligent AI-driven analytics.
+
+In this section, you will create a Fabric **Lakehouse** and a **Eventhouse** and integrates batch and real-time data into a unified platform. The Lakehouse scalable storage and the Eventhouse processes streaming data enables **Ontology IQ** to understand business entities, metrics, and relationships for intelligent AI-driven analytics.
 
 **EVA** ingests data from multiple enterprise and operational sources, including:
 - **Store Inventory Systems**
@@ -85,14 +85,14 @@ In this task of the workshop, you will be creating a Lakehouse.
 
 The package is organized into four folders: `instance_data`, `events_data`, `definition`, and `binding`.
 
-- **`instance_data`:** Holds data files contain the batch and transactional retail data that are loaded into the **Lakehouse**. For our lab, we have considered below entities:
+- **`instance_data`:** Holds data files which contains the batch and transactional retail data that are loaded into the **Lakehouse**. For our lab, we have considered below entities:
   
   - `carriers.csv`: Stores logistics provider details; used to track shipping partners, delivery performance, and transportation assignments.
   - `customers.csv`: Contains customer profiles; supports segmentation, behavior analysis, personalization, and customer-centric reporting.
-  - `demand_signals.csv`: Captures real-time demand indicators; used for trend detection, demand spikes, and responsive supply chain decisions.
+  - `demand_signals.csv`: Captures batch data on demand indicators; used for trend detection, demand spikes, and responsive supply chain decisions.
   - `forecasts.csv`: Stores predicted demand values; enables planning, budgeting, and comparison against actual sales performance.
   - `inventories.csv`: Tracks stock levels across locations; supports replenishment, stock optimization, and inventory availability analysis.
-  - `orders.csv` Stores customer transaction records; enables revenue tracking, order lifecycle monitoring, and sales analytics.
+  - `orders.csv`: Stores customer transaction records; enables revenue tracking, order lifecycle monitoring, and sales analytics.
   - `order_lines.csv`: Contains individual items within orders; used for detailed sales, pricing, and product-level analysis.
   - `product_categories.csv`: Defines product groupings; supports hierarchical classification, category-level reporting, and assortment analysis.
   - `products.csv`: Holds product details; enables performance tracking, pricing analysis, and inventory-product relationships.
@@ -103,7 +103,7 @@ The package is organized into four folders: `instance_data`, `events_data`, `def
   - `stores.csv`: Contains retail store details; supports store-level performance, operations analysis, and location-based insights.
   - `warehouses.csv`: Stores warehouse information; supports storage management, inventory distribution, and supply chain optimization.
 
-- **`events_data/`** : Holds data files contain the real-time (Timeseries) data that are loaded into the **Eventhouse**. For our lab, we have considered below entities:
+- **`events_data/`** : Holds data files which contains the real-time (Timeseries) data that are loaded into the **Eventhouse**. For our lab, we have considered below entities:
   - `carriers.csv`: Captures real-time logistics provider updates; monitors delivery status, transit delays, and carrier performance across active shipments.
   - `customers.csv`: Streams customer interactions and activities; supports real-time personalization, behavioral tracking, and dynamic engagement insights.
   - `demand_signals.csv`: Captures live demand events; enables immediate detection of demand spikes, trends, and rapid supply chain adjustments.
@@ -115,10 +115,10 @@ The package is organized into four folders: `instance_data`, `events_data`, `def
   - `stores.csv`: Captures real-time store operations; monitors sales activity, inventory changes, and in-store performance continuously.
 
 - **`definition/`**: Holds entity definition and its relationship details.
-  - `entity_types.csv`: Capture both batch and real-time entities and its attributes along with identity column and source type,
+  - `entity_types.csv`: Capture both batch and real-time entities and its attributes along with identity and time series column
   - `relationship_types.csv`: Defines the logical relationships between entity types. 
 
-- **`binding/`**: Holds entiry binding and its relationship which is required to build Ontology.
+- **`binding/`**: Holds entity binding and its relationship which is required to build Ontology.
   - `binding_entity_types.csv`:Maps ontology properties to the physical source tables and columns in the Lakehouse or Eventhouse, including time-series binding details. 
   - `binding_relationship_types.csv`: Maps ontology relationships to the source tables and join keys used to connect entities. 
 

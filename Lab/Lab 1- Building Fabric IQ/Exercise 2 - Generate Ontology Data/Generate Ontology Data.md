@@ -79,7 +79,7 @@ In this task of the workshop, you will be creating a Lakehouse.
 
 > **Note:** 
 > - `retail_ontology_package.iq` is a ZIP-based package. The `.iq` extension is added so the Fabric IQ workflow can recognize it as an ontology package. It contains structured definition of ontology to bind source static  data for the **Lakehouse**, and time-series operational data that will later be loaded into the **Eventhouse**.
-> - `fabriciq_ontology_accelerator-0.1.0-py3-none-any.whl` is a Python helper library used by the notebook workflow. It provides the execution logic required to read the ontology package, process the data to create the required **Lakehouse** and **Eventhouse**.
+> - `fabriciq_ontology_accelerator-0.1.0-py3-none-any.whl` is a Python helper library used within the notebook workflow to process the ontology package and generate data in the Lakehouse and Warehouse. It provides the necessary execution logic to read the package and load the data accordingly.
 
 **What is inside `retail_ontology_package.iq`?**
 

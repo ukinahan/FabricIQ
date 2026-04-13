@@ -189,6 +189,9 @@ To address this need, EVA enhances the data model with:
 
 #### Step 2: Execute notebook
 1. Click **Generate Ontology Data** notebook from the list.
+  
+     ![NBdirection](../../media/NBdirection.png)
+  
 
 2. Notebook will open in a different tab without binding with any datastore(Lakehouse)
 

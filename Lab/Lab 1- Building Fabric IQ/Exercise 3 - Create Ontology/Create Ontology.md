@@ -48,6 +48,8 @@ This marks a breakthrough moment in transitioning from structured data to busine
 #### Step 2: Execute notebook
 1. Click **Create Ontology from Package** notebook from the list.
 
+    ![NotebookList](../../media/NBdirection1.png)
+
 2. Notebook will open in a different tab without binding with any datastore(Lakehouse)
 
     ![NotebookwithoutLakehouse](../../media/NotebookwithoutLakehouse.png) 

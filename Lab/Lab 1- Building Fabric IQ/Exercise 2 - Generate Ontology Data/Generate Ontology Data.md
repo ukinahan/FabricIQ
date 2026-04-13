@@ -217,12 +217,22 @@ To address this need, EVA enhances the data model with:
     - Third and last cell will load data in the Eventhouse.
         ![EventhouseKustoTableCreation](../../media/EventhouseKustoTableCreation.png) 
 
-8. Let's validate both Lakehouse and Eventhouse whether data is loaded or not.
+8. Wait for the execution to complete successfully.
 
-9. Refresh **Tables** section in the Lakehouse to load all table under **dbo** schema.
+9. Let's validate both Lakehouse and Eventhouse whether data is loaded or not.
+
+10. Navigate to the Lakehouse that was created earlier and verify that the data is successfully loaded. 
+
+    ![LakehouseData](../../media/LHnavigation.png) 
+
+11. Refresh **Tables** section in the Lakehouse to load all table under **dbo** schema.
 
     ![LakehouseData](../../media/LakehouseData.png) 
 
-10. Refresh Eventhouse database to see all **real time tables**.
+12. Navigate to the Eventhouse that was created earlier and verify that the data is successfully loaded. 
+
+    ![LakehouseData](../../media/EHopening.png) 
+
+13. Refresh Eventhouse database to see all **real time tables**.
 
     ![EventhouseData](../../media/EventhouseData.png) 

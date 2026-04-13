@@ -37,7 +37,9 @@ This marks a breakthrough moment in transitioning from structured data to busine
 
     ![UploadNotebook](../../media/UploadNotebook.png) 
 
-6. Redirect to appropriate folder structure and select notebook **Create Ontology from Package** to upload.
+6. To browse the notebooks from your virtual machine, open File Explorer. Click on the address bar, type the path `C:\FabricIQLab\Notebooks`, then select the **Create Ontology from Package** notebook file and click on the **Open** button.
+
+      ![UploadNotebook](../../media/NBimport1.png) 
 
 7. After upload, notebook will be listed in the workspace area.
 

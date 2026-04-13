@@ -178,7 +178,10 @@ To address this need, EVA enhances the data model with:
 
     ![UploadNotebook](../../media/UploadNotebook.png) 
 
-6. Redirect to appropriate folder structure and select notebook **Generate Ontology Data** to upload.
+6. To browse the notebooks from your virtual machine, open File Explorer. Click on the address bar, type the path `C:\FabricIQLab\Notebooks`, then select the **Generate Ontology Data** notebook file and click on the **Open** button.
+
+     ![UploadNotebook](../../media/NBimport.png) 
+
 
 7. After upload, notebook will be listed in the workspace area.
 

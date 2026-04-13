@@ -119,7 +119,7 @@ The package is organized into four folders: `instance_data`, `events_data`, `def
   - `relationship_types.csv`: Defines the logical relationships between entity types. 
 
 - **`binding/`**: Holds entity binding and its relationship which is required to build Ontology.
-  - `binding_entity_types.csv`:Maps ontology properties to the physical source tables and columns in the Lakehouse or Eventhouse, including time-series binding details. 
+  - `binding_entity_types.csv`: Maps ontology properties to the physical source tables and columns in the Lakehouse or Eventhouse, including time-series binding details. 
   - `binding_relationship_types.csv`: Maps ontology relationships to the source tables and join keys used to connect entities. 
 
 > In summary, the `.iq` file provides the **business model and packaged sample data**, while the `.whl` file provides the parametrized **execution logic** that processes that package and loads data into Fabric services. 

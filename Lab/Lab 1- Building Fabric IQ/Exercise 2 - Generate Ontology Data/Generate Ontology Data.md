@@ -225,14 +225,19 @@ To address this need, EVA enhances the data model with:
 
     ![LakehouseData](../../media/LHnavigation.png) 
 
-11. Refresh **Tables** section in the Lakehouse to load all table under **dbo** schema.
+11. Go to the **Tables** section
+   and Click on the three dots (⋯) menu and select **Refresh** to load all table under **dbo** schema.
 
+    ![LakehouseData](../../media/tablerefresh.png) 
+
+12. Verify that Tables are created automatically
+    
     ![LakehouseData](../../media/LakehouseData.png) 
 
-12. Navigate to the Eventhouse that was created earlier and verify that the data is successfully loaded. 
+13. Navigate to the Eventhouse that was created earlier and verify that the data is successfully loaded. 
 
     ![LakehouseData](../../media/EHopening.png) 
 
-13. Refresh Eventhouse database to see all **real time tables**.
+14. Refresh Eventhouse database to see all **real time tables**.
 
     ![EventhouseData](../../media/EventhouseData.png) 

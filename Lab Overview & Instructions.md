@@ -56,7 +56,7 @@ To address these challenges, Zava’s leadership adopts **Microsoft Fabric, Fabr
 
 - **April – CEO**, accountable for **revenue, customer experience, and growth**  
 - **Rupesh – Chief Data Officer**, responsible for **data unification and governance**  
-- **Eva – Data Engineer**, building the **data foundation and semantic layer**  
+- **Eva – Data Engineer**, building the **data foundation**  
 - **Serena – Data Analyst**, driving **insights using business language**  
 - **Miguel – AI Engineer/Data Scientist**, designing **intelligent agents**  
 - **Ryan – End customer**, experiencing the **outcomes firsthand**
@@ -73,14 +73,13 @@ The lab is intentionally designed in **two connected stages**, showing the progr
 
 Participants begin by establishing a **unified, governed data foundation** in **OneLake**, eliminating **silos** across **batch, historical, and real-time data sources**:
 
-- **Batch and historical data** (sales, inventory, campaigns) land in a **Lakehouse**.  
-- **Streaming operational data** (inventory signals, store events, sensors) flows through **Eventstream** into **Eventhouse**.  
+- **Batch and historical data** (Customers, Products, store) land in a **Lakehouse**.  
+- **Streaming operational data** (customers, forecasts, inventories, products, carriers) flows into **Eventhouse**.  
 - **Microsoft Fabric** provides a **single storage, security, and governance boundary** for **analytics and AI**.
 
 On top of this foundation, **Fabric IQ** converts **raw data** into **shared business understanding**:
 
-- **Semantic models** translate tables into **business-friendly measures and relationships**.  
-- The **ontology** defines **core business entities** (**Stores, Products, Inventory, Campaigns**) and how they relate.
+  - The **ontology** defines **core business entities** (**Store, Product, Inventory, customer**) and how they relate.
 - A **graph representation** reveals how outcomes such as **stockouts, churn, and revenue** are connected.  
 - **Real-Time Intelligence (RTI)** enriches the ontology with **live operational signals**.  
 - **Operations agents** monitor **anomalies** as the business runs.  
@@ -170,7 +169,7 @@ Example retail entities include:
 | Store | Physical retail locations |
 | Product | Items sold across stores and online |
 | Inventory | Product availability across locations |
-| Campaign | Marketing and promotion activities |
+
 
 The ontology provides a **shared business language** that both people and AI systems can understand.
 
@@ -188,7 +187,6 @@ The solution combines several Fabric capabilities:
 |----------|--------|
 | Lakehouse | Stores historical and batch retail data |
 | Eventhouse | Processes real-time operational signals |
-| Semantic Model | Defines business-friendly measures and relationships |
 | Ontology | Represents the retail business domain as connected entities |
 
 By combining these components, the platform moves beyond raw analytics to create a **business-aware intelligence layer**.
@@ -298,7 +296,7 @@ Foundry IQ bridges the final gap in the intelligence lifecycle:
 | Layer | Purpose | Example |
 |------|--------|--------|
 | Data | Unified enterprise data foundation | OneLake, Lakehouse, Eventhouse |
-| Intelligence | Business understanding of the data | Fabric IQ Ontology and Semantic Model |
+| Intelligence | Business understanding of the data | Fabric IQ Ontology |
 | Action | AI agents that reason and execute | Foundry IQ Agents |
 
 Most analytics platforms stop at **dashboards and reports**.  

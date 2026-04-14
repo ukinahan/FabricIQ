@@ -124,7 +124,7 @@ The package is organized into four folders: `instance_data`, `events_data`, `def
 
 > In summary, the `.iq` file provides the **business model and packaged sample data**, while the `.whl` file provides the parametrized **execution logic** that processes that package and loads data into Fabric services. 
 
-## Task 2.2: Building a Eventhouse
+## Task 2.2: Building an Eventhouse
 In this section of the workshop, you will create an **Eventhouse**, ingest streaming events, and enable fast **KQL-based queries** to power live dashboards and support operational intelligence use cases.
 
 **April (CEO)** requires real-time visibility into inventory performance during promotional campaigns.

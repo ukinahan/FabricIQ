@@ -247,35 +247,29 @@ This intelligence foundation becomes the starting point for the next stage of th
 
 ### [Exercise 1: Create a Workspace for Fabric IQ](/Lab/Lab%201-%20Building%20Fabric%20IQ/Exercise%201-%20Create%20a%20Workspace%20for%20Fabric%20IQ/Set%20up%20a%20Fabric%20workspace%20with%20proper%20capacity.md)
 
-**Task 1.1:** User login to Fabric.  
-**Task 1.2:** Set up a Fabric workspace with proper capacity. 
+**Task 1.1:** User login to Fabric  \
+**Task 1.2:** Set up a Fabric workspace with proper capacity 
 
-### [Exercise 2: Build a Lakehouse for the ontology](/Lab/Lab%201-%20Building%20Fabric%20IQ/Exercise%202%20-%20Build%20a%20Lakehouse%20for%20ontology/Build%20a%20Lakehouse%20and%20load%20batch%20data%20into%20the%20Lakehouse.md)
+### [Exercise 2: Generate Ontology Data](/Lab/Lab%201-%20Building%20Fabric%20IQ/Exercise%202%20-%20Generate%20Ontology%20Data/Generate%20Ontology%20Data.md)
 
-**Task 2.1:** Building a Lakehouse.  
-**Task 2.2:** Load batch data into the Lakehouse. 
+**Task 2.1:** Building a Lakehouse \
+**Task 2.2:** Building an Eventhouse \
+**Task 2.3:** Loading data into Lakehouse and Eventhouse
 
-### [Exercise 3: Prepare the Power BI semantic model](/Lab/Lab%201-%20Building%20Fabric%20IQ/Exercise%203%20-%20Prepare%20the%20Power%20BI%20semantic%20model/Generate%20ontology%20from%20a%20semantic%20model.md)
-**Task 3.1:** Build a Direct Lake semantic model.  
-**Task 3.2:** Choose required entities/tables for the semantic model.  
-**Task 3.3:** Establish relationships between entities.
+### [Exercise 3: Create Ontology](/Lab/Lab%201-%20Building%20Fabric%20IQ/Exercise%203%20-%20Create%20Ontology/Create%20Ontology.md)
+**Task 3.1:** Generate ontology from package \
+**Task 3.2:** Ontology Validation
 
-### [Exercise 4: RTI/Operations Agent](/Lab/Lab%201-%20Building%20Fabric%20IQ/Exercise%204%20-%20RTI%20(Operations%20agent)/Create%20Operations%20Agent%20(Fabric%20IQ)%20and%20Connect%20Agent%20to%20Ontology.md)
-**Task 4.1:** Create an Eventhouse for real-time data.  
-**Task 4.2:** Ingest streaming telemetry into Eventhouse.  
-**Task 4.3:** Create Operations Agent (Fabric IQ).  
-**Task 4.4:** Observe agent behavior in real-time.
+### [Exercise 4: Creating a Data Agent with Ontology](/Lab/Lab%201-%20Building%20Fabric%20IQ/Exercise%204%20-%20Creating%20a%20Data%20Agent%20with%20Ontology/Creating%20a%20Data%20Agent%20with%20Ontology.md)
+**Task 4.1:** Create a data agent with an ontology as the data source  \
+**Task 4.2:** Validate the data agent using natural language queries 
 
-### [Exercise 5: Create an Ontology on top of a semantic model](/Lab/Lab%201-%20Building%20Fabric%20IQ/Exercise%205%20-%20Create%20ontology%20on%20top%20of%20a%20semantic%20model/Generate%20ontology%20from%20a%20semantic%20model.md)
 
-**Task 5.1:** Generate ontology from a semantic model.  
-**Task 5.2:** Additional attributes (stream data) to enrich the ontology's capabilities.  
-**Task 5.3:** Validate the attribute binding and key attributes for establishing ontology relationships.  
+### [Exercise 5: Create Operations Agent (Fabric IQ)](/Lab/Lab%201-%20Building%20Fabric%20IQ/Exercise%205%20-%20Build%20Operations%20agent/Create%20Operations%20Agent%20(Fabric%20IQ).md)
 
-### [Exercise 6: Connect the Ontology using Data Agent and Microsoft Foundry](/Lab/Lab%201-%20Building%20Fabric%20IQ/Exercise%206%20-%20Connecting%20ontology%20using%20data%20agent%20%26%20AI%20Foundry/Creating%20a%20Data%20Agent%20with%20Ontology.md)
-**Task 6.1:** Create a data agent with ontology as the data source.  
-**Task 6.2:** Validate the data agent using natural language queries.  
-**Task 6.3:** Create a Microsoft Foundry agent and add the data agent as a tool.
+**Task 5.1:** Create Operations Agent  \
+**Task 5.2:** Observe agent behavior in real-time  
+  
 
 ---
 
@@ -409,19 +403,18 @@ You will see how:
 Together, **Microsoft Fabric, Fabric IQ, and Foundry IQ** create a single platform that connects **data, intelligence, and AI action** across the enterprise.
 
 
-### [Exercise 1: Provision the Microsoft Foundry Foundation](/Lab/Lab%202-%20Building%20Foundry%20IQ/Exercise%201%20-%20Provision%20the%20AI%20Foundry%20Foundation/Exercise1-Provision%20the%20AI%20Foundry%20Foundation.md)
+### [Exercise 1: Provision the AI Foundry Foundation](/Lab/Lab%202-%20Building%20Foundry%20IQ/Exercise%201%20-%20Provision%20the%20AI%20Foundry%20Foundation/Exercise1-Provision%20the%20AI%20Foundry%20Foundation.md)
 
 Set up governance, compute, models, and secure connectivity for the agentic platform.
 
- **Task 1.1:** Provision a Foundry Hub and project  
- **Task 1.2:** Deploy LLM and embedding models \
- **Task 1.3:** Configure secure service connections with Azure OpenAI and Fabric
-
+ **Task 1.1:** Provision a Foundry Hub and project \
+ **Task 1.2:** Deploy LLM and embedding models 
+ 
 ### [Exercise 2: Integrate Enterprise Knowledge via Foundry IQ](/Lab/Lab%202-%20Building%20Foundry%20IQ/Exercise%202%20-%20Integrate%20Enterprise%20Knowledge%20via%20Foundry%20IQ/Ex2-Integrate%20Enterprise%20Knowledge%20via%20Foundry%20IQ.md)
 Connect the agent to live enterprise data using indexed and federated patterns for "Zero-ETL" RAG.
 
   **Task 2.1:** Set up indexed sources for unstructured files and federated sources for real-time structured data retrieval \
-  **Task 2.2:** Connect to a Microsoft Fabric Lakehouse to enable direct access to enterprise data 
+  **Task 2.2:** Connect to a Microsoft Fabric Lakehouse to enable direct access to enterprise data
 
 ### [Exercise 3: Build Intelligent Agents with Tool Calling](/Lab/Lab%202-%20Building%20Foundry%20IQ/Exercise%203%20-%20Build%20an%20intelligent%20agent%20with%20Tool%20Calling/Ex3-Build%20an%20intelligent%20agent%20with%20Tool%20Call.md)
 Define agent behavior and enable tool‑based interactions.
@@ -433,11 +426,11 @@ Define agent behavior and enable tool‑based interactions.
 ### [Exercise 4: Multi-Agent Orchestration and Validation](/Lab/Lab%202-%20Building%20Foundry%20IQ/Exercise%204%20-%20Multi-Agent%20Orchestration%20and%20Validation/Ex4-Multi-Agent%20Orchestration%20and%20Validation.md)
 Implement advanced agent-to-agent communication and verify the complete workflow.
 
- **Task 4.1:** Configure multi-agent orchestrator and specialist agents  
+ **Task 4.1:** Configure multi-agent orchestrator and specialist agents \ 
  **Task 4.2:** Validate the end-to-end agentic workflow \
  **Task 4.3:** Inspect the execution path using the Trace tool
 
-### [Exercise 5: Observability, Evaluation & Guardrails](/Lab/Lab%202-%20Building%20Foundry%20IQ/Exercise%205%20-%20Observability,%20Evaluation%20%26%20Guardrails/Exercise5-Observability,%20Evaluation%20%26%20Guardrails.md)
+### [Exercise 5: Observability, Evaluation & Guardrails](/Lab/Lab%202-%20Building%20Foundry%20IQ/Exercise%205%20-%20Observability%2C%20Evaluation%20%26%20Guardrails/Exercise5-Observability%2C%20Evaluation%20%26%20Guardrails.md)
 Ensure monitoring, safety, and continuous evaluation.
 
  **Task 5.1:** Enforce guardrails and safety policies \

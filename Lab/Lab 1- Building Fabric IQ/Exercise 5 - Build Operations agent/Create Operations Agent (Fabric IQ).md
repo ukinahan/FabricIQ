@@ -150,7 +150,7 @@ To address this need, EVA enhances the data model with:
 
 14. Now, Operation Agent is ready to track, monitor, and sending alert message if any anomaly detected.
 
-## Task 5.4: Observe agent behavior in real-time
+## Task 5.2: Observe agent behavior in real-time
 1. Creating **Custom Action** with clicking **Add action**
 
     ![ActionCreation](../../media/ActionCreation.png)

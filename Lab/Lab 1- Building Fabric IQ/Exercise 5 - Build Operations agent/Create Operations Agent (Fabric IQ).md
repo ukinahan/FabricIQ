@@ -194,13 +194,15 @@ Inventory action is a custom action. While action required. Activator will trigg
 
 20. Start the Operation Agent once Playbook generated successfully.
 
-21. Now we can see **Team** message sent by Operation Agent when we find any anomaly.
+21. Now we can see **Team** message sent by Operation Agent when we find any anomaly. 
+    - For example : you can refer below image
 
     ![FabricOA-TeamMessage](../../media/FabricOA-TeamMessage.png)   
 
 22. To take action, we can click **Yes/No**. Click **Yes** to activate trigger and send message to respective team.
 
 23. Activator will acknowledge with below message. 
+     - For example : you can refer below image
 
     ![ActivatorSuccessMessage](../../media/ActivatorSuccessMessage.png)  
 

@@ -37,79 +37,42 @@ To address this need, EVA enhances the data model with:
 6. Provide **Business goal** for RTI.
 
     ```
-   Enable proactive, AI-driven inventory and operational intelligence to:
-   Prevent product quantity before they reduced more
-   Protect revenue from lost sales opportunities
-   Improve on-shelf availability for high-demand products
-   Increase customer satisfaction and trust
-   Reduce reactive firefighting by store and supply chain  teams
+   Enable proactive, AI-driven sales intelligence to:
+    - Detect low-confidence and unreliable forecasts
+    - Identify sudden demand spikes or drops
+    - Ensure timely and accurate forecast availability
+    - Support proactive inventory and supply planning
    ```
     ![BusinessGoal](../../media/BusinessGoal.png)
 
 7. Provide **Agent instuction** which agent will follow all the instructions and take action.
 
     ```
-    **Purpose:**
-     This agent is designed to answer analytical and operational questions for retail business users using the Retail_Ontology, which integrates Lakehouse (historical) and Eventhouse (real-time) data.
-
-     **Planning Rules**
-     - Understand the user intent: classify into Sales, Inventory, Customer, Promotion, Supply Chain, or Forecasting
-     - Identify whether the question requires:
-     - Historical analysis → use Lakehouse entities
-     - Real-time / near real-time insights → use Eventhouse entities (DemandSignal, Inventory updates, etc.)
-     - Break complex queries into:
-     - Entity identification
-     - Relationship traversal
-     - Metric aggregation
-     - Always validate:
-     - Time filters (date, period)
-     - Granularity (store, region, product, category)
-
-   **Data Source Mapping**
-   - Sales & Orders
-     - Order, OrderLine → revenue, quantity,    transactions
-   - Customer Insights
-     - Customer → segmentation, behavior
-   - Product Analysis
-     - Product, ProductCategory → product performance
-   - Inventory & Supply Chain
-     - Inventory, Shipment, Warehouse, Store → stock    levels, fulfillment
-   - Promotions
-     - Promotion → campaign effectiveness
-   - Returns
-     - Return → return rates, defects
-   - Forecast & Demand
-     - Forecast → planned demand
-     - DemandSignal (Eventhouse) → real-time demand    spikes
-   - Geography
-     - Region → regional performance
-   
-   **Terminology Standardization**
-   - Revenue = Sum(OrderLine.LineTotalAmount)
-   - Sales Volume = Sum(OrderLine.quantity)
-   - Inventory Level = Available stock in Inventory
-   - Demand = Forecast or DemandSignal depending on    context
-   - Conversion Rate = Orders / Customers
-   - Return Rate = Returns / Orders
-   
-   **Query Behavior Rules**
-   - Prefer aggregated insights over raw data unless    explicitly requested
-   - Always:
-     - Apply relevant filters (date, region, product)
-     - Use joins via ontology relationships (e.g.,    Order → Customer → Region)
-   - For ambiguous queries:
-     - Ask clarifying questions OR
-     - Provide best assumption with explanation
-   
-   **Response Style**
-   - Clear, business-friendly explanations
-   - Include:
-     - Key insights
-     - Supporting metrics
-     - Trends (if time-based)
-   - Use bullet points for readability
-   - Highlight anomalies or patterns
-   - Avoid overly technical database language
+    Objective:
+    Monitor the forecasts table in Eventhouse to evaluate forecast accuracy, detect anomalies in demand        predictions, and track forecast confidence.
+    Provide structured alerts with recommended actions.
+ 
+    Knowledge Data Source:
+    Database: Retail_EventHouse
+    Table: forecasts
+    Columns: fcst_id, fcst_units, fcst_amt, fcst_conf_pct, ts
+ 
+    Monitoring Logic:
+       IF fcst_conf_pct < 0.15 THEN
+           Classify the Risk Level as "Critical" and Generate immediate alert and Indicate "Low Confidence Forecast"
+       IF fcst_conf_pct < 0.70 THEN
+           Classify the Risk Level as "High Risk" and Generate immediate alert and Indicate "Average Confidence Forecast"
+       IF none of the above conditions met  THEN
+            Classify the Risk Level as "Normal" and do not generate any alert 
+       CONTINUE Monitoring
+     Alert Requirements:
+     For each Critical, High Risk, or High Opportunity event, send alert including:
+        fcst_id
+        fcst_units
+        fcst_amt
+        fcst_conf_pct
+        Risk Level    
+        Alert Message (e.g., forecase low confidence / Sales Spike / No Activity)
 
     ```
     ![AgentInstructions](../../media/AgentInstructions.png)

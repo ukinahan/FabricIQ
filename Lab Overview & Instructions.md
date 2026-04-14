@@ -426,7 +426,7 @@ Define agent behavior and enable tool‑based interactions.
 ### [Exercise 4: Multi-Agent Orchestration and Validation](/Lab/Lab%202-%20Building%20Foundry%20IQ/Exercise%204%20-%20Multi-Agent%20Orchestration%20and%20Validation/Ex4-Multi-Agent%20Orchestration%20and%20Validation.md)
 Implement advanced agent-to-agent communication and verify the complete workflow.
 
- **Task 4.1:** Configure multi-agent orchestrator and specialist agents \ 
+ **Task 4.1:** Configure multi-agent orchestrator and specialist agents  
  **Task 4.2:** Validate the end-to-end agentic workflow \
  **Task 4.3:** Inspect the execution path using the Trace tool
 

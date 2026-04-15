@@ -1,8 +1,21 @@
-# Exercise 1: Identify Stockout Risks with AI Agents + Fabric IQ
+# Exercise 1: Provision the Work IQ
 
 **Time:** 30-45 minutes
 
-**Goal:** Set up Copilot to analyze real-time inventory data and identify products at risk of stockout.
+**Goal:** Install and configure Work IQ to connect with Fabric IQ and Foundry IQ, then use Copilot to analyze real-time inventory data and identify products at risk of stockout.
+
+---
+
+## Business Context
+
+Work IQ serves as the execution bridge between AI intelligence and real-world business actions. By provisioning Work IQ, you enable:
+
+- **Context-aware AI** that understands organizational roles and responsibilities
+- **Natural language queries** that connect to trusted business data
+- **Seamless integration** between Microsoft 365 and enterprise intelligence
+- **Real-time operational awareness** without manual system switching
+
+This exercise establishes the foundation for intelligent, automated workflows that will be built in subsequent exercises.
 
 ---
 
@@ -43,7 +56,7 @@ Ashley (Store Manager)
 
 ---
 
-## Prerequisites
+## Prerequisites for This Exercise
 
 Before starting, ensure you have:
 
@@ -57,21 +70,21 @@ Before starting, ensure you have:
 - LLM models deployed (gpt-4o-mini)
 - Supervisor Agent created
 
-✅ **Work IQ Setup**
-- GitHub Copilot CLI installed with Work IQ plugin (or VS Code with MCP server)
-- Node.js 18+ installed
-- Microsoft 365 access (Outlook, Teams)
-
-✅ **Administrative Consent**
-- Tenant administrator has granted Work IQ consent to access Microsoft 365 data
+✅ **System Requirements**
+- Windows 10/11, macOS, or Linux with administrator access
+- Microsoft 365 account with Outlook and Teams access
 
 ---
 
 ## Task 1.1: Install and Configure Work IQ
 
+**Objective:** Install Work IQ plugin and verify the development environment is properly configured.
+
 ### Step 1: Verify Node.js Installation
 
-Open a terminal and confirm Node.js is installed:
+**Why this matters:** Work IQ requires Node.js 18 or higher to run. This step ensures your environment meets the minimum requirements.
+
+Open a terminal (Command Prompt on Windows, Terminal on macOS/Linux) and run:
 
 ```bash
 node --version
@@ -84,13 +97,23 @@ v18.0.0 (or higher)
 9.0.0 (or higher)
 ```
 
-If Node.js is not installed, [download from nodejs.org](https://nodejs.org/).
+**Screenshot guidance:** Take a screenshot showing the terminal with version numbers displayed.
+
+**If Node.js is not installed:**
+1. Navigate to [nodejs.org](https://nodejs.org/)
+2. Download the LTS (Long Term Support) version
+3. Run the installer and follow the installation wizard
+4. Restart your terminal and verify installation again
 
 ---
 
 ### Step 2: Install Work IQ Plugin (GitHub Copilot CLI)
 
-If using **GitHub Copilot CLI**, add the Work IQ plugin marketplace:
+**Why this matters:** The Work IQ plugin enables Copilot to interact with Microsoft 365 and enterprise data sources.
+
+**Option 1: Using GitHub Copilot CLI (Recommended)**
+
+If you have GitHub Copilot CLI installed:
 
 ```bash
 copilot
@@ -100,15 +123,31 @@ copilot
 /plugin install workiq@work-iq
 ```
 
-**Alternatively, install as MCP Server (VS Code):**
+**Screenshot guidance:** Capture the terminal showing successful plugin installation with confirmation message.
+
+---
+
+**Option 2: Standalone MCP Server (VS Code)**
+
+If you use VS Code with MCP server support:
 
 ```bash
 npx -y @microsoft/workiq mcp
 ```
 
+**Navigation steps:**
+1. Open VS Code
+2. Press `Ctrl+Shift+P` (Windows/Linux) or `Cmd+Shift+P` (macOS)
+3. Type "Preferences: Open Settings (JSON)"
+4. Add the mcpServers configuration
+5. Save the file
+6. Restart VS Code
+
 ---
 
-### Step 3: Accept EULA
+### Step 3: Accept EULA and Configure Authentication
+
+**Why this matters:** The End User License Agreement must be accepted before using Work IQ. Authentication setup enables secure access to Microsoft 365 and enterprise data.
 
 On first use, accept the End User License Agreement:
 
@@ -121,56 +160,119 @@ You'll be prompted with:
 Do you accept the EULA? (Y/n): Y
 ```
 
+**Screenshot guidance:** Capture the EULA acceptance confirmation message.
+
 ---
 
 ## Task 1.2: Connect Copilot to Fabric IQ Ontology
 
+**Objective:** Configure Work IQ to query your Fabric IQ Data Agent and establish the connection between Work IQ and Foundry IQ agents.
+
 ### Step 1: Identify Your Fabric IQ Data Agent
 
-From **Lab 1, Exercise 6**, you created a **Fabric Data Agent** connected to your Ontology.
+**Why this matters:** The Data Agent provides the connection to your business ontology, enabling natural language queries over trusted enterprise data.
 
-Find this agent's details:
+From **Lab 1, Exercise 4**, you created a **Fabric Data Agent** connected to your Ontology.
 
-1. Go to **Power BI** → your Fabric workspace
-2. Click on your **Data Agent**
-3. Note the agent's **URL** and **Configuration**
+**Navigation steps to find your Data Agent:**
 
-**Example:**
+1. Open your web browser and navigate to [Power BI](https://app.powerbi.com)
+2. Sign in with your Microsoft 365 credentials
+3. In the left navigation pane, locate and click on your Fabric workspace (created in Lab 1)
+4. Look for the **Data Agents** section in the workspace
+5. Click on your Data Agent (e.g., "Zava Inventory Agent")
+6. In the Data Agent details page, locate the **Settings** or **Properties** section
+7. Copy the **Agent URL** and **Agent ID**
+
+**Screenshot guidance:** Capture the Data Agent details page showing the agent name, URL, and configuration.
+
+**Example values to note:**
 ```
 Data Agent Name: Zava Inventory Agent
+Agent ID: <agent-id-guid>
 URL: https://fabric.powerbi.com/...agents/zava-inventory-agent
+Workspace: Zava Retail
 ```
 
 ---
 
 ### Step 2: Configure Work IQ to Query the Agent
 
-Work IQ needs to know how to reach your Fabric IQ data agent.
+**Why this matters:** This configuration file tells Work IQ how to connect to both your Fabric IQ Data Agent and Foundry IQ agents, enabling the complete 3 IQ integration.
 
-Create a configuration file: `workiq-config.json`
+Work IQ needs to know how to reach your Fabric IQ data agent and Foundry IQ agents.
+
+**Navigation steps:**
+
+1. Create a new directory for your Work IQ configuration:
+   ```bash
+   mkdir -p ~/.workiq
+   cd ~/.workiq
+   ```
+
+2. Create a configuration file named `config.json`:
+   ```bash
+   # On Windows (Command Prompt):
+   notepad config.json
+   
+   # On macOS/Linux:
+   nano config.json
+   # or
+   vim config.json
+   ```
+
+3. Add the following configuration (replace placeholders with your actual values):
 
 ```json
 {
-  "fabric-agent": {
-    "name": "Zava Inventory Agent",
-    "type": "fabric-data-agent",
-    "endpoint": "https://fabric.powerbi.com/api/data-agents/zava-inventory-agent",
-    "auth": "azure-oauth"
+  "tenant": {
+    "tenantId": "YOUR_TENANT_ID",
+    "domain": "your-company.com"
   },
-  "foundry-agent": {
-    "name": "Supervisor Agent",
-    "type": "foundry-agent",
-    "endpoint": "https://foundry.azure.com/api/agents/supervisor",
-    "auth": "azure-oauth"
+  "fabric": {
+    "workspace": "Zava Retail",
+    "dataAgent": "Zava Inventory Agent",
+    "dataAgentUrl": "https://fabric.powerbi.com/api/data-agents/YOUR_AGENT_ID",
+    "lakehouse": "zava_retail_lakehouse"
+  },
+  "foundry": {
+    "hub": "zava-foundry-hub",
+    "project": "zava-retail-agents",
+    "supervisorAgent": "Inventory Supervisor",
+    "agentEndpoint": "https://foundry.azure.com/api/agents/YOUR_AGENT_ID"
+  },
+  "m365": {
+    "notificationChannel": "teams",
+    "defaultApprover": "ashley.rodriguez@zava.com"
   }
 }
 ```
 
-Save this in your project directory.
+4. Save the file:
+   - In Notepad: File → Save
+   - In nano: Press `Ctrl+X`, then `Y`, then `Enter`
+   - In vim: Press `Esc`, type `:wq`, press `Enter`
+
+**How to find your Tenant ID:**
+
+**Option 1: From Azure Portal**
+1. Navigate to [portal.azure.com](https://portal.azure.com)
+2. Search for "Azure Active Directory" or "Microsoft Entra ID"
+3. Click on "Properties" in the left menu
+4. Copy the "Tenant ID" value
+
+**Option 2: From Microsoft 365 Admin Center**
+1. Navigate to [admin.microsoft.com](https://admin.microsoft.com)
+2. Go to Settings → Org Settings → Organization profile
+3. Find and copy the "Tenant ID"
+
+**Screenshot guidance:** Capture the config.json file with your configuration (mask sensitive IDs if sharing).
 
 ---
 
 ### Step 3: Test Connection to Fabric IQ
+
+**Why this matters:** This verification step confirms that Work IQ can successfully communicate with your Fabric IQ ontology and retrieve business data.
 
 Run a test query to confirm Work IQ can reach your Fabric IQ ontology:
 
@@ -182,13 +284,37 @@ workiq ask -q "What is the current inventory level for premium paint kits?"
 ```
 Work IQ Agent
 Querying Fabric IQ Ontology...
+Connected to: Zava Inventory Agent
+Workspace: Zava Retail
+
 Result:
 - Premium Paint Kit: 45 units in stock
+- Location: Holiday Mall Store
 - Demand (Last 24h): 12 units/day
 - Days to Stockout: ~3.75 days
+- Status: ⚠️ MEDIUM RISK
 ```
 
-If this succeeds, **Work IQ is connected to Fabric IQ** ✅
+**Screenshot guidance:** Capture the terminal showing the successful query and results.
+
+**If this succeeds:** ✅ Work IQ is connected to Fabric IQ
+
+**Troubleshooting if connection fails:**
+
+1. **Error: "Cannot find Data Agent"**
+   - Verify the dataAgentUrl in config.json is correct
+   - Ensure the Data Agent is published (not in draft mode) in Power BI
+   - Check that you have read access to the Fabric workspace
+
+2. **Error: "Authentication failed"**
+   - Run `workiq auth login` again
+   - Verify your Microsoft 365 account has access to the workspace
+   - Check that tenant admin consent has been granted
+
+3. **Error: "No data returned"**
+   - Verify the Ontology includes Products and Inventory entities
+   - Check that data is loaded in the Lakehouse (from Lab 1)
+   - Ensure Eventhouse is receiving real-time data
 
 ---
 

@@ -1,21 +1,42 @@
-# Exercise 2: Recommend and Approve Inventory Actions
+# Exercise 2: Work IQ - An Action Taker
 
 **Time:** 30-45 minutes
 
-**Goal:** Configure Copilot to recommend actions based on risks and enable Ashley to approve with one click.
+**Goal:** Define Work IQ action logic and enable human-in-the-loop approval workflows to transform recommendations into executable actions.
+
+---
+
+## Business Context
+
+This exercise demonstrates how Work IQ moves beyond reporting risks to becoming an intelligent action taker. You will:
+
+- Define strategic and operational actions for business scenarios
+- Configure time-bound and context-aware action rules
+- Integrate human oversight for critical decisions
+- Establish clear accountability and approval workflows
+
+By the end, Work IQ will recommend specific actions with business context and route them to the appropriate approvers.
+
+---
+
+## Important Note
+
+**This exercise is an extension of Exercise 1.** You do not need to redefine architecture or prerequisites - they are already established from the previous exercise and Lab 1/Lab 2.
 
 ---
 
 ## What You'll Do
 
-Copilot now moves beyond **reporting risks** to **recommending actions**.
+Copilot now moves beyond **reporting risks** to **recommending strategic actions**.
 
 When Ashley asks "What should we do?", Copilot will:
 1. Analyze at-risk products from Exercise 1
-2. Evaluate available options (transfer stock, expedite orders, notify customers)
-3. Recommend the best action for each product
-4. Present a simple **Approve/Reject** workflow
-5. Pass approved actions to Work IQ for execution
+2. Evaluate 4 proposed actions (transfer stock, expedite orders, notify customers, backorder)
+3. Recommend the best action for each product with strategic reasoning
+4. Present a simple **Approve/Reject** workflow with clear ownership
+5. Pass approved actions to Work IQ for execution (Exercise 3)
+
+Actions will be more specific, strategic, operational, and time-bound based on business context.
 
 ---
 
@@ -39,21 +60,25 @@ Ashley Reviews Risk Report (Exercise 1)
 
 ---
 
-## Prerequisites
+## Prerequisites for This Exercise
 
 Before starting, ensure you have completed:
 
-✅ **Exercise 1:** Stockout risk identification  
-✅ **Foundry IQ Exercise 2:** Intelligent agents with tool calling  
-✅ **Work IQ Configuration:** From Exercise 1, Task 1.2
+✅ **Exercise 1:** Stockout risk identification and Work IQ provisioning  
+✅ **Foundry IQ Exercise 3 (Lab 2):** Intelligent agents with tool calling capabilities  
+✅ **Work IQ Configuration:** From Exercise 1, Task 1.2 (config.json file created)
 
 ---
 
-## Task 2.1: Define Action Logic for Stockout Scenarios
+## Task 2.1: Define Work IQ Action Logic
 
-### Step 1: Understand Available Actions
+**Objective:** Define 4 proposed actions for stockout scenarios with clear business logic, ownership, and decision criteria.
 
-For each at-risk product, Copilot can recommend:
+### Step 1: Understand the 4 Proposed Actions
+
+**Why this matters:** Work IQ needs to understand which actions are available, when to use them, and who should approve them. These 4 actions represent the strategic options available to prevent stockouts.
+
+For each at-risk product, Copilot can recommend from these 4 proposed actions:
 
 | Action | When to Use | Impact | Approval |
 |--------|------------|--------|----------|
@@ -66,7 +91,21 @@ For each at-risk product, Copilot can recommend:
 
 ### Step 2: Create Action Rules Configuration
 
-Create a file: `action-rules.json`
+**Why this matters:** The rules.json file defines the business logic for when each action should be triggered, who approves it, and what the expected outcomes are. This ensures actions are strategic, operational, and time-bound.
+
+**Navigation steps:**
+
+1. Create a new file in your Work IQ directory:
+   ```bash
+   cd ~/.workiq
+   notepad rules.json    # Windows
+   # or
+   nano rules.json       # macOS/Linux
+   ```
+
+2. Add the following configuration:
+
+Create a file: `rules.json`
 
 ```json
 {
@@ -111,13 +150,19 @@ Create a file: `action-rules.json`
 
 ## Task 2.2: Integrate Work IQ with Agents for Recommendations
 
-### Step 1: Query Copilot for Recommendations
+**Objective:** Configure Work IQ to work with Foundry IQ agents to generate strategic, time-bound recommendations with clear business reasoning.
+
+### Step 1: Query Copilot for Strategic Recommendations
+
+**Why this matters:** This demonstrates how Work IQ integrates with Foundry IQ agents to provide recommendations that are more specific and strategic for operational and time-bound scenarios (referencing Exercise 1, Task 1.3, Step 2).
 
 Ask Copilot to generate recommendations for the at-risk products from Exercise 1:
 
 ```bash
-workiq ask -q "Based on the Premium Paint Kit and Eco-Friendly Brush Set at-risk status, what are the recommended actions? For each, tell me: (1) Action name, (2) Who approves it, (3) Impact, (4) Risk level"
+workiq ask -q "Based on the Premium Paint Kit and Eco-Friendly Brush Set at-risk status, what are the recommended actions? For each, tell me: (1) Action name, (2) Who approves it, (3) Impact, (4) Risk level, (5) Strategic reasoning, (6) Time-bound execution plan"
 ```
+
+**Screenshot guidance:** Capture the terminal showing the detailed recommendations with strategic reasoning.
 
 **Expected Output:**
 ```
@@ -185,7 +230,9 @@ Risk: Low (proactive communication)
 
 ---
 
-### Step 2: Understand the Recommendations
+### Step 2: Understand the Recommendations and Outcomes
+
+**Why this matters:** Understanding how recommendations align with business outcomes and benefits helps validate that Work IQ is providing strategic value.
 
 Key insights from the output:
 
@@ -200,7 +247,11 @@ Key insights from the output:
 
 ## Task 2.3: Add Human-in-the-Loop Approval Flow
 
-### Step 1: Query for Approvers Using Work IQ Context
+**Objective:** Configure approval workflows that enable human oversight before Work IQ executes actions, ensuring accountability and control.
+
+### Step 1: Query for Approvers Using Work IQ Context (Before Action Configuration)
+
+**Why this matters:** Work IQ uses Microsoft 365 context to identify the right person based on their role and availability. This is the "human loop" before Work IQ action configuration.
 
 Copilot needs to find **who approves** each action. Work IQ uses Microsoft 365 data to identify the right person:
 
@@ -240,7 +291,21 @@ This is **Work IQ Context** in action — it finds the right person based on the
 
 ---
 
-### Step 2: Create Approval Workflow Configuration
+### Step 2: Create Action in Workflow Configuration
+
+**Why this matters:** The approval-workflow.json file defines how actions are routed for approval, who can approve them, and what happens if they're rejected. This provides the definition for the approval workflow.
+
+**Navigation steps:**
+
+1. Create the workflow configuration file:
+   ```bash
+   cd ~/.workiq
+   notepad approval-workflow.json    # Windows
+   # or
+   nano approval-workflow.json       # macOS/Linux
+   ```
+
+2. Add the following configuration:
 
 Create a file: `approval-workflow.json`
 
@@ -321,7 +386,9 @@ Create a file: `approval-workflow.json`
 
 ---
 
-### Step 3: Simulate the Approval Process
+### Step 3: Simulate the Approval Process (After Work IQ Action Configuration)
+
+**Why this matters:** This demonstrates the human loop after Work IQ action configuration takes effect, showing how approvals flow through the system.
 
 For demonstration, query Copilot to show what the approval workflow looks like:
 
@@ -406,14 +473,22 @@ By the end of this exercise:
 
 | Artifact | What It Shows |
 |----------|--------------|
-| **Action Recommendations** | What should be done, who should do it |
+| **Action Recommendations** | What should be done, who should do it, strategic reasoning |
 | **Approval Workflow** | Who approves, in what order, what happens if rejected |
-| **Approver Contacts** | Email, Teams, availability |
+| **Approver Contacts** | Email, Teams, availability from M365 context |
 | **Contingency Plan** | Backup actions if primary approval is rejected |
+
+**Outcomes Alignment and Benefits:**
+- Reduced decision time from hours to minutes
+- Clear accountability for each action
+- Strategic recommendations based on business context
+- Human oversight maintained for critical decisions
 
 ---
 
-## Simulating Real Approvals (Optional Practice)
+## Simulating Real Approvals
+
+**Why this matters:** This section demonstrates the complete approval flow in action, showing how Work IQ integrates with Microsoft 365 to route approvals and execute decisions.
 
 To practice the approval process:
 

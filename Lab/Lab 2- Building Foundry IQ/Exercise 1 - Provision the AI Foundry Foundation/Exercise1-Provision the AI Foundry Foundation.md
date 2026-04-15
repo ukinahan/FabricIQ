@@ -62,7 +62,7 @@ Using a web browser of your choice, navigate to the [Azure Portal](https://porta
 
     ![Deploy model](../../media/image11.png)
 
-    - Note: If **Select a project to deploy GPT-4o**, in the **Available Regions** dropdown, select the region where Foundry is deployed. To identify the correct region, navigate back to your **Azure resource** and check its **Location**,this will be your **region**. Then, in the **Project** dropdown, select the **available project**.
+    - Note: If **Select a project to deploy GPT-4o** pop-up appears, in the **Available Regions** dropdown, select the region where Foundry is deployed. To identify the correct region, navigate back to your **Azure resource** and check its **Location**,this will be your **region**. Then, in the **Project** dropdown, select the **available project**.
 
 4. Once the model is deployed, open the model **playground**.
    

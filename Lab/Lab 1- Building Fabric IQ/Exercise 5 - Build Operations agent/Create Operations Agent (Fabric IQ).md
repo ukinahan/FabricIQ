@@ -135,41 +135,48 @@ Inventory action is a custom action. While action required. Activator will trigg
 
     ![ActionConfiguration](../../media/ActionConfiguration.png)
 
+7. in Configure custom action pane, Provide Activator name as **Forecast_Activator**
+ 
+    ![ActionConfiguration](../../media/ActionConfiguration.png)
+
    - Click **Create a connection** button to get connection details for activator.
    - After the connection is created, copy the connection string and save at safe place.
    - Click **Open flow builder** to open the PowerAutomate flow in a separate browser tab.
-7. User can see 2nd tab for PowerAutomate in the browser window.
+
+    ![ActionConfiguration](../../media/ActionConfiguration.png)
+
+8. User can see 2nd tab for PowerAutomate in the browser window.
     ![Different Tab PowerAutomate](../../media/DifferentTabPowerAutomate.png)
 
-8. In the PowerAutomate flow page, click **Activator** action to open its properties page.
+9. In the PowerAutomate flow page, click **Activator** action to open its properties page.
     - Paste the connection string which was copied.
     - Sign in to the account for proper authorization if not connected.
 
     ![PowerAutomateActivatorSetting](../../media/PowerAutomateActivatorSetting.png)
 
-9. Only the activator will not work here. so use should add output action.
+10. Only the activator will not work here. so use should add output action.
 
-10. Click "'+'" (available below activator action) to insert new action.
+11. Click "'+'" (available below activator action) to insert new action.
 
     ![NewItemPowerAutomate](../../media/NewItemPowerAutomate.png)
 
-11. In action selection pan, please search **Team** to establich Team Chat. Click **See all** to visualize all actions for Team.
+12. In action selection pan, please search **Team** to establich Team Chat. Click **See all** to visualize all actions for Team.
 
     ![FindTeamAction](../../media/FindTeamAction.png)
 
-12. Select **Get messages in chat** from the list. This will help the **Activator** action to post messages in teams.
+13. Select **Get messages in chat** from the list. This will help the **Activator** action to post messages in teams.
 
     ![GetMessageChat](../../media/GetMessageChat.png)
 
-13. The User needs to authorize Teams by providing an account for message communication.
+14. The User needs to authorize Teams by providing an account for message communication.
 
     ![SignInAccountForTeam](../../media/SignInAccountForTeam.png)
 
-14. Click **Sign in** to authorize account. It will ask the account. User need to select account.
+15. Click **Sign in** to authorize account. It will ask the account. User need to select account.
 
     ![SelectingAccount](../../media/SelectingAccount.png)
 
-15. Now configuration required for posting team message. Configure if property window open by default at left side or click action to open.
+16. Now configuration required for posting team message. Configure if property window open by default at left side or click action to open.
 
     ![TeamPostConfiguration](../../media/TeamPostConfiguration.png)    
 
@@ -179,31 +186,33 @@ Inventory action is a custom action. While action required. Activator will trigg
     - Message - I have provided static message. We can create cutomize and dynamic message based on parameters.
     - Autorization - Sign in account if not there.
 
-16. Click **Save** to save the flow activity. We can see successful message in the banner.
+17. Click **Save** to save the flow activity. We can see successful message in the banner.
 
     ![SaveFlow](../../media/SaveFlow.png) 
 
-17. Select Fabric tab in the browser to see the Operation agent screen. Now **Apply** button will be enable.
+18. Select Fabric tab in the browser to see the Operation agent screen. Now **Apply** button will be enable.
     >Apply button will enable once flow saved successfully.
 
-18. Click **Apply** button to save Custom Action.
+19. Click **Apply** button to save Custom Action.
 
     ![SavingCustomAction](../../media/SavingCustomAction.png)     
 
-19. Click **Save** button again in Operation Agent to generate Playbook.
+20. Click **Save** button again in Operation Agent to generate Playbook.
 
-20. Start the Operation Agent once Playbook generated successfully.
+21. Start the Operation Agent once Playbook generated successfully.
 
-21. Now we can see **Team** message sent by Operation Agent when we find any anomaly.
+22. Now we can see **Team** message sent by Operation Agent when we find any anomaly. 
+    - For example : you can refer below image
 
     ![FabricOA-TeamMessage](../../media/FabricOA-TeamMessage.png)   
 
-22. To take action, we can click **Yes/No**. Click **Yes** to activate trigger and send message to respective team.
+23. To take action, we can click **Yes/No**. Click **Yes** to activate trigger and send message to respective team.
 
-23. Activator will acknowledge with below message. 
+24. Activator will acknowledge with below message. 
+     - For example : you can refer below image
 
     ![ActivatorSuccessMessage](../../media/ActivatorSuccessMessage.png)  
 
-24. After action taken by operation team, workflow will send confirmation message back.
+25. After action taken by operation team, workflow will send confirmation message back.
 
     ![WorkflowMessage](../../media/WorkflowMessage.png)  

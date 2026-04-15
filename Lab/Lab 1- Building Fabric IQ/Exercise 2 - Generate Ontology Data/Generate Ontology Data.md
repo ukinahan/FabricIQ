@@ -197,6 +197,8 @@ To address this need, EVA enhances the data model with:
 
     ![NotebookwithoutLakehouse](../../media/NotebookwithoutLakehouse.png) 
 
+    -Note: Please remove any old unused lakehouse which is attached to this notebook and attach lakehouse which is created in previous excercise.
+
 3. Click **Add data items** and select **From OneLake catalog** to open OneLake ares.
 
     ![ChooseOneLake](../../media/ChooseOneLake.png) 

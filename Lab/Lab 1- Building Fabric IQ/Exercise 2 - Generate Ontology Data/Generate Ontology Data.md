@@ -197,7 +197,9 @@ To address this need, EVA enhances the data model with:
 
     ![NotebookwithoutLakehouse](../../media/NotebookwithoutLakehouse.png) 
 
-    -Note: Please remove any old unused lakehouse which is attached to this notebook and attach lakehouse which is created in previous excercise.
+    - Note: Please remove any old or unused Lakehouse attached to this notebook and attach the Lakehouse created in the previous exercise. 
+    First, attach your required Lakehouse. Then, click on the three dots next to it and select “Make this Lakehouse as default.”
+    After that, identify any unused Lakehouses, click on the three dots beside each one, and select “Remove.”
 
 3. Click **Add data items** and select **From OneLake catalog** to open OneLake ares.
 

@@ -131,15 +131,18 @@ Inventory action is a custom action. While action required. Activator will trigg
 
 5. Action need to configure **Custom Action**. User need to click **Connect** for configuration.
 
-6. In custom action configuration pan, user need to choose **Workspace**, **Activator** (if not available, select and click **New activator**). 
+6. In custom action configuration pan, user need to choose **Workspace**, **Activator** (if not available, select and click **Create a new item**). 
 
-    ![ActionConfiguration](../../media/ActionConfiguration.png)
+    ![CreatingNewActivator](../../media/CreatingNewActivator.png)
 
 7. in Configure custom action pane, Provide Activator name as **Forecast_Activator**
  
-    ![ActionConfiguration](../../media/ActionConfiguration.png)
+    ![Activatorname](../../media/Activatorname.png)
 
    - Click **Create a connection** button to get connection details for activator.
+
+     ![CreateConnection](../../media/CreateConnection.png)
+
    - After the connection is created, copy the connection string and save at safe place.
    - Click **Open flow builder** to open the PowerAutomate flow in a separate browser tab.
 

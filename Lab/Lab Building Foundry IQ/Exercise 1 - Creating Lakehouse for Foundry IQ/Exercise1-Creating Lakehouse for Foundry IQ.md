@@ -97,15 +97,32 @@ In this task of the workshop, you will be creating a Lakehouse.
 
     ![ClickFolder](../../media/ClickFolder.png)
 
-10. To browse the files from your virtual machine, open File Explorer. Click on the address bar, type the path `C:\FabricIQLab\ReturnPolicy`.
+10. To browse the files from your virtual machine, open File Explorer. Click on the address bar, type the path `C:\FabricIQLab\OntologyPackage`.
 
-    ![ReturnPolicyFolder](../../media/ReturnPolicyFolder.png)
+    ![OntologyPackageFiles](../../media/OntologyPackageFiles.png)
 
 11. Select **retail_ontology_package.iq** file and click **Upload**
 
-    > Select return policy file/s and upload
+    ![UploadFiles](../../media/UploadFiles.png)
 
-12. Now, the **Files** section of the Lakehosue will how both files.
+    > Rename this file and remove .zip after all update completed.
+
+12. Repeat point 11 to upload **fabriciq_ontology_accelerator-0.1.0-py3-none-any.whl** file
+
+13. Repeat same step to upload 
+**Zava Black Friday Return Policy**.doc file
+
+    ![returnpolicy](../../media/returnpolicy.png)
+
+14. Close the upload window once these files uploaded.
+
+    ![CurrentUpload](../../media/CurrentUpload.png)
+
+15. Now, the **Files** section of the Lakehosue has all three files. 
+
+    ![LakehouseWithFiles](../../media/LakehouseWithFiles.png)
+
+    > Dont forget to rename **retail_ontology_package.iq.zip** file and remove .zip after all update completed.
 
 ### Task 1.4: Create a data agent with an Lakehouse as the data source
 In this task, a **Data Agent** will be created in Fabric workspace and linked with **Lakehouse** data source.

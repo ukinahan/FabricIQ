@@ -124,7 +124,7 @@ In this task of the workshop, you will be creating a Lakehouse.
 
     > Dont forget to rename **retail_ontology_package.iq.zip** file and remove .zip after all update completed.
 
-### Task 1.3: Loading data into Lakehouse
+### Task 1.4: Loading data into Lakehouse
 #### Step 1: Import notebook 
 1. Navigate to your **Fabric workspace**.
 
@@ -148,6 +148,42 @@ In this task of the workshop, you will be creating a Lakehouse.
 7. After upload, notebook will be listed in the workspace area.
 
     ![NotebookList](../../media/NotebookList.png) 
+
+#### Step 2: Execute notebook
+1. Click **Generate Ontology Data** notebook from the list.
+  
+     ![NBdirection](../../media/NBdirection.png)
+  
+
+2. Notebook will open in a different tab without binding with any datastore(Lakehouse)
+
+    ![NotebookwithoutLakehouse](../../media/NotebookwithoutLakehouse.png) 
+
+    - Note: Please remove any old or unused Lakehouse attached to this notebook and attach the Lakehouse created in the previous exercise. 
+    First, attach your required Lakehouse. Then, click on the three dots next to it and select “Make this Lakehouse as default.”
+    After that, identify any unused Lakehouses, click on the three dots beside each one, and select “Remove.”
+
+3. Click **Add data items** and select **From OneLake catalog** to open OneLake ares.
+
+    ![ChooseOneLake](../../media/ChooseOneLake.png) 
+
+4. Select above created Lakehosue and click **Add** to include in the notebook execution.
+
+    ![LakehouseSelection](../../media/LakehouseSelection.png) 
+
+5. Now, selected **Lakehouse** will be binded with Notebook.
+
+    ![BindLakehouse](../../media/BindLakehouse.png) 
+
+    >Now, we are good to run this notebook.
+
+6. click **Run all** button at top banner and execute entire notebook cell by cell.
+    - First cell will install .whl file to execute all refrerenced files.
+    - Second cell will execute ontology package and load data in the Lakehouse
+
+        ![LakehouseDataCreation](../../media/LakehouseDataCreation.png) 
+      
+7. Wait for the execution to complete successfully.
 
 8. Navigate to the Lakehouse that was created earlier and verify that the data is successfully loaded. 
 

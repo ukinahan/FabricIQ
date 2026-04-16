@@ -65,11 +65,16 @@ In this task of the workshop, you will be creating a Lakehouse.
 
 12. Repeat point 11 to upload **fabriciq_ontology_accelerator-0.1.0-py3-none-any.whl** file
 
-13. Close the upload window once both file uploaded.
+13. Repeat same step to upload 
+**Zava Black Friday Return Policy**.doc file
+
+    ![returnpolicy](../../media/returnpolicy.png)
+
+14. Close the upload window once these files uploaded.
 
     ![CurrentUpload](../../media/CurrentUpload.png)
 
-14. Now, the **Files** section of the Lakehosue will how both files. 
+15. Now, the **Files** section of the Lakehosue will how both files. 
 
     ![LakehouseWithFiles](../../media/LakehouseWithFiles.png)
 

@@ -1,4 +1,4 @@
-# Exercise 1: 🏗️ Provision the AI Foundry Foundation
+# Exercise 2: 🏗️ Provision the AI Foundry Foundation
 
 This exercise focuses on provisioning the **AI Foundry Foundation**, including the creation of a **Foundry Hub** and **Project**, and deploying foundational AI models such as **GPT‑4o** and **text-embedding-ada-002**.
 
@@ -14,7 +14,7 @@ Miguel provisions the following core components within Microsoft Foundry:
 - Base AI models deployed  
 - Secure runtime environment ready for agent executio
 
-### Task 1.1: Provision a Foundry Hub and Project 
+### Task 2.1: Provision a Foundry Hub and Project 
 
 Using a web browser of your choice, navigate to the [Azure Portal](https://portal.azure.com).
 
@@ -28,7 +28,6 @@ Using a web browser of your choice, navigate to the [Azure Portal](https://porta
 3.  In the search field enter `foundry` and select `foundry-iq-lab`.
 
     ![Creating Foundry Project](../../media/image3.png)
-
 
 4. Click on **Go to Foundry portal** to navigate to the Foundry project.
 
@@ -44,9 +43,7 @@ Using a web browser of your choice, navigate to the [Azure Portal](https://porta
 
 ![Step 7 Image](../../media/image7.png)
 
-
-
-### Task 1.2: Deploy LLM and embedding models
+### Task 2.2: Deploy LLM and embedding models
 
  In this task, you will deploy a reasoning model and an embedding model in Foundry.
 
@@ -83,10 +80,6 @@ Using a web browser of your choice, navigate to the [Azure Portal](https://porta
 8. Click on the **Deploy** dropdown and select **Default settings**.
 
     ![Step 6.png](../../media/image13.png)
-
-
-
-
 
 ### What We Learned
 

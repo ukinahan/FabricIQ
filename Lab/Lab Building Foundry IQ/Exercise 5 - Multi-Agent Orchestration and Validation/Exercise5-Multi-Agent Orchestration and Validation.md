@@ -1,4 +1,4 @@
-# Exercise 4: 🔄 Multi-Agent Orchestration and Validation
+# Exercise 5: 🔄 Multi-Agent Orchestration and Validation
 
 This exercise focuses on configuring and validating **multi-agent workflows** that coordinate interactions between specialized agents to support end-to-end business processes.
 
@@ -16,8 +16,7 @@ All agent interactions are orchestrated by the **Supervisor Agent** to ensure co
 - Business-aligned AI workflows enabled  
 - Safe and scalable automation across agent-driven processes
 
-
-### Task 4.1: Configure multi-agent orchestrator and specialist agents
+### Task 5.1: Configure multi-agent orchestrator and specialist agents
 
 1. Click on **Workflows**.
 
@@ -119,7 +118,7 @@ description: ""
     ![Step 8.png](../../media/image99.png)
 
 
-### Task 4.2: Validate the end-to-end agentic workflow
+### Task 5.2: Validate the end-to-end agentic workflow
 
 **Note:** This section demonstrates how individual agents are invoked and how they operate.
 Note: Before validating the workflow, test the individual agents and approve the tools. Tool approval cannot be completed within the workflow preview and may result in errors. Also, this feature is currently in preview.
@@ -162,7 +161,6 @@ Note: Before validating the workflow, test the individual agents and approve the
 
   ![Step 7.png](../../media/image75.png)
 
-
 8. Enter prompt  `Which products are driving high return volumes that are impacting available inventory levels, and how should inventory planning be adjusted to minimize these returns?`    
 The **response** of the agents can be seen on the right side (See image pointer/box 1).  You can also see the **called Agents** during the process on the right side and in  the workflow (See image pointers/boxes 2 and 3).
 
@@ -170,7 +168,7 @@ The **response** of the agents can be seen on the right side (See image pointer/
 
   ![Step 7.png](../../media/image100.png)
 
-### Task 4.3: Inspect the execution path using the Trace tool
+### Task 5.3: Inspect the execution path using the Trace tool
 
 1. In the Workflow page, click on **Traces**, then click on **Create or connect**.
 **Note:** If you do not see the option to **create or connect** to Application Insights, ignore Steps 1 and 2, as Application Insights has already been connected.

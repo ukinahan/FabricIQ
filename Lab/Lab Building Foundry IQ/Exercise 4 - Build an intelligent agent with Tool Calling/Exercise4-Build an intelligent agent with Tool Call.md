@@ -1,4 +1,4 @@
-# Build intelligent agents with tool calling
+# Exercise 4: Build intelligent agents with tool calling
 This exercise focuses on building intelligent agents with tool-calling capabilities, including defining agent personas, configuring system instructions, and attaching relevant enterprise knowledge sources.
 
 Miguel creates a **Supervisor Agent** capable of orchestrating insights across enterprise systems by:
@@ -12,7 +12,7 @@ Miguel creates a **Supervisor Agent** capable of orchestrating insights across e
 - Fabric IQ and Foundry IQ integrated for unified intelligence  
 - Business-aware reasoning enabled across structured and unstructured data source
 
-### Task 3.1: Create agent persona and system instructions
+### Task 4.1: Create agent persona and system instructions
 
 1. On the Microsoft Foundry page, on the left side, click on **Agents**.
 
@@ -191,8 +191,7 @@ Content Handling Guidelines
 
   ![Step 17.png](../../media/image47.png)
 
-
-### Task 3.2: Attach configured knowledge sources to the agent
+### Task 4.2: Attach configured knowledge sources to the agent
 
 1. Click on **Rewards-Campaign-Agent**.
 
@@ -226,8 +225,7 @@ Content Handling Guidelines
 
   ![Step 7.png](../../media/image54.png)
 
-
-### Task 3.3: Implement agent Tool Calling capabilities
+### Task 4.3: Implement agent Tool Calling capabilities
 
 1. Click on **Inventory-Agent**.
 

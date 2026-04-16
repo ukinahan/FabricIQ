@@ -1,4 +1,4 @@
-# Exercise 5:🛡️ Observability, Evaluation, and Guardrails
+# Exercise 6:🛡️ Observability, Evaluation, and Guardrails
 This exercise focuses on enabling end-to-end **observability**, implementing **evaluation frameworks**, and enforcing **guardrails** to ensure enterprise-grade safety and governance for AI-driven agents.
 
 **April (CEO)** emphasizes the need for trust and transparency in automated decision-making:
@@ -14,7 +14,7 @@ To meet these requirements, Miguel enables the following capabilities:
 - Responsible AI policies enforced  
 - Enterprise-ready agents with governance and auditability
 
-### Task 5.1: Enforce guardrails and safety policies
+### Task 6.1: Enforce guardrails and safety policies
 
 1. From the left pane, click on **Guardrails** and then click on **Create**.
 
@@ -36,8 +36,7 @@ To meet these requirements, Miguel enables the following capabilities:
 
     ![Step 5.png](../../media/image84.png)
 
-
-### Task 5.2: Define evaluation metrics and run offline/online assessments
+### Task 6.2: Define evaluation metrics and run offline/online assessments
 
 1. Click on **Evaluations** and then click on **Create**.
 

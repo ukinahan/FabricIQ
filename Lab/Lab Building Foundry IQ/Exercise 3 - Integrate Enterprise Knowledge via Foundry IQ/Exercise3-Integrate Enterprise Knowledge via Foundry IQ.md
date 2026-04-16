@@ -1,4 +1,4 @@
- # Exercise 2: Integrate Enterprise Knowledge via Foundry IQ
+ # Exercise 3: Integrate Enterprise Knowledge via Foundry IQ
  
 This exercise focuses on integrating enterprise knowledge using **Foundry IQ** by enabling indexed sources for unstructured data and federated sources for real-time structured data retrieval, along with connectivity to the **Microsoft Fabric Lakehouse**.
 **Ryan** (Customer) asks detailed product-related questions during an engagement.
@@ -15,7 +15,7 @@ To enable accurate and context-aware responses, Miguel integrates enterprise con
 - Multi-source enterprise grounding enabled  
 - No custom RAG code required for knowledge integration
 
-### Task 2.1: Set up indexed sources for unstructured files and federated sources for real-time structured data retrieval. 
+### Task 3.1: Set up indexed sources for unstructured files and federated sources for real-time structured data retrieval. 
 
 1. Click on Build in the Foundry portal. On the left side, click on **Knowledge** to configure Foundry IQ.
 
@@ -53,8 +53,7 @@ To enable accurate and context-aware responses, Miguel integrates enterprise con
 
     ![Step 10.png](../../media/image24.png)
 
-
-### Task 2.2: Connect to a Microsoft Fabric Lakehouse to enable direct access to enterprise data
+### Task 3.2: Connect to a Microsoft Fabric Lakehouse to enable direct access to enterprise data
 
 1. On the same **Knowledge base** page, in the **Knowledge source** section, click on **Create new** and then click on **Microsoft OneLake** to connect Lakehouse to enable direct access to enterprise data without the need for data movement.
 
@@ -64,8 +63,6 @@ To enable accurate and context-aware responses, Miguel integrates enterprise con
     ![Step 2.png](../../media/image26.png)
 
 ***Note:** Select the workspace you are able to see in the workspace section. You may see a different name; proceed with that name.*
-
-
 
 3. Click on **Filter dropdown**, then select **Lakehouse** and then click on **IQ_Lakehouse**
 

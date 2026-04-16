@@ -37,22 +37,8 @@ By the end, Ashley has **real-time visibility** into inventory risks — without
 
 ## Architecture for This Exercise
 
-```
-Ashley (Store Manager)
-         ↓
-    Copilot Chat
-         ↓
-    Work IQ Context Layer
-    (Identifies Ashley, finds relevant M365 data)
-         ↓
-    Fabric IQ Ontology Query
-    (Inventory, Sales, Supplier data)
-         ↓
-    Foundry IQ Agent
-    (Analyzes risk, prepares insights)
-         ↓
-    Result: Risk Report with At-Risk Products
-```
+![Select step 1](../../media/image_103.png)
+
 
 ---
 

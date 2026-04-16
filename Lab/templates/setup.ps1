@@ -1,3 +1,5 @@
+$SOURCE_CONNSTR   = "DefaultEndpointsProtocol=https;AccountName=sttechexpcommondata01;AccountKey=vgAsavvgMomUpnpDs7PwJIitqQZriVmCbxSofHom5hg8q9R62kqVlkq8hyLFbUXY3884WK+THwNW+AStihstZA==;EndpointSuffix=core.windows.net"
+$SOURCE_CONTAINER = "fabriciqlab"
 $path = "C:\FabricIQLab\Notebooks"
 New-Item -ItemType Directory -Path $path -Force | Out-Null
  

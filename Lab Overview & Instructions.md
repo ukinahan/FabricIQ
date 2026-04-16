@@ -1,6 +1,6 @@
-# Building Intelligent Solutions with Microsoft Fabric IQ & Foundry IQ – Hands-on Lab 
+# Building Intelligent Solutions with Microsoft Fabric IQ – Hands-on Lab 
  
-**The estimated time to complete this lab is 3-4 hours.**
+**The estimated time to complete this lab is 1-2 hours.**
  
 **DISCLAIMER**
  
@@ -29,46 +29,52 @@ THIS DEMO/LAB PROVIDES CERTAIN SOFTWARE TECHNOLOGY AND PRODUCT FEATURES AND FUNC
 
 ## Overview
 
-> **Important:** This lab is structured as two stages (Fabric IQ + Foundry IQ). Complete each lab in order before moving to the next.  
-
 ![archi](https://github.com/TechEnablementExperiences/Microsoft-Fabric-and-Foundry-IQ/blob/main/Lab/media/Archinew.png)
 
+# Fabric IQ Lab – Scenario Overview
 
+This lab demonstrates how **Fabric IQ serves as an end-to-end intelligence layer** within Microsoft Fabric, transforming **raw enterprise data** into **trusted, business-aware insights**.
 
+Using the **Zava Retail scenario**, participants explore how an organization evolves from **disconnected data and delayed reporting** to a **unified intelligence foundation**, where analytics are grounded in a **shared business language**.
 
+Zava operates hundreds of **physical retail stores** alongside a rapidly growing **e-commerce platform**. Although the company has invested heavily in data platforms and reporting tools, leadership continues to encounter persistent challenges:
 
-This lab demonstrates how **Microsoft Fabric**, **Fabric IQ**, and **Foundry IQ** work together as a single, **end-to-end intelligence platform** to transform **raw enterprise data** into **trusted, business-aware AI actions**.
+- **Siloed data** spread across multiple systems and clouds  
+- **Slow, reactive insights** that limit timely decision-making  
+- **Inconsistent metrics and definitions** across teams  
+- Analytics that lack **business context**, reducing trust and alignment  
 
-Using the **Zava Retail scenario**, participants experience how a modern organization evolves from **fragmented data** and **delayed insights** into a **Frontier Organization**—one that is **human-led and AI-operated**.
-
-Zava operates hundreds of **physical stores** alongside a rapidly growing **e-commerce platform**. Despite significant investments in **data and analytics**, leadership continues to face **critical challenges**:
-
-- **Disconnected data sources** across systems and clouds  
-- **Slow, delayed insights** that limit responsiveness  
-- **Poor customer experience** during peak events such as **Holiday Sales**  
-- No shared **“business language”** for **AI systems and agents**
-
-To address these challenges, Zava’s leadership adopts **Microsoft Fabric, Fabric IQ, and  Foundry IQ** to unify **data**, **intelligence**, and **AI execution** across the organization.
+To overcome these issues, Zava adopts **Microsoft Fabric with Fabric IQ** to bring together **data engineering, analytics, governance, and semantic intelligence** into a single, integrated platform. Fabric IQ enables teams to model data using a **common business understanding**, ensuring insights are accurate, consistent, and meaningful across the organization.
 
 ---
 
-## Personas in the Scenario
+## Personas in the Fabric IQ Scenario
 
-- **April – CEO**, accountable for **revenue, customer experience, and growth**  
-- **Rupesh – Chief Data Officer**, responsible for **data unification and governance**  
-- **Eva – Data Engineer**, building the **data foundation**  
-- **Serena – Data Analyst**, driving **insights using business language**  
-- **Miguel – AI Engineer/Data Scientist**, designing **intelligent agents**  
-- **Ryan – End customer**, experiencing the **outcomes firsthand**
+- **April – CEO**  
+  Focused on revenue growth, customer experience, and business performance  
+
+- **Rupesh – Chief Data Officer**  
+  Driving data unification, governance, and trusted metrics  
+
+- **Eva – Data Engineer**  
+  Building reliable, scalable data pipelines and models in Fabric  
+
+- **Serena – Data Analyst**  
+  Creating insights using governed, business-aligned semantics  
+
+- **Ryan – Customer**  
+  Benefiting indirectly from better insights and data-driven decisions  
 
 ---
 
 ## Lab Structure
 
-The lab is intentionally designed in **two connected stages**, showing the progression from **data to insight to action**.
+This Fabric IQ lab is designed as a **connected, end-to-end journey**, demonstrating how organizations move from:
 
----
+**Raw Enterprise Data → Unified Intelligence → Business-Ready Insights**
 
+Participants experience how **Fabric IQ transforms technical data into trusted, business-aware intelligence**, enabling consistent insights across personas—from data teams to executive leadership.
+``
 ## Lab 1: Fabric IQ — Unified Data to Business Intelligence
 
 Participants begin by establishing a **unified, governed data foundation** in **OneLake**, eliminating **silos** across **batch, historical, and real-time data sources**:
@@ -87,33 +93,6 @@ On top of this foundation, **Fabric IQ** converts **raw data** into **shared bus
 
 At this stage, **humans and AI speak the same business language**—not **SQL, schemas, or dashboards**.
 
----
-
-## Lab 2: Foundry IQ — Business Intelligence to Intelligent Action
-
-Building on the **trusted business context** from **Fabric IQ**, **Foundry IQ** enables **AI agents** that can **reason, collaborate, and act safely**.
-
-In this stage, participants design and observe:
-
-- A **Supervisor Agent** that **orchestrates decisions**.  
-- **Specialized agents** (**Inventory, Store, Sales Associate**) with **clear responsibilities**.  
-- **Tool-calling integration** with **Fabric Data Agents** for **structured, trusted insights** . 
-- **Knowledge grounding** using **Foundry IQ** for **enterprise documents, policies, and rules**.  
-- **Azure OpenAI models** hosted in a **governed, auditable Agent Service**.
-
-Agents do not **guess or hallucinate**. They reason over **business-aware intelligence** provided by **Fabric IQ** and operate within **defined governance boundaries**.
-
----
-
-## End-to-End Scenario: Holiday Sales at Zava
-
-The final architecture comes together during a **high-pressure Holiday Sales in retail scenario**:
-
-- **Inventory Agents** assess **real-time availability**.  
-- **Store Agents** reason over **local demand and constraints**.  
-- **Sales Associate Agents** guide **customer interactions and fulfillment**.
-
-All **agent interactions** are **observable, evaluated, and governed**, ensuring **trust, transparency, and compliance** at **enterprise scale**.
 
 ---
 
@@ -123,8 +102,7 @@ By the end of the lab, you will see how:
 
 - **OneLake** enables a **unified, governed data estate**.  
 - **Fabric IQ** creates a **shared business language across humans and AI**.  
-- **Real-time intelligence** drives **operational awareness** . 
-- **Foundry IQ** powers **safe, collaborative, multi-agent AI systems**.  
+- **Real-time intelligence** drives **operational awareness** .  
 - Organizations move from **analytics to intelligence to action**.
  
 
@@ -132,9 +110,9 @@ By the end of the lab, you will see how:
  
 # Table of Contents
 
-## Lab 1: Building Fabric IQ
+## Building Fabric IQ
 
-## What is Fabric IQ?
+### What is Fabric IQ?
 
 **Fabric IQ** is the intelligence layer in Microsoft Fabric that transforms raw enterprise data into a **shared business understanding**.  
 Instead of forcing users or AI systems to work directly with tables, schemas, or SQL queries, Fabric IQ introduces a **business-aware model of the organization**.
@@ -150,7 +128,7 @@ This enables both **humans and AI systems to reason about data using business la
 
 ---
 
-## What is an Ontology in Fabric IQ?
+### What is an Ontology in Fabric IQ?
 
 An **ontology** in Fabric IQ represents the **business model of the organization**.
 
@@ -175,7 +153,7 @@ The ontology provides a **shared business language** that both people and AI sys
 
 ---
 
-## What We Are Building
+### What We Are Building
 
 In this lab, participants build a **retail intelligence model** for the **Zava Retail organization**.
 
@@ -193,13 +171,12 @@ By combining these components, the platform moves beyond raw analytics to create
 
 ---
 
-## Real-Time Intelligence and Operations Monitoring
+### Real-Time Intelligence and Operations Monitoring
 
 Retail environments generate large volumes of **real-time operational data**.
 
 Fabric IQ integrates these signals into the ontology using:
 
-- **Eventstream**
 - **Eventhouse**
 - **Operations Agents**
 
@@ -213,7 +190,7 @@ This allows the system to detect issues such as **inventory shortages or demand 
 
 ---
 
-## Fabric Data Agents
+### Fabric Data Agents
 
 Once the ontology is created, **Fabric Data Agents** provide a natural language interface to the business model.
 
@@ -229,7 +206,7 @@ Instead of manually writing SQL queries or exploring dashboards, the agent trans
 
 ---
 
-## Connecting the Data Agent to Fabric IQ
+### Connecting the Data Agent to Fabric IQ
 
 In the final step of the Fabric IQ lab, the **Fabric Data Agent** is connected directly to the **Ontology**.
 
@@ -267,169 +244,3 @@ This intelligence foundation becomes the starting point for the next stage of th
 
 **Task 5.1:** Create Operations Agent  \
 **Task 5.2:** Observe agent behavior in real-time  
-  
-
----
-
-## Lab 2: Building Foundry IQ
-
-## Why Foundry IQ?
-
-In modern organizations, **data alone is not enough**. Businesses need systems that can **reason, collaborate, and act** based on trusted intelligence.
-
-After building a unified data foundation and business ontology using **Microsoft Fabric and Fabric IQ**, the next challenge is transforming those insights into **real-world business actions**.
-
-This is where **Foundry IQ** becomes essential.
-
-**Foundry IQ** enables organizations to build **intelligent, multi-agent AI systems** that operate on trusted enterprise knowledge and structured business intelligence.
-
-Rather than relying on isolated prompts or disconnected data sources, Foundry IQ allows agents to:
-
-- Access **structured insights from Fabric Data Agents**
-- Ground answers in **enterprise documents and policies**
-- Reason over **business-aware context**
-- Collaborate with **other specialized agents**
-- Operate within **secure and governed enterprise environments**
-
-Foundry IQ bridges the final gap in the intelligence lifecycle:
-
-| Layer | Purpose | Example |
-|------|--------|--------|
-| Data | Unified enterprise data foundation | OneLake, Lakehouse, Eventhouse |
-| Intelligence | Business understanding of the data | Fabric IQ Ontology |
-| Action | AI agents that reason and execute | Foundry IQ Agents |
-
-Most analytics platforms stop at **dashboards and reports**.  
-Foundry IQ moves organizations beyond insights into **intelligent automation and decision execution**.
-
-In this lab, Foundry IQ enables the **Zava Retail organization** to deploy AI agents that can assist employees, guide customers, and respond to operational conditions in real time.
-
----
-
-## What We Are Building Using Foundry IQ
-
-In this lab scenario, we extend the **Fabric IQ business intelligence layer** by introducing **AI agents that can act on that intelligence**.
-
-The solution models a **modern retail environment** where AI agents assist both employees and customers by combining structured insights with enterprise knowledge.
-
-## Intelligent Agent System
-
-The architecture introduces a **Supervisor Agent** that orchestrates several specialized agents:
-
-| Agent | Responsibility |
-|------|---------------|
-| Supervisor Agent | Coordinates decisions and routes tasks to the appropriate specialized agents |
-| Inventory Agent | Uses Fabric Data Agents to understand stock levels and inventory conditions |
-| Rewards Campaign Agent | Designs and evaluates promotional campaigns, loyalty rewards, and customer engagement strategies |
-| Sales Associate Agent | Assists customers with product questions and purchasing guidance |
-
-Each agent performs a **specific business function**, but all operate using the same trusted intelligence from **Fabric IQ**.
-
----
-
-## Enterprise Knowledge Sources
-
-To ensure agents respond with **accurate and trusted information**, the system integrates multiple enterprise data sources.
-
-These sources provide both **structured and unstructured knowledge** that agents can use when answering questions or making decisions.
-
-Configured data sources and services for the solution include:
-
-| Data Source | Description |
-|-------------|-------------|
-| Inventory Data Agent | Configured the Fabric Data Agent for inventory data |
-| Product Catalog | Stored and managed in Azure Cosmos DB |
-| Return Policy Documents | Stored in Microsoft Fabric OneLake |
-| Customer Loyalty Data | Stored in Azure Blob Storage
-
-These sources allow agents to combine **business intelligence with enterprise knowledge**.
-
-For example:
-
-- The **Inventory Agent** retrieves real-time inventory insights through the **Fabric Data Agent**.
-- The **Sales Associate Agent** answers product questions using **policy documents**.
-- The **Supervisor Agent** coordinates decisions by combining both structured insights and document-based knowledge.
-
----
-
-## Intelligent Workflow Scenario
-
-The system is designed around the **Zava Retail scenario**, where AI agents support operations during high-demand retail events.
-
-During major retail periods such as **Holiday Sales**, agents collaborate to assist both employees and customers.
-
-Examples of agent-driven workflows include:
-
-- Checking **real-time inventory availability**
-- Answering **customer product questions**
-- Applying **promotion and loyalty logic**
-- Ensuring actions comply with **company policies**
-
-Agents do not rely on guesses or hallucinated responses. Instead, they reason over **trusted intelligence provided by Fabric IQ** and **enterprise knowledge grounded in Foundry IQ**.
-
----
-
-## How Foundry IQ Enables Intelligent Agents
-
-Foundry IQ provides the infrastructure required for **enterprise-ready agent systems**.
-
-Key capabilities include:
-
-| Capability | Description |
-|-----------|-------------|
-| Knowledge Grounding | Agents retrieve information from enterprise documents and data sources |
-| Tool Calling | Agents invoke Fabric Data Agents and other services to retrieve insights |
-| Multi-Agent Collaboration | Supervisor agents orchestrate specialized agents |
-| Governance and Security | Agents operate inside a controlled and auditable environment |
-| Observability | Every interaction can be monitored and evaluated |
-
-These capabilities allow organizations to deploy **AI agents that are not only intelligent but also trustworthy and governed**.
-
----
-
-## What This Section Demonstrates
-
-By building the Foundry IQ layer in this lab, participants learn how organizations move beyond analytics into **AI-powered operational intelligence**.
-
-You will see how:
-
-- **Fabric IQ provides trusted business intelligence**
-- **Foundry IQ enables AI agents to reason and act**
-- **Enterprise knowledge sources ground agent responses**
-- **Multi-agent systems collaborate to solve business problems**
-
-Together, **Microsoft Fabric, Fabric IQ, and Foundry IQ** create a single platform that connects **data, intelligence, and AI action** across the enterprise.
-
-
-### [Exercise 1: Provision the AI Foundry Foundation](/Lab/Lab%202-%20Building%20Foundry%20IQ/Exercise%201%20-%20Provision%20the%20AI%20Foundry%20Foundation/Exercise1-Provision%20the%20AI%20Foundry%20Foundation.md)
-
-Set up governance, compute, models, and secure connectivity for the agentic platform.
-
- **Task 1.1:** Provision a Foundry Hub and project \
- **Task 1.2:** Deploy LLM and embedding models 
- 
-### [Exercise 2: Integrate Enterprise Knowledge via Foundry IQ](/Lab/Lab%202-%20Building%20Foundry%20IQ/Exercise%202%20-%20Integrate%20Enterprise%20Knowledge%20via%20Foundry%20IQ/Ex2-Integrate%20Enterprise%20Knowledge%20via%20Foundry%20IQ.md)
-Connect the agent to live enterprise data using indexed and federated patterns for "Zero-ETL" RAG.
-
-  **Task 2.1:** Set up indexed sources for unstructured files and federated sources for real-time structured data retrieval \
-  **Task 2.2:** Connect to a Microsoft Fabric Lakehouse to enable direct access to enterprise data
-
-### [Exercise 3: Build Intelligent Agents with Tool Calling](/Lab/Lab%202-%20Building%20Foundry%20IQ/Exercise%203%20-%20Build%20an%20intelligent%20agent%20with%20Tool%20Calling/Ex3-Build%20an%20intelligent%20agent%20with%20Tool%20Call.md)
-Define agent behavior and enable tool‑based interactions.
-
- **Task 3.1:** Create agent persona and system instructions \
- **Task 3.2:** Attach configured knowledge sources to the agent \
- **Task 3.3:** Implement agent tool calling capabilities 
-
-### [Exercise 4: Multi-Agent Orchestration and Validation](/Lab/Lab%202-%20Building%20Foundry%20IQ/Exercise%204%20-%20Multi-Agent%20Orchestration%20and%20Validation/Ex4-Multi-Agent%20Orchestration%20and%20Validation.md)
-Implement advanced agent-to-agent communication and verify the complete workflow.
-
- **Task 4.1:** Configure multi-agent orchestrator and specialist agents  
- **Task 4.2:** Validate the end-to-end agentic workflow \
- **Task 4.3:** Inspect the execution path using the Trace tool
-
-### [Exercise 5: Observability, Evaluation & Guardrails](/Lab/Lab%202-%20Building%20Foundry%20IQ/Exercise%205%20-%20Observability%2C%20Evaluation%20%26%20Guardrails/Exercise5-Observability%2C%20Evaluation%20%26%20Guardrails.md)
-Ensure monitoring, safety, and continuous evaluation.
-
- **Task 5.1:** Enforce guardrails and safety policies \
- **Task 5.2:** Define evaluation metrics and run offline/online assessments

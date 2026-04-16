@@ -488,49 +488,6 @@ do {
     $searchSvc     = $curSearchSvc
     $searchSuccess = $true
 } while (-not $searchSuccess)
-# ============================================================
-# STEP 7: Push notebooks to VM
-# ============================================================
-$path = "C:\FabricIQLab\Notebooks"
-New-Item -ItemType Directory -Path $path -Force | Out-Null
- 
-"Notebook/Create Ontology from Package.ipynb",
-"Notebook/Generate Ontology Data.ipynb" | ForEach-Object {
- 
-    $name = Split-Path $_ -Leaf
- 
-    az storage blob download `
-        --connection-string $SOURCE_CONNSTR `
-        --container-name $SOURCE_CONTAINER `
-        --name $_ `
-        --file (Join-Path $path $name) `
-        --only-show-errors 2>$null | Out-Null
- 
-    Write-Host "$name downloaded"
-}
- 
-# ============================================================
-# STEP 7: Push Ontology files to VM
-# ============================================================
-$path = "C:\FabricIQLab\Ontology"
-New-Item -ItemType Directory -Path $path -Force | Out-Null
- 
-"Ontology/Create Ontology from Package.ipynb",
-"Ontology/fabriciq_ontology_accelerator-0.1.0-py3-none-any.whl",
-"Ontology/retail_ontology_package.iq.zip",
-"Ontology/Generate Ontology Data.ipynb" | ForEach-Object {
- 
-    $name = Split-Path $_ -Leaf
- 
-    az storage blob download `
-        --connection-string $SOURCE_CONNSTR `
-        --container-name $SOURCE_CONTAINER `
-        --name $_ `
-        --file (Join-Path $path $name) `
-        --only-show-errors 2>$null | Out-Null
- 
-    Write-Host "$name downloaded"
-}
 
 Write-Host "`nAll done.`n" -ForegroundColor Green
 Write-Host "Resources in $RG :"
@@ -539,7 +496,6 @@ Write-Host "  Search  : $searchSvc ($searchLocation)"
 Write-Host "  OpenAI  : $oaiName ($oaiLocation)"
 Write-Host "  Models  : $ChatModel, $embedModel"
 Write-Host "  Portal  : https://oai.azure.com/portal/`n"
-
 Write-Host "App settings to plug in:" -ForegroundColor Cyan
 Write-Host "  AZURE_SEARCH_ENDPOINT   = $searchEndpoint"
 Write-Host "  AZURE_SEARCH_INDEX_NAME = $indexName"

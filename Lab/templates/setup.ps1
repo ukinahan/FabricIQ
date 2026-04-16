@@ -17,23 +17,6 @@ New-Item -ItemType Directory -Path $path -Force | Out-Null
  
     Write-Host "$name downloaded"
 }
-$path = "C:\FabricIQLab\Retunpolicy"
-New-Item -ItemType Directory -Path $path -Force | Out-Null
- 
-"Retunpolicy/Zava Black Friday Return Policy.docx" | ForEach-Object {
- 
-    $name = Split-Path $_ -Leaf
- 
-    az storage blob download `
-        --connection-string $SOURCE_CONNSTR `
-        --container-name $SOURCE_CONTAINER `
-        --name $_ `
-        --file (Join-Path $path $name) `
-        --only-show-errors 2>$null | Out-Null
- 
-    Write-Host "$name downloaded"
-}
-
 $path = "C:\FabricIQLab\Ontology"
 New-Item -ItemType Directory -Path $path -Force | Out-Null
  

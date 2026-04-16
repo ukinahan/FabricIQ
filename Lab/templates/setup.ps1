@@ -526,85 +526,93 @@ Write-Host "     Datasource: product-catalog-datasource"
 Write-Host "     Indexer:    product-catalog-indexer (crawling Cosmos DB)"
 
 # ============================================================
-# STEP 7: Push notebooks to VM
+# STEP 7: Push Return Policy file to VM
 # ============================================================
-Write-Host ""
-Write-Host "[7/8] Pushing notebooks to VM..." -ForegroundColor Cyan
+$path = "C:\FabricIQLab\Retunpolicy"
+New-Item -ItemType Directory -Path $path -Force | Out-Null
 
-$VM_TARGET_PATH = "C:\FabricIQLab\Notebooks"
-$NOTEBOOKS = @(
-    "Notebook/Generate Realtime Inventory (1).ipynb",
-    "Notebook/Auto Create Tables from Files.ipynb"
-)
+"Retunpolicy/Zava Black Friday Return Policy.docx" | ForEach-Object {
 
-# Null-safe VM lookup: az vm list outputs nothing when no VMs exist.
-# Using conditional array index [-1] picks the last element if output exists,
-# otherwise defaults to "" — no string method calls needed.
-$vmRawOut = @(az vm list --resource-group $RG --query "[0].name" -o tsv 2>$null)
-$vmName   = if ($vmRawOut.Count -gt 0) { $vmRawOut[-1] } else { "" }
-$vmRg     = $RG
+    $name = Split-Path $_ -Leaf
 
-if (-not $vmName) {
-    Write-Host "     No VM found in $RG, searching subscription..." -ForegroundColor Yellow
-    $vmRawName = @(az vm list --query "[0].name"          -o tsv 2>$null)
-    $vmRawRg   = @(az vm list --query "[0].resourceGroup" -o tsv 2>$null)
-    $vmName    = if ($vmRawName.Count -gt 0) { $vmRawName[-1] } else { "" }
-    $vmRg      = if ($vmRawRg.Count   -gt 0) { $vmRawRg[-1]   } else { "" }
+    az storage blob download `
+        --connection-string $SOURCE_CONNSTR `
+        --container-name $SOURCE_CONTAINER `
+        --name $_ `
+        --file (Join-Path $path $name) `
+        --only-show-errors 2>$null | Out-Null
+
+    Write-Host "$name downloaded"
 }
 
-if ($vmName -and $vmName -ne "") {
-    Write-Host "     Found VM: $vmName in $vmRg" -ForegroundColor Cyan
-
-    # Create target directory on VM
-    $null = az vm run-command invoke `
-        --resource-group $vmRg `
-        --name           $vmName `
-        --command-id     RunPowerShellScript `
-        --scripts        "New-Item -ItemType Directory -Path '$VM_TARGET_PATH' -Force | Out-Null" `
-        --output none 2>&1
-
-    $nbSuccess = 0
-    foreach ($notebook in $NOTEBOOKS) {
-        $notebookName = Split-Path $notebook -Leaf
-        Write-Host "  '$notebookName'..." -NoNewline
-        $tempNB = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), $notebookName)
-
-        az storage blob download `
-            --connection-string $SOURCE_CONNSTR `
-            --container-name    $SOURCE_CONTAINER `
-            --name              $notebook `
-            --file              $tempNB `
-            --output none 2>&1 | Out-Null
-
-        if (Test-Path $tempNB) {
-            $bytes          = [System.IO.File]::ReadAllBytes($tempNB)
-            $encodedContent = [Convert]::ToBase64String($bytes)
-            $vmFilePath     = "$VM_TARGET_PATH\$notebookName"
-            $vmScript       = "[System.IO.File]::WriteAllBytes('$vmFilePath', [Convert]::FromBase64String('$encodedContent'))"
-
-            az vm run-command invoke `
-                --resource-group $vmRg `
-                --name           $vmName `
-                --command-id     RunPowerShellScript `
-                --scripts        $vmScript `
-                --output none 2>&1 | Out-Null
-
-            Remove-Item $tempNB -Force -ErrorAction SilentlyContinue
-
-            if ($LASTEXITCODE -eq 0) {
-                $nbSuccess++
-                Write-Host " [OK]" -ForegroundColor Green
-            } else {
-                Write-Host " [WARN] Push failed" -ForegroundColor Yellow
-            }
-        } else {
-            Write-Host " [WARN] Could not download $notebookName" -ForegroundColor Yellow
-        }
-    }
-    Write-Host "[OK] $nbSuccess/2 notebooks pushed to $VM_TARGET_PATH on $vmName" -ForegroundColor Green
-} else {
-    Write-Host "[WARN] No VM found. Re-run script after VM is available." -ForegroundColor Yellow
-}
+# ------------------------------------------------------------
+# OLD CODE: Push Return Policy to VM via az vm run-command
+# (downloads to the VM itself using Base64 encoding)
+# Uncomment this block and remove the code above to use it.
+# ------------------------------------------------------------
+# $VM_RETURNPOLICY_PATH = "C:\FabricIQLab\Retunpolicy"
+# $RETURN_POLICY_BLOB   = "Retunpolicy/Zava Black Friday Return Policy.docx"
+#
+# $vmRawOut = @(az vm list --resource-group $RG --query "[0].name" -o tsv 2>$null)
+# $vmName   = if ($vmRawOut.Count -gt 0) { $vmRawOut[-1] } else { "" }
+# $vmRg     = $RG
+#
+# if (-not $vmName) {
+#     Write-Host "     No VM found in $RG, searching subscription..." -ForegroundColor Yellow
+#     $vmRawName = @(az vm list --query "[0].name"          -o tsv 2>$null)
+#     $vmRawRg   = @(az vm list --query "[0].resourceGroup" -o tsv 2>$null)
+#     $vmName    = if ($vmRawName.Count -gt 0) { $vmRawName[-1] } else { "" }
+#     $vmRg      = if ($vmRawRg.Count   -gt 0) { $vmRawRg[-1]   } else { "" }
+# }
+#
+# if ($vmName -and $vmName -ne "") {
+#     Write-Host "     Found VM: $vmName in $vmRg" -ForegroundColor Cyan
+#
+#     $null = az vm run-command invoke `
+#         --resource-group $vmRg `
+#         --name           $vmName `
+#         --command-id     RunPowerShellScript `
+#         --scripts        "New-Item -ItemType Directory -Path '$VM_RETURNPOLICY_PATH' -Force | Out-Null" `
+#         --output none 2>&1
+#
+#     $rpFileName = Split-Path $RETURN_POLICY_BLOB -Leaf
+#     Write-Host "  '$rpFileName'..." -NoNewline
+#     $tempRP = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), $rpFileName)
+#
+#     az storage blob download `
+#         --connection-string $SOURCE_CONNSTR `
+#         --container-name    $SOURCE_CONTAINER `
+#         --name              $RETURN_POLICY_BLOB `
+#         --file              $tempRP `
+#         --output none 2>&1 | Out-Null
+#
+#     if (Test-Path $tempRP) {
+#         $bytes          = [System.IO.File]::ReadAllBytes($tempRP)
+#         $encodedContent = [Convert]::ToBase64String($bytes)
+#         $vmFilePath     = "$VM_RETURNPOLICY_PATH\$rpFileName"
+#         $vmScript       = "[System.IO.File]::WriteAllBytes('$vmFilePath', [Convert]::FromBase64String('$encodedContent'))"
+#
+#         az vm run-command invoke `
+#             --resource-group $vmRg `
+#             --name           $vmName `
+#             --command-id     RunPowerShellScript `
+#             --scripts        $vmScript `
+#             --output none 2>&1 | Out-Null
+#
+#         Remove-Item $tempRP -Force -ErrorAction SilentlyContinue
+#
+#         if ($LASTEXITCODE -eq 0) {
+#             Write-Host " [OK]" -ForegroundColor Green
+#             Write-Host "[OK] Return Policy pushed to $VM_RETURNPOLICY_PATH on $vmName" -ForegroundColor Green
+#         } else {
+#             Write-Host " [WARN] Push to VM failed" -ForegroundColor Yellow
+#         }
+#     } else {
+#         Write-Host " [WARN] Could not download $rpFileName from source" -ForegroundColor Yellow
+#     }
+# } else {
+#     Write-Host "[WARN] No VM found. Re-run script after VM is available." -ForegroundColor Yellow
+# }
 
 # ============================================================
 # STEP 8: Verify indexer status
@@ -659,5 +667,5 @@ Write-Host "   Index:           product-catalog-index"
 Write-Host "   Datasource:      product-catalog-datasource"
 Write-Host "   Indexer:         product-catalog-indexer (crawling)"
 Write-Host " AI Foundry:      $AI_FOUNDRY"
-Write-Host " Notebooks:       $VM_TARGET_PATH"
+Write-Host " Return Policy:   $VM_RETURNPOLICY_PATH (on VM $vmName)"
 Write-Host "============================================================" -ForegroundColor Cyan

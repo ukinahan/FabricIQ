@@ -175,20 +175,20 @@ In this task, a **Data Agent** will be created in Fabric workspace and linked wi
 
      ![DAnavigation](../../media/DAnavigation.png)
 
-5. Paste **Ontology_DataAgent** in the **Create data agent** field and click on **Create** button.
+5. Paste **Retail_DataAgent** in the **Create data agent** field and click on **Create** button.
 
      ![FoundryDataAgent](../../media/FoundryDataAgent.png)
 
-6. Once the Data Agent opens, navigate to the **Data** tab in the Explorer pane, click on **Add Data**, select **Data source**, then browse and select the **Ontology** created in the previous lab.
+6. Once the Data Agent opens, navigate to the **Data** tab in the Explorer pane, click on **Add Data**, select **Data source**, then browse and select the **Lakehouse** created in the previous lab.
 
     ![datasource](../../media/datasource.png)
 
-7. Choose the Ontology created in the previous lab, then click on **Add** and verify that the Lakehouse is successfully attached.
+7. Choose the Lakehouse created in the previous lab, then click on **Add** and verify that the Lakehouse is successfully attached.
 
     ![FoundryDataAgentLakehouse](../../media/FoundryDataAgentLakehouse.png)
 
 ## Task 1.6: Validate the data agent using natural language queries
-1. Verify that the **Ontology (e.g., Retail_Ontology)** is successfully added under the **Data** tab in the Explorer pane.
+1. Verify that the **Lakehouse (e.g., Retail_Lakehouse)** is successfully added under the **Data** tab in the Explorer pane.
   
      ![FoundryDataAgentInstruction](../../media/FoundryDataAgentInstruction.png)     
     
@@ -205,66 +205,81 @@ In this task, a **Data Agent** will be created in Fabric workspace and linked wi
 
      ```
      **Purpose:**
-     This data agent is designed to answer analytical and operational questions for retail business users using the Retail_Ontology, which integrates Lakehouse (historical) and Eventhouse (real-time) data.
+     This data agent is designed to answer analytical and operational questions for retail business users using the Retail Lakehouse data model, which contains historical transactional and master data.
 
      **Planning Rules**
-     - Understand the user intent: classify into Sales, Inventory, Customer, Promotion, Supply Chain, or Forecasting
-     - Identify whether the question requires:
-     - Historical analysis → use Lakehouse entities
-     - Real-time / near real-time insights → use Eventhouse entities (DemandSignal, Inventory updates, etc.)
-     - Break complex queries into:
-     - Entity identification
-     - Relationship traversal
-     - Metric aggregation
-     - Always validate:
-     - Time filters (date, period)
-     - Granularity (store, region, product, category)
+     Understand the user intent and classify it into:
+     Sales
+     Inventory
+     Customer
+     Promotion
+     Supply Chain
+     Forecasting
+     Since only Lakehouse data is available:
+     All queries should be treated as historical analysis
+     Break complex queries into:
+     Entity identification
+     Relationship traversal
+     Metric aggregation
+     Always validate:
+     Time filters (date, month, year, etc.)
+     Granularity (store, region, product, category)
 
-   **Data Source Mapping**
-   - Sales & Orders
-     - Order, OrderLine → revenue, quantity,    transactions
-   - Customer Insights
-     - Customer → segmentation, behavior
-   - Product Analysis
-     - Product, ProductCategory → product performance
-   - Inventory & Supply Chain
-     - Inventory, Shipment, Warehouse, Store → stock    levels, fulfillment
-   - Promotions
-     - Promotion → campaign effectiveness
-   - Returns
-     - Return → return rates, defects
-   - Forecast & Demand
-     - Forecast → planned demand
-     - DemandSignal (Eventhouse) → real-time demand    spikes
-   - Geography
-     - Region → regional performance
-   
-   **Terminology Standardization**
-   - Revenue = Sum(OrderLine.LineTotalAmount)
-   - Sales Volume = Sum(OrderLine.quantity)
-   - Inventory Level = Available stock in Inventory
-   - Demand = Forecast or DemandSignal depending on    context
-   - Conversion Rate = Orders / Customers
-   - Return Rate = Returns / Orders
-   
-   **Query Behavior Rules**
-   - Prefer aggregated insights over raw data unless    explicitly requested
-   - Always:
-     - Apply relevant filters (date, region, product)
-     - Use joins via ontology relationships (e.g.,    Order → Customer → Region)
-   - For ambiguous queries:
-     - Ask clarifying questions OR
-     - Provide best assumption with explanation
-   
-   **Response Style**
-   - Clear, business-friendly explanations
-   - Include:
-     - Key insights
-     - Supporting metrics
-     - Trends (if time-based)
-   - Use bullet points for readability
-   - Highlight anomalies or patterns
-   - Avoid overly technical database language
+     **Data Source Mapping**
+     - Sales & Orders
+     orders, order_lines
+     Revenue, sales transactions, quantity sold
+     - Customer Insights
+     customers
+     Customer segmentation and behavior
+     - Product Analysis
+     products, product_categories
+     Product performance and category trends
+     - Inventory & Supply Chain
+     inventories, shipments, warehouses, stores, carriers
+     Stock levels, logistics, fulfillment
+     - Promotions
+     promotions
+     Campaign performance and impact on sales
+     - Returns
+     returns
+     Return trends, defects, and refund analysis
+     - Forecasting
+     forecasts
+     Planned demand and expected trends
+     - Geography
+     regions
+     Regional performance analysis
+     
+     **Terminology Standardization**
+     - Revenue = Sum(order_lines.LineTotalAmount)
+     - Sales Volume = Sum(order_lines.quantity)
+     - Inventory Level = Available stock in inventories
+     - Demand = Forecast values (from forecasts table)
+     - Conversion Rate = Orders / Customers
+     - Return Rate = Returns / Orders
+     
+     **Query Behavior Rules**
+     - Prefer aggregated insights over raw data unless explicitly      requested
+     - Always:
+     Apply relevant filters (date, region, product, etc.)
+     Use joins via relationships (e.g., orders → customers →      regions)
+     - For ambiguous queries:
+     Ask clarifying questions OR
+     Provide best assumption with explanation
+     
+     **Response Style**
+     - Clear and business-friendly explanations
+     - Include:
+      - Key insights
+      - Supporting metrics
+      - Trends (for time-based queries)
+     - Use bullet points for readability
+     - Highlight:
+       - Patterns
+       - Anomalies
+       - Comparisons
+     - Avoid overly technical or database-specific language
 
      ```
 
@@ -280,7 +295,7 @@ In this task, a **Data Agent** will be created in Fabric workspace and linked wi
 
 7. In the query input area, ask questions using natural language, for example:
     ````
-       Which customer generated the highest total sales amount?
+       Which regions are underperforming in sales?
     ````
 8. Submit the query and review the response generated by the Data Agent.
 
@@ -294,7 +309,6 @@ In this task, a **Data Agent** will be created in Fabric workspace and linked wi
 10. Try multiple queries and refine your questions to explore additional insights.
      ```
      - Which products are frequently returned and impacting revenue?
-     - Which regions are underperforming in sales?
      - Which products are at risk of stockout?
      - Which stores have the highest number of orders?
      ```

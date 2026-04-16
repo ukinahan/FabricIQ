@@ -1,4 +1,4 @@
-# Prerequisites for Building Intelligent Solutions with Microsoft Fabric IQ & Foundry IQ & Work IQ – Hands-on Lab
+# Prerequisites for Building Intelligent Solutions with Microsoft Foundry IQ – Hands-on Lab
 
 ### ✅ Access Requirements
 - Contributor-level permission on the Azure Resource Group or Subscription.
@@ -23,213 +23,19 @@ The following Azure services will be deployed using an **ARM Template**:
   - Embedding Model: `text-embedding-ada-002`
 
 ---
-### Need to enable Ontology in Fabric tenant
 
-1. **Ontology item (preview)**, **Graph (preview)**, **XMLA endpoints**, and **Data agent item types (preview)** enabled on the tenant.
+1. **Data agent item types (preview)** enabled on the tenant.
 
 2. Navigate to [Fabric](app.powerbi.com). Click on **Settings** and select **Admin portal**.
 
    ![](https://github.com/TechEnablementExperiences/Microsoft-Fabric-and-Foundry-IQ/blob/main/Lab/media/pre-3.png)
 
-3. In the **tenant settings**, enable **Ontology item (preview)**.
-
-    ![](https://github.com/TechEnablementExperiences/Microsoft-Fabric-and-Foundry-IQ/blob/main/Lab/media/pre-2.png)
-
-4. Enable **Graph (preview)**.
-
-    ![](https://github.com/TechEnablementExperiences/Microsoft-Fabric-and-Foundry-IQ/blob/main/Lab/media/pre-3.png)
-
-5. Enable **XMLA endpoints**.
-
-   ![](https://github.com/TechEnablementExperiences/Microsoft-Fabric-and-Foundry-IQ/blob/main/Lab/media/pre-4.png)
-
-6. Enable **Data agent item types (preview)**.
+3. Enable **Data agent item types (preview)**.
 
     ![](https://github.com/TechEnablementExperiences/Microsoft-Fabric-and-Foundry-IQ/blob/main/Lab/media/pre-5.png)
 
 ---
 
-##  Lab Virtual Proctor – Prerequisites Guide
-
-This outlines the required Azure services, configurations, and setup needed before deploying and using the **Lab Virtual Proctor (RAG-based assistant)**.
-
----
-### 1. Azure Subscription
-- Active Azure subscription  
-- Contributor (or higher) access  
----
-### 2. Azure Function App
-- Python 3.10 / 3.11  
-- Consumption or Premium plan  
-- HTTP trigger enabled  
-
----
-### 3. Azure Storage Account
-- Blob storage enabled  
-- Container for image uploads (e.g., `lab-images`)  
-
----
-### 4. Azure AI Search
-- Vector search enabled  
-
----
-### 5. Azure OpenAI (Microsoft Foundry)
-- Chat model: `gpt-4o-mini`  
-- Embedding model: `text-embedding-ada-002` 
-
----
-### 6. (Optional) Microsoft Foundry Project
-- Centralized model and key management  
-
----
-
-### ✅ Ready Check
-- Function App created  
-- Storage configured  
-- Search index ready  
-- Models deployed  
-
----
-
-## Lab 3: Work IQ - Additional Prerequisites
-
-**Time to Setup:** 20-30 minutes
-
-### ✅ Prerequisites from Previous Labs
-
-Lab 3 builds directly on **Lab 1 (Fabric IQ)** and **Lab 2 (Foundry IQ)**. You must have completed both previous labs before starting Lab 3.
-
-**From Lab 1: Fabric IQ**
-- ✅ **Workspace** — Fabric workspace created and capacity allocated (F8 or F16 SKU)
-- ✅ **Lakehouse** — Data loaded with Stores, Products, Inventory, Campaigns tables
-- ✅ **Semantic Model** — Power BI semantic model with relationships
-- ✅ **Ontology** — Business ontology created from semantic model
-- ✅ **Eventhouse** — Real-time data flowing (inventory signals)
-- ✅ **Data Agent** — Fabric Data Agent connected to Ontology
-
-**From Lab 2: Foundry IQ**
-- ✅ **Foundry Hub & Project** — Provisioned in Microsoft Foundry
-- ✅ **LLM Models** — Deployed (gpt-4o-mini for chat, text-embedding-ada-002 for embeddings)
-- ✅ **Foundry Agents** — Supervisor Agent and at least one specialist agent created
-- ✅ **Tool Calling** — Agents can call Fabric Data Agents for structured data
-- ✅ **Knowledge Sources** — Enterprise documents integrated (policies, procedures)
-
----
-
-### ✅ Work IQ Specific Requirements
-
-**A. System Requirements**
-
-**Operating System:**
-- Windows 10/11, macOS, or Linux
-- Administrator access (for npm package installation)
-
-**Development Tools:**
-- **Node.js 18+** ([Download](https://nodejs.org/))
-- **npm** (comes with Node.js)
-- **Git** (optional, for cloning repositories)
-
-**Verify Installation:**
-```bash
-node --version    # Should show v18.0.0 or higher
-npm --version     # Should show 9.0.0 or higher
-```
-
----
-
-**B. Microsoft 365 Access**
-
-**Required Accounts:**
-- Microsoft 365 account with access to:
-  - ✅ **Outlook** — Email access (for sending/receiving notifications)
-  - ✅ **Microsoft Teams** — For task assignments and notifications
-  - ✅ **SharePoint/OneDrive** — For document updates and tracking
-  - ✅ **Microsoft 365 Admin Center** — For granting consent (admin only)
-
-**Required Permissions:**
-- Mail.Read, Mail.Send
-- Calendars.Read, Calendars.Write
-- Files.Read, Files.Write
-- Teams.Create, TeamsAppInstallation.Manage
-- Directory.Read.All (requires admin consent)
-
----
-
-**C. Work IQ Installation**
-
-**Option 1: GitHub Copilot CLI (Recommended)**
-
-If you have GitHub Copilot CLI installed:
-
-```bash
-copilot
-
-/plugin marketplace add microsoft/work-iq
-/plugin install workiq@work-iq
-```
-
-**Verify:** 
-```bash
-copilot
-workiq ask -q "What is my name?"
-```
-
-You should be prompted to authenticate and then get a response with your name.
-
----
-
-**Option 2: Standalone MCP Server (VS Code)**
-
-If you use VS Code with MCP server support:
-
-```bash
-npm install -g @microsoft/workiq
-# Or use npx without installing:
-npx -y @microsoft/workiq mcp
-```
-
-Add to VS Code `settings.json`:
-```json
-{
-  "mcpServers": {
-    "workiq": {
-      "command": "npx",
-      "args": ["-y", "@microsoft/workiq@latest", "mcp"]
-    }
-  }
-}
-```
-
-**Verify:**
-```bash
-workiq version
-```
-
----
-
-**D. Microsoft 365 Admin Consent (Required)**
-
-Work IQ needs permission to access your Microsoft 365 data. This requires **tenant administrator consent**.
-
-**If you are the tenant admin:**
-
-1. Go to this one-click consent URL:
-   ```
-   https://login.microsoftonline.com/common/oauth2/v2.0/authorize?
-   client_id=YOUR_CLIENT_ID&
-   scope=Mail.Read%20Calendars.Read%20Files.Read%20Directory.Read.All&
-   redirect_uri=http://localhost:3000&
-   response_type=code
-   ```
-
-2. Click "Accept" when prompted
-3. Grant admin consent for your organization
-
-**If you are NOT the tenant admin:**
-- Contact your Microsoft 365 administrator
-- Ask them to grant admin consent for the Work IQ application
-
----
 
 ### ✅ Integration Configuration
 
@@ -263,32 +69,7 @@ Project: "zava-retail-agents"
 Supervisor Agent: "Inventory Supervisor"
 ```
 
-**C. Work IQ Configuration**
 
-Create or update: `~/.workiq/config.json`
-
-```json
-{
-  "tenant": {
-    "tenantId": "YOUR_TENANT_ID",
-    "domain": "zava.com"
-  },
-  "fabric": {
-    "workspace": "Zava Retail",
-    "dataAgent": "Zava Inventory Agent",
-    "lakehouse": "zava_retail_lakehouse"
-  },
-  "foundry": {
-    "hub": "zava-foundry-hub",
-    "project": "zava-retail-agents",
-    "supervisorAgent": "Inventory Supervisor"
-  },
-  "m365": {
-    "notificationChannel": "teams",
-    "defaultApprover": "ashley.rodriguez@zava.com"
-  }
-}
-```
 
 **Find Your Tenant ID:**
 ```bash
@@ -305,31 +86,5 @@ Connect-MgGraph
 
 ---
 
-### ✅ Ready Check for Lab 3
 
-Before starting Lab 3, verify all of these:
 
-| Item | Status | How to Verify |
-|------|--------|--------------|
-| Node.js 18+ installed | ✅ | `node --version` |
-| npm installed | ✅ | `npm --version` |
-| Work IQ installed | ✅ | `workiq version` |
-| Work IQ can access M365 | ✅ | `workiq ask -q "Who am I?"` |
-| Fabric workspace exists | ✅ | Go to app.powerbi.com, see workspace |
-| Ontology created | ✅ | Can query: "Show me inventory levels" |
-| Foundry Hub exists | ✅ | Go to Microsoft Foundry portal |
-| Supervisor Agent created | ✅ | Can ask it a question |
-| Data Agent working | ✅ | Fabric IQ returns results |
-| Tenant admin consent granted | ✅ | No "Permission denied" errors |
-| Config file created | ✅ | File: `~/.workiq/config.json` |
-
----
-
-### Estimated Setup Time for Lab 3
-
-- **If everything is already installed:** 5 minutes (just verify)
-- **If you need to install Node.js:** 15 minutes
-- **If you need admin consent:** 20-30 minutes (depends on approval)
-- **If you need to reconfigure from scratch:** 45 minutes
-
-**Total:** 5-45 minutes depending on starting point

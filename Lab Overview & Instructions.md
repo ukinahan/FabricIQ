@@ -29,7 +29,7 @@ THIS DEMO/LAB PROVIDES CERTAIN SOFTWARE TECHNOLOGY AND PRODUCT FEATURES AND FUNC
 
 ## Overview
 
-![archi](https://github.com/TechEnablementExperiences/Microsoft-Fabric-and-Foundry-IQ/blob/main/Lab/media/Archinew.png)
+![archi](https://github.com/TechExperiences/Microsoft-Fabric-and-Foundry-IQ-v2/blob/FabricIQ/Lab/media/ArchiFabricIQ.png)
 
 # Fabric IQ Lab – Scenario Overview
 

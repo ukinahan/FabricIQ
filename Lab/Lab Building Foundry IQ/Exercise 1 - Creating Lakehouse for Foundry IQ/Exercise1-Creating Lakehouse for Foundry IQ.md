@@ -124,7 +124,45 @@ In this task of the workshop, you will be creating a Lakehouse.
 
     > Dont forget to rename **retail_ontology_package.iq.zip** file and remove .zip after all update completed.
 
-### Task 1.4: Create a data agent with an Lakehouse as the data source
+### Task 1.3: Loading data into Lakehouse
+#### Step 1: Import notebook 
+1. Navigate to your **Fabric workspace**.
+
+2. On the workspace homepage, click on the **Import** option.
+
+3. From the available options, select **Notebook**. 
+
+4. Choose **From this computer** as the source.
+
+    ![Notebookimport](../../media/Notebookimport.png) 
+
+5. Click on **Upload** to import the notebook.
+
+    ![UploadNotebook](../../media/UploadNotebook.png) 
+
+6. To browse the notebooks from your virtual machine, open File Explorer. Click on the address bar, type the path `C:\FabricIQLab\Notebooks`, then select the **Generate Ontology Data** notebook file and click on the **Open** button.
+
+     ![NBimport](../../media/NBimport.png) 
+
+
+7. After upload, notebook will be listed in the workspace area.
+
+    ![NotebookList](../../media/NotebookList.png) 
+
+8. Navigate to the Lakehouse that was created earlier and verify that the data is successfully loaded. 
+
+    ![LakehouseData](../../media/LHnavigation.png) 
+
+9. Go to the **Tables** section
+   and Click on the three dots (⋯) menu and select **Refresh** to load all table under **dbo** schema.
+
+    ![LakehouseData](../../media/tablerefresh.png) 
+
+10. Verify that Tables are created automatically
+    
+    ![LakehouseData](../../media/LakehouseData.png) 
+
+### Task 1.5: Create a data agent with an Lakehouse as the data source
 In this task, a **Data Agent** will be created in Fabric workspace and linked with **Lakehouse** data source.
 
 1. Navigate to your **Fabric Workspace**.
@@ -145,11 +183,11 @@ In this task, a **Data Agent** will be created in Fabric workspace and linked wi
 
     ![datasource](../../media/datasource.png)
 
-7. Choose the Ontology created in the previous lab, then click on **Add** and verify that the ontology is successfully attached.
+7. Choose the Ontology created in the previous lab, then click on **Add** and verify that the Lakehouse is successfully attached.
 
     ![FoundryDataAgentLakehouse](../../media/FoundryDataAgentLakehouse.png)
 
-## Task 1.5: Validate the data agent using natural language queries
+## Task 1.6: Validate the data agent using natural language queries
 1. Verify that the **Ontology (e.g., Retail_Ontology)** is successfully added under the **Data** tab in the Explorer pane.
   
      ![FoundryDataAgentInstruction](../../media/FoundryDataAgentInstruction.png)     

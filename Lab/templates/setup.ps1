@@ -458,80 +458,6 @@ Write-Host "     Indexer:    product-catalog-indexer (crawling Cosmos DB)"
 Write-Host ""
 Write-Host "[6/7] Pushing notebooks and ontology to VM..." -ForegroundColor Cyan
 
-# $VM_TARGET_PATH = "C:\FabricIQLab\Notebooks"
-# $NOTEBOOKS = @(
-#     "Notebook/Generate Realtime Inventory (1).ipynb",
-#     "Notebook/Auto Create Tables from Files.ipynb"
-# )
-
-# # Null-safe VM lookup: az vm list outputs nothing when no VMs exist.
-# # Using conditional array index [-1] picks the last element if output exists,
-# # otherwise defaults to "" — no string method calls needed.
-# $vmRawOut = @(az vm list --resource-group $RG --query "[0].name" -o tsv 2>$null)
-# $vmName   = if ($vmRawOut.Count -gt 0) { $vmRawOut[-1] } else { "" }
-# $vmRg     = $RG
-
-# if (-not $vmName) {
-#     Write-Host "     No VM found in $RG, searching subscription..." -ForegroundColor Yellow
-#     $vmRawName = @(az vm list --query "[0].name"          -o tsv 2>$null)
-#     $vmRawRg   = @(az vm list --query "[0].resourceGroup" -o tsv 2>$null)
-#     $vmName    = if ($vmRawName.Count -gt 0) { $vmRawName[-1] } else { "" }
-#     $vmRg      = if ($vmRawRg.Count   -gt 0) { $vmRawRg[-1]   } else { "" }
-# }
-
-# if ($vmName -and $vmName -ne "") {
-#     Write-Host "     Found VM: $vmName in $vmRg" -ForegroundColor Cyan
-
-#     # Create target directory on VM
-#     $null = az vm run-command invoke `
-#         --resource-group $vmRg `
-#         --name           $vmName `
-#         --command-id     RunPowerShellScript `
-#         --scripts        "New-Item -ItemType Directory -Path '$VM_TARGET_PATH' -Force | Out-Null" `
-#         --output none 2>&1
-
-#     $nbSuccess = 0
-#     foreach ($notebook in $NOTEBOOKS) {
-#         $notebookName = Split-Path $notebook -Leaf
-#         Write-Host "  '$notebookName'..." -NoNewline
-#         $tempNB = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), $notebookName)
-
-#         az storage blob download `
-#             --connection-string $SOURCE_CONNSTR `
-#             --container-name    $SOURCE_CONTAINER `
-#             --name              $notebook `
-#             --file              $tempNB `
-#             --output none 2>&1 | Out-Null
-
-#         if (Test-Path $tempNB) {
-#             $bytes          = [System.IO.File]::ReadAllBytes($tempNB)
-#             $encodedContent = [Convert]::ToBase64String($bytes)
-#             $vmFilePath     = "$VM_TARGET_PATH\$notebookName"
-#             $vmScript       = "[System.IO.File]::WriteAllBytes('$vmFilePath', [Convert]::FromBase64String('$encodedContent'))"
-
-#             az vm run-command invoke `
-#                 --resource-group $vmRg `
-#                 --name           $vmName `
-#                 --command-id     RunPowerShellScript `
-#                 --scripts        $vmScript `
-#                 --output none 2>&1 | Out-Null
-
-#             Remove-Item $tempNB -Force -ErrorAction SilentlyContinue
-
-#             if ($LASTEXITCODE -eq 0) {
-#                 $nbSuccess++
-#                 Write-Host " [OK]" -ForegroundColor Green
-#             } else {
-#                 Write-Host " [WARN] Push failed" -ForegroundColor Yellow
-#             }
-#         } else {
-#             Write-Host " [WARN] Could not download $notebookName" -ForegroundColor Yellow
-#         }
-#     }
-#     Write-Host "[OK] $nbSuccess/2 notebooks pushed to $VM_TARGET_PATH on $vmName" -ForegroundColor Green
-# } else {
-#     Write-Host "[WARN] No VM found. Re-run script after VM is available." -ForegroundColor Yellow
-# }
 $UrlMap = @{
     "Notebook/Create Ontology from Package.ipynb" = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Notebook/Create Ontology from Package.ipynb"
     "Notebook/Generate Ontology Data.ipynb"      = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Notebook/Generate Ontology Data.ipynb"
@@ -554,6 +480,7 @@ $UrlMap.Keys | Where-Object { $_ -like "Notebook/*" } | ForEach-Object {
 
     Write-Host "$name downloaded"
 }
+
 
 $path = "C:\FabricIQLab\Ontology"
 New-Item -ItemType Directory -Path $path -Force | Out-Null

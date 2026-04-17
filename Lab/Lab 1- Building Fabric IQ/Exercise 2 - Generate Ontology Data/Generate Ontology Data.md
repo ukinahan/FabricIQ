@@ -45,15 +45,15 @@ In this task of the workshop, you will be creating a Lakehouse.
 
    >**Note:** Both Tables and Files section is empty.
 
-8. To upload files, click **...** in Files section. Mouseover the **Upload** option and click **Upload files** option.
+8. To upload files, click **...** in Files section. Mouseover the **Upload** option and click **Upload files** option. It will open a right pan at right side to upload files.
 
-    ![MouseoverUploadFiles](../../media/MouseoverUploadFiles.png)
+    ![FileSelection](../../media/FileSelection.png)
 
 9. **Click** folder icon at right side to open and choose file path.
 
     ![ClickFolder](../../media/ClickFolder.png)
 
-10. To browse the files from your virtual machine, open File Explorer. Click on the address bar, type the path `C:\FabricIQLab\OntologyPackage`.
+10. To browse the files from your virtual machine, open File Explorer. Click on the address bar, type the path `C:\FabricIQLab\Ontology`.
 
     ![OntologyPackageFiles](../../media/OntologyPackageFiles.png)
 
@@ -65,11 +65,16 @@ In this task of the workshop, you will be creating a Lakehouse.
 
 12. Repeat point 11 to upload **fabriciq_ontology_accelerator-0.1.0-py3-none-any.whl** file
 
-13. Close the upload window once both file uploaded.
+13. Repeat same step to upload 
+**Zava Black Friday Return Policy**.doc file
+
+    ![returnpolicy](../../media/returnpolicy.png)
+
+14. Close the upload window once these files uploaded.
 
     ![CurrentUpload](../../media/CurrentUpload.png)
 
-14. Now, the **Files** section of the Lakehosue will how both files. 
+15. Now, the **Files** section of the Lakehosue will how both files. 
 
     ![LakehouseWithFiles](../../media/LakehouseWithFiles.png)
 

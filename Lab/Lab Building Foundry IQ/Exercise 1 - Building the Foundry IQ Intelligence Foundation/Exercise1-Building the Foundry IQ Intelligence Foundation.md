@@ -177,11 +177,13 @@ In this task of the workshop, you will be creating a Lakehouse.
 
     >Now, we are good to run this notebook.
 
-6. click **Run all** button at top banner and execute entire notebook cell by cell.
+6. Run the below cells to load batch data to the **Lakehouse**  
     - First cell will install .whl file to execute all refrerenced files.
+    ![RunFirstCell](../../media/RunFirstCell.png) 
     - Second cell will execute ontology package and load data in the Lakehouse
-
-        ![LakehouseDataCreation](../../media/LakehouseDataCreation.png) 
+    ![RunLakehouseCell](../../media/RunLakehouseCell.png) 
+    - After successful execution, result should be like below:
+    ![LakehouseDataCreation](../../media/LakehouseDataCreation.png) 
       
 7. Wait for the execution to complete successfully.
 

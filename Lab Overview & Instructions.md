@@ -239,35 +239,43 @@ You will see how:
 Together, **Microsoft Fabric, Fabric IQ, and Foundry IQ** create a single platform that connects **data, intelligence, and AI action** across the enterprise.
 
 
-### [Exercise 1: Provision the AI Foundry Foundation](/Lab/Lab%202-%20Building%20Foundry%20IQ/Exercise%201%20-%20Provision%20the%20AI%20Foundry%20Foundation/Exercise1-Provision%20the%20AI%20Foundry%20Foundation.md)
+
+
+### [Exercise 1: Building the Foundry IQ Intelligence Foundation](/Lab/https://github.com/TechExperiences/Microsoft-Fabric-and-Foundry-IQ-v2/blob/FoundryIQ/Lab/Lab%20Building%20Foundry%20IQ/Exercise%201%20-%20Creating%20Lakehouse%20for%20Foundry%20IQ/Exercise1-Creating%20Lakehouse%20for%20Foundry%20IQ.md)
+
+Establish the Data and Intelligence Foundation for Foundry IQ
+
+ **Task 1.1:** Build the Intelligence Foundation with Lakehouse and Data Agent 
+
+### [Exercise 2: Provision the AI Foundry Foundation](/Lab/Lab%202-%20Building%20Foundry%20IQ/Exercise%201%20-%20Provision%20the%20AI%20Foundry%20Foundation/Exercise1-Provision%20the%20AI%20Foundry%20Foundation.md)
 
 Set up governance, compute, models, and secure connectivity for the agentic platform.
 
- **Task 1.1:** Provision a Foundry Hub and project \
- **Task 1.2:** Deploy LLM and embedding models 
+ **Task 2.1:** Provision a Foundry Hub and project \
+ **Task 2.2:** Deploy LLM and embedding models 
  
-### [Exercise 2: Integrate Enterprise Knowledge via Foundry IQ](/Lab/Lab%202-%20Building%20Foundry%20IQ/Exercise%202%20-%20Integrate%20Enterprise%20Knowledge%20via%20Foundry%20IQ/Ex2-Integrate%20Enterprise%20Knowledge%20via%20Foundry%20IQ.md)
+### [Exercise 3: Integrate Enterprise Knowledge via Foundry IQ](/Lab/Lab%202-%20Building%20Foundry%20IQ/Exercise%202%20-%20Integrate%20Enterprise%20Knowledge%20via%20Foundry%20IQ/Ex2-Integrate%20Enterprise%20Knowledge%20via%20Foundry%20IQ.md)
 Connect the agent to live enterprise data using indexed and federated patterns for "Zero-ETL" RAG.
 
-  **Task 2.1:** Set up indexed sources for unstructured files and federated sources for real-time structured data retrieval \
-  **Task 2.2:** Connect to a Microsoft Fabric Lakehouse to enable direct access to enterprise data
+  **Task 3.1:** Set up indexed sources for unstructured files and federated sources for real-time structured data retrieval \
+  **Task 3.2:** Connect to a Microsoft Fabric Lakehouse to enable direct access to enterprise data
 
-### [Exercise 3: Build Intelligent Agents with Tool Calling](/Lab/Lab%202-%20Building%20Foundry%20IQ/Exercise%203%20-%20Build%20an%20intelligent%20agent%20with%20Tool%20Calling/Ex3-Build%20an%20intelligent%20agent%20with%20Tool%20Call.md)
+### [Exercise 4: Build Intelligent Agents with Tool Calling](/Lab/Lab%202-%20Building%20Foundry%20IQ/Exercise%203%20-%20Build%20an%20intelligent%20agent%20with%20Tool%20Calling/Ex3-Build%20an%20intelligent%20agent%20with%20Tool%20Call.md)
 Define agent behavior and enable tool‑based interactions.
 
- **Task 3.1:** Create agent persona and system instructions \
- **Task 3.2:** Attach configured knowledge sources to the agent \
- **Task 3.3:** Implement agent tool calling capabilities 
+ **Task 4.1:** Create agent persona and system instructions \
+ **Task 4.2:** Attach configured knowledge sources to the agent \
+ **Task 4.3:** Implement agent tool calling capabilities 
 
-### [Exercise 4: Multi-Agent Orchestration and Validation](/Lab/Lab%202-%20Building%20Foundry%20IQ/Exercise%204%20-%20Multi-Agent%20Orchestration%20and%20Validation/Ex4-Multi-Agent%20Orchestration%20and%20Validation.md)
+### [Exercise 5: Multi-Agent Orchestration and Validation](/Lab/Lab%202-%20Building%20Foundry%20IQ/Exercise%204%20-%20Multi-Agent%20Orchestration%20and%20Validation/Ex4-Multi-Agent%20Orchestration%20and%20Validation.md)
 Implement advanced agent-to-agent communication and verify the complete workflow.
 
- **Task 4.1:** Configure multi-agent orchestrator and specialist agents  
- **Task 4.2:** Validate the end-to-end agentic workflow \
- **Task 4.3:** Inspect the execution path using the Trace tool
+ **Task 5.1:** Configure multi-agent orchestrator and specialist agents  
+ **Task 5.2:** Validate the end-to-end agentic workflow \
+ **Task 5.3:** Inspect the execution path using the Trace tool
 
-### [Exercise 5: Observability, Evaluation & Guardrails](/Lab/Lab%202-%20Building%20Foundry%20IQ/Exercise%205%20-%20Observability%2C%20Evaluation%20%26%20Guardrails/Exercise5-Observability%2C%20Evaluation%20%26%20Guardrails.md)
+### [Exercise 6: Observability, Evaluation & Guardrails](/Lab/Lab%202-%20Building%20Foundry%20IQ/Exercise%205%20-%20Observability%2C%20Evaluation%20%26%20Guardrails/Exercise5-Observability%2C%20Evaluation%20%26%20Guardrails.md)
 Ensure monitoring, safety, and continuous evaluation.
 
- **Task 5.1:** Enforce guardrails and safety policies \
- **Task 5.2:** Define evaluation metrics and run offline/online assessments
+ **Task 6.1:** Enforce guardrails and safety policies \
+ **Task 6.2:** Define evaluation metrics and run offline/online assessments

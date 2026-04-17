@@ -101,24 +101,19 @@ In this task of the workshop, you will be creating a Lakehouse.
 
     ![OntologyPackageFiles](../../media/OntologyPackageFiles.png)
 
-11. Select **retail_ontology_package.iq** file and click **Upload**
+11. Select all files from this folder and click **Upload**
+    - **retail_ontology_package.iq** 
+    - **fabriciq_ontology_accelerator-0.1.0-py3-none-any.whl**
+    - **Zava Black Friday Return Policy**
 
-    ![UploadFiles](../../media/UploadFiles.png)
+    ![SelectAllFiles](../../media/SelectAllFiles.png)
+   
+12. Close the upload window once these files uploaded.
 
-    > Rename this file and remove .zip after all update completed.
+    ![CurrentUploads](../../media/CurrentUploads.png)
 
-12. Repeat point 11 to upload **fabriciq_ontology_accelerator-0.1.0-py3-none-any.whl** file
 
-13. Repeat same step to upload 
-**Zava Black Friday Return Policy**.doc file
-
-    ![returnpolicy](../../media/returnpolicy.png)
-
-14. Close the upload window once these files uploaded.
-
-    ![CurrentUpload](../../media/CurrentUpload.png)
-
-15. Now, the **Files** section of the Lakehosue has all three files. 
+13. Now, the **Files** section of the Lakehosue has all three files. 
 
     ![LakehouseWithFiles](../../media/LakehouseWithFiles.png)
 

@@ -23,8 +23,15 @@ $UrlMap.Keys | Where-Object { $_ -like "Notebook/*" } | ForEach-Object {
 
 $path = "C:\FabricIQLab\Ontology"
 New-Item -ItemType Directory -Path $path -Force | Out-Null
+<<<<<<< HEAD
 
 $UrlMap.Keys | Where-Object { $_ -like "Ontology/*" } | ForEach-Object {
+=======
+ 
+"Ontology/fabriciq_ontology_accelerator-0.1.0-py3-none-any.whl",
+"Ontology/Generate Ontology Data.ipynb" | ForEach-Object {
+ 
+>>>>>>> b518a19c5c35ced0d2695210257aded723ad8835
     $name = Split-Path $_ -Leaf
     $blobUrl = $UrlMap[$_] # Look up the unique URL
 

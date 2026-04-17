@@ -3,10 +3,9 @@ param(
     [string]$RGLocation    = "eastus"
 )
 
-# ── Source storage — fixed, read-only, never changes ─────────────────────────
-$SOURCE_ACCOUNT   = "sttechexpcommondata01"
-$SOURCE_CONTAINER = "fabriciqlab"
-$SOURCE_CONNSTR   = "DefaultEndpointsProtocol=https;AccountName=sttechexpcommondata01;AccountKey=vgAsavvgMomUpnpDs7PwJIitqQZriVmCbxSofHom5hg8q9R62kqVlkq8hyLFbUXY3884WK+THwNW+AStihstZA==;EndpointSuffix=core.windows.net"
+# ── Source storage blob URLs — set the public or SAS-enabled source blob URLs here ─────
+$SourceReturnPolicyUrl   = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Ontology/Zava Black Friday Return Policy.docx"
+$SourceProductCatalogUrl = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Cosmos DB/product-catalog.csv"
 
 $ARM_TEMPLATE = "./main_template.json"
 
@@ -19,7 +18,7 @@ Write-Host "============================================================" -Foreg
 # STEP 0: Verify deploy.json exists locally
 # ============================================================
 Write-Host ""
-Write-Host "[0/8] Verifying deploy.json..." -ForegroundColor Cyan
+Write-Host "[0/7] Verifying deploy.json..." -ForegroundColor Cyan
 
 if (-not (Test-Path $ARM_TEMPLATE)) {
     Write-Host "[FAIL] deploy.json not found in current directory." -ForegroundColor Red
@@ -32,7 +31,7 @@ Write-Host "[OK] deploy.json found" -ForegroundColor Green
 # STEP 1: Resolve Resource Group
 # ============================================================
 Write-Host ""
-Write-Host "[1/8] Resolving resource group..." -ForegroundColor Cyan
+Write-Host "[1/7] Resolving resource group..." -ForegroundColor Cyan
 
 if ($ResourceGroup) {
     $rgExists = az group exists --name $ResourceGroup
@@ -78,7 +77,7 @@ if ($ResourceGroup) {
 # STEP 2: Deploy ARM template and fetch keys
 # ============================================================
 Write-Host ""
-Write-Host "[2/8] Deploying Azure infrastructure via deploy.json (3-5 mins)..." -ForegroundColor Cyan
+Write-Host "[2/7] Deploying Azure infrastructure via deploy.json (3-5 mins)..." -ForegroundColor Cyan
 
 $deployRaw = az deployment group create `
     --resource-group $RG `
@@ -161,86 +160,16 @@ $COSMOS_ENDPOINT        = "https://$COSMOS_ACCOUNT.documents.azure.com:443"
 Write-Host "[OK] All connection strings ready" -ForegroundColor Green
 
 # ============================================================
-# STEP 3: Upload CSV files — sequential, one by one
-# Simple and reliable: download from source, upload to target.
+# STEP 3: Upload return policy document
 # ============================================================
 Write-Host ""
-Write-Host "[3/8] Uploading 14 CSV files to fabriciqlabdata container (sequential)..." -ForegroundColor Cyan
-
-$CSV_FILES = @(
-    "Lakehouse/dbo.campaigns.csv",
-    "Lakehouse/dbo.feedback.csv",
-    "Lakehouse/dbo.offlinesales.csv",
-    "Lakehouse/dbo.onlinesales.csv",
-    "Lakehouse/digital_experience.clickstream.csv",
-    "Lakehouse/digital_experience.webtraffic.csv",
-    "Lakehouse/marketing.customer.csv",
-    "Lakehouse/ontology.product.csv",
-    "Lakehouse/ontology.shiftschedule.csv",
-    "Lakehouse/ontology.store.csv",
-    "Lakehouse/ontology.storemanager.csv",
-    "Lakehouse/ontology.thermostat.csv",
-    "Lakehouse/operations.inventory.csv",
-    "Lakehouse/operations.storeinventory.csv"
-)
-
-$csvSuccess = 0
-
-foreach ($file in $CSV_FILES) {
-    $blobName = Split-Path $file -Leaf
-    Write-Host "  Uploading $blobName..." -NoNewline
-
-    # Step A: Download from source storage to temp file
-    $tmpFile = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), $blobName)
-
-    az storage blob download `
-        --connection-string $SOURCE_CONNSTR `
-        --container-name    $SOURCE_CONTAINER `
-        --name              $file `
-        --file              $tmpFile `
-        --output none 2>&1 | Out-Null
-
-    if (-not (Test-Path $tmpFile)) {
-        Write-Host " [WARN] Download failed from source" -ForegroundColor Yellow
-        continue
-    }
-
-    # Step B: Upload from temp file to target storage
-    az storage blob upload `
-        --connection-string $TARGET_STORAGE_CONNSTR `
-        --container-name    "fabriciqlabdata" `
-        --name              $blobName `
-        --file              $tmpFile `
-        --overwrite `
-        --output none 2>&1 | Out-Null
-
-    $uploadOk = ($LASTEXITCODE -eq 0)
-
-    Remove-Item $tmpFile -Force -ErrorAction SilentlyContinue
-
-    if ($uploadOk) {
-        Write-Host " [OK]" -ForegroundColor Green
-        $csvSuccess++
-    } else {
-        Write-Host " [WARN] Upload to target failed" -ForegroundColor Yellow
-    }
-}
-
-Write-Host "[OK] $csvSuccess/14 CSV files uploaded to fabriciqlabdata" -ForegroundColor Green
-
-# ============================================================
-# STEP 4: Upload return policy document
-# ============================================================
-Write-Host ""
-Write-Host "[4/8] Uploading return policy document..." -ForegroundColor Cyan
+Write-Host "[3/7] Uploading return policy document..." -ForegroundColor Cyan
 
 $tempReturn = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), "returnpolicy.docx")
 
 az storage blob download `
-    --connection-string $SOURCE_CONNSTR `
-    --container-name    $SOURCE_CONTAINER `
-    --name              "Retunpolicy/Zava Black Friday Return Policy.docx" `
-    --file              $tempReturn `
+    --blob-url $SourceReturnPolicyUrl `
+    --file     $tempReturn `
     --output none 2>&1 | Out-Null
 
 if (Test-Path $tempReturn) {
@@ -272,7 +201,7 @@ if (Test-Path $tempReturn) {
 # no process launch overhead. Fast (~15 sec for 68 rows).
 # ============================================================
 Write-Host ""
-Write-Host "[5/8] Loading product catalog into Cosmos DB..." -ForegroundColor Cyan
+Write-Host "[4/7] Loading product catalog into Cosmos DB..." -ForegroundColor Cyan
 
 function Get-CosmosAuthHeader {
     param(
@@ -294,10 +223,8 @@ function Get-CosmosAuthHeader {
 $tempCsv = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), "product-catalog.csv")
 
 az storage blob download `
-    --connection-string $SOURCE_CONNSTR `
-    --container-name    $SOURCE_CONTAINER `
-    --name              "Cosmos DB/product-catalog.csv" `
-    --file              $tempCsv `
+    --blob-url $SourceProductCatalogUrl `
+    --file     $tempCsv `
     --output none 2>&1 | Out-Null
 
 if (-not (Test-Path $tempCsv)) {
@@ -385,7 +312,7 @@ if (-not (Test-Path $tempCsv)) {
 # STEP 6: Set up AI Search index, datasource, and indexer
 # ============================================================
 Write-Host ""
-Write-Host "[6/8] Setting up AI Search index, datasource and indexer..." -ForegroundColor Cyan
+Write-Host "[5/7] Setting up AI Search index, datasource and indexer..." -ForegroundColor Cyan
 
 $searchKey = (az search admin-key show `
     --resource-group $RG `
@@ -526,99 +453,52 @@ Write-Host "     Datasource: product-catalog-datasource"
 Write-Host "     Indexer:    product-catalog-indexer (crawling Cosmos DB)"
 
 # ============================================================
-# STEP 7: Push Return Policy file to VM
+# STEP 7: Push notebooks to VM
 # ============================================================
-$path = "C:\FabricIQLab\Retunpolicy"
+Write-Host ""
+Write-Host "[6/7] Pushing notebooks and ontology to VM..." -ForegroundColor Cyan
+
+$UrlMap = @{
+    "Notebook/Generate Ontology Data.ipynb"      = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Notebook/Generate Ontology Data.ipynb"
+    "Ontology/fabriciq_ontology_accelerator-0.1.0-py3-none-any.whl" = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Ontology/fabriciq_ontology_accelerator-0.1.0-py3-none-any.whl"
+    "Ontology/retail_ontology_package.iq.zip" = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Ontology/retail_ontology_package.iq.zip"
+    "Ontology/Zava Black Friday Return Policy.docx"= "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Ontology/Zava Black Friday Return Policy.docx"
+    }
+
+$path = "C:\FabricIQLab\Notebooks"
 New-Item -ItemType Directory -Path $path -Force | Out-Null
 
-"Retunpolicy/Zava Black Friday Return Policy.docx" | ForEach-Object {
-
+$UrlMap.Keys | Where-Object { $_ -like "Notebook/*" } | ForEach-Object {
     $name = Split-Path $_ -Leaf
+    $blobUrl = $UrlMap[$_] # Look up the unique URL
 
     az storage blob download `
-        --connection-string $SOURCE_CONNSTR `
-        --container-name $SOURCE_CONTAINER `
-        --name $_ `
+        --blob-url $blobUrl `
         --file (Join-Path $path $name) `
         --only-show-errors 2>$null | Out-Null
 
     Write-Host "$name downloaded"
 }
 
-# ------------------------------------------------------------
-# OLD CODE: Push Return Policy to VM via az vm run-command
-# (downloads to the VM itself using Base64 encoding)
-# Uncomment this block and remove the code above to use it.
-# ------------------------------------------------------------
-# $VM_RETURNPOLICY_PATH = "C:\FabricIQLab\Retunpolicy"
-# $RETURN_POLICY_BLOB   = "Retunpolicy/Zava Black Friday Return Policy.docx"
-#
-# $vmRawOut = @(az vm list --resource-group $RG --query "[0].name" -o tsv 2>$null)
-# $vmName   = if ($vmRawOut.Count -gt 0) { $vmRawOut[-1] } else { "" }
-# $vmRg     = $RG
-#
-# if (-not $vmName) {
-#     Write-Host "     No VM found in $RG, searching subscription..." -ForegroundColor Yellow
-#     $vmRawName = @(az vm list --query "[0].name"          -o tsv 2>$null)
-#     $vmRawRg   = @(az vm list --query "[0].resourceGroup" -o tsv 2>$null)
-#     $vmName    = if ($vmRawName.Count -gt 0) { $vmRawName[-1] } else { "" }
-#     $vmRg      = if ($vmRawRg.Count   -gt 0) { $vmRawRg[-1]   } else { "" }
-# }
-#
-# if ($vmName -and $vmName -ne "") {
-#     Write-Host "     Found VM: $vmName in $vmRg" -ForegroundColor Cyan
-#
-#     $null = az vm run-command invoke `
-#         --resource-group $vmRg `
-#         --name           $vmName `
-#         --command-id     RunPowerShellScript `
-#         --scripts        "New-Item -ItemType Directory -Path '$VM_RETURNPOLICY_PATH' -Force | Out-Null" `
-#         --output none 2>&1
-#
-#     $rpFileName = Split-Path $RETURN_POLICY_BLOB -Leaf
-#     Write-Host "  '$rpFileName'..." -NoNewline
-#     $tempRP = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), $rpFileName)
-#
-#     az storage blob download `
-#         --connection-string $SOURCE_CONNSTR `
-#         --container-name    $SOURCE_CONTAINER `
-#         --name              $RETURN_POLICY_BLOB `
-#         --file              $tempRP `
-#         --output none 2>&1 | Out-Null
-#
-#     if (Test-Path $tempRP) {
-#         $bytes          = [System.IO.File]::ReadAllBytes($tempRP)
-#         $encodedContent = [Convert]::ToBase64String($bytes)
-#         $vmFilePath     = "$VM_RETURNPOLICY_PATH\$rpFileName"
-#         $vmScript       = "[System.IO.File]::WriteAllBytes('$vmFilePath', [Convert]::FromBase64String('$encodedContent'))"
-#
-#         az vm run-command invoke `
-#             --resource-group $vmRg `
-#             --name           $vmName `
-#             --command-id     RunPowerShellScript `
-#             --scripts        $vmScript `
-#             --output none 2>&1 | Out-Null
-#
-#         Remove-Item $tempRP -Force -ErrorAction SilentlyContinue
-#
-#         if ($LASTEXITCODE -eq 0) {
-#             Write-Host " [OK]" -ForegroundColor Green
-#             Write-Host "[OK] Return Policy pushed to $VM_RETURNPOLICY_PATH on $vmName" -ForegroundColor Green
-#         } else {
-#             Write-Host " [WARN] Push to VM failed" -ForegroundColor Yellow
-#         }
-#     } else {
-#         Write-Host " [WARN] Could not download $rpFileName from source" -ForegroundColor Yellow
-#     }
-# } else {
-#     Write-Host "[WARN] No VM found. Re-run script after VM is available." -ForegroundColor Yellow
-# }
+$path = "C:\FabricIQLab\Ontology"
+New-Item -ItemType Directory -Path $path -Force | Out-Null
 
+$UrlMap.Keys | Where-Object { $_ -like "Ontology/*" } | ForEach-Object {
+    $name = Split-Path $_ -Leaf
+    $blobUrl = $UrlMap[$_] # Look up the unique URL
+
+    az storage blob download `
+        --blob-url $blobUrl `
+        --file (Join-Path $path $name) `
+        --only-show-errors 2>$null | Out-Null
+
+    Write-Host "$name downloaded"
+}
 # ============================================================
 # STEP 8: Verify indexer status
 # ============================================================
 Write-Host ""
-Write-Host "[8/8] Verifying indexer status..." -ForegroundColor Cyan
+Write-Host "[7/7] Verifying indexer status..." -ForegroundColor Cyan
 
 Start-Sleep -Seconds 15
 
@@ -657,7 +537,6 @@ Write-Host " Setup Complete!" -ForegroundColor Green
 Write-Host "============================================================" -ForegroundColor Cyan
 Write-Host " Resource Group:  $RG"
 Write-Host " Storage:         $STORAGE_ACCOUNT"
-Write-Host "   fabriciqlabdata  -> 14 CSV files"
 Write-Host "   returnpolicy     -> Zava Black Friday Return Policy.docx"
 Write-Host " Cosmos DB:       $COSMOS_ACCOUNT"
 Write-Host "   Database:        $COSMOS_DB"
@@ -667,5 +546,5 @@ Write-Host "   Index:           product-catalog-index"
 Write-Host "   Datasource:      product-catalog-datasource"
 Write-Host "   Indexer:         product-catalog-indexer (crawling)"
 Write-Host " AI Foundry:      $AI_FOUNDRY"
-Write-Host " Return Policy:   $VM_RETURNPOLICY_PATH (on VM $vmName)"
+Write-Host " Notebooks:       $VM_TARGET_PATH"
 Write-Host "============================================================" -ForegroundColor Cyan

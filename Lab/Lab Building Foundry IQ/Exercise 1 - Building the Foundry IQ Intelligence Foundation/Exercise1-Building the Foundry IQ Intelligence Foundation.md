@@ -97,7 +97,7 @@ In this task of the workshop, you will be creating a Lakehouse.
 
     ![ClickFolder](../../media/ClickFolder.png)
 
-10. To browse the files from your virtual machine, open File Explorer. Click on the address bar, type the path `C:\FabricIQLab\OntologyPackage`.
+10. To browse the files from your virtual machine, open File Explorer. Click on the address bar, type the path `C:\FabricIQLab\Ontology`.
 
     ![OntologyPackageFiles](../../media/OntologyPackageFiles.png)
 

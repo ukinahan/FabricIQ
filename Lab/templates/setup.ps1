@@ -20,9 +20,7 @@ New-Item -ItemType Directory -Path $path -Force | Out-Null
 $path = "C:\FabricIQLab\Ontology"
 New-Item -ItemType Directory -Path $path -Force | Out-Null
  
-"Ontology/Create Ontology from Package.ipynb",
 "Ontology/fabriciq_ontology_accelerator-0.1.0-py3-none-any.whl",
-"Ontology/retail_ontology_package.iq.zip",
 "Ontology/Generate Ontology Data.ipynb" | ForEach-Object {
  
     $name = Split-Path $_ -Leaf

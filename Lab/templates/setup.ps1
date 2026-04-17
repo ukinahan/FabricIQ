@@ -547,5 +547,6 @@ Write-Host "   Index:           product-catalog-index"
 Write-Host "   Datasource:      product-catalog-datasource"
 Write-Host "   Indexer:         product-catalog-indexer (crawling)"
 Write-Host " AI Foundry:      $AI_FOUNDRY"
-Write-Host " Notebooks:       $VM_TARGET_PATH"
+Write-Host " Notebooks:       C:\FabricIQLab\Notebooks"
+Write-Host " Ontology:        C:\FabricIQLab\Ontology"
 Write-Host "============================================================" -ForegroundColor Cyan

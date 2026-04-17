@@ -459,7 +459,7 @@ Write-Host ""
 Write-Host "[6/7] Pushing notebooks and ontology to VM..." -ForegroundColor Cyan
 
 $UrlMap = @{
-    "Notebook/Generate Ontology Data.ipynb"      = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Notebook/Generate Ontology Data.ipynb"
+    "Notebook/Generate Lakehouse Data.ipynb"      = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Notebook/Generate Lakehouse Data.ipynb"
     "Ontology/fabriciq_ontology_accelerator-0.1.0-py3-none-any.whl" = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Ontology/fabriciq_ontology_accelerator-0.1.0-py3-none-any.whl"
     "Ontology/retail_ontology_package.iq.zip" = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Ontology/retail_ontology_package.iq.zip"
     "Ontology/Zava Black Friday Return Policy.docx"= "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Ontology/Zava Black Friday Return Policy.docx"

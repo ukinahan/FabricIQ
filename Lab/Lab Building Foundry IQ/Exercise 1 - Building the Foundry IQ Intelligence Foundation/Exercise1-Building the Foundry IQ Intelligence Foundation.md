@@ -1,4 +1,4 @@
-# Exercise 1: Creating Fabric Lakehouse for Foundry IQ
+# Exercise 1: Building the Foundry IQ Intelligence Foundation
 A dedicated **Microsoft Fabric** workspace is established to serve as the centralized foundation for all **Fabric IQ** capabilities, enabling seamless integration of data, analytics, and AI-driven insights. **Lakehouse** will created in Fabric workspace to build  **Foundry IQ** agent.
 
 **Eva** (**Data Engineer**) is tasked by **Rupesh** to create a governed workspace where **Fabric IQ** artifacts can live securely.

@@ -47,7 +47,7 @@ In this task of the workshop, you will be creating a Lakehouse.
 
 8. To upload files, click **...** in Files section. Mouseover the **Upload** option and click **Upload files** option.
 
-    ![MouseoverUploadFiles](../../media/MouseoverUploadFiles.png)
+    ![FileSelection](../../media/FileSelection.png)
 
 9. **Click** folder icon at right side to open and choose file path.
 

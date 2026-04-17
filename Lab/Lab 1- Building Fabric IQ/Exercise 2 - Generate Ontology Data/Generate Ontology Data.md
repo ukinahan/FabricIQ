@@ -45,7 +45,7 @@ In this task of the workshop, you will be creating a Lakehouse.
 
    >**Note:** Both Tables and Files section is empty.
 
-8. To upload files, click **...** in Files section. Mouseover the **Upload** option and click **Upload files** option.
+8. To upload files, click **...** in Files section. Mouseover the **Upload** option and click **Upload files** option. It will open a right pan at right side to upload files.
 
     ![FileSelection](../../media/FileSelection.png)
 
@@ -53,7 +53,7 @@ In this task of the workshop, you will be creating a Lakehouse.
 
     ![ClickFolder](../../media/ClickFolder.png)
 
-10. To browse the files from your virtual machine, open File Explorer. Click on the address bar, type the path `C:\FabricIQLab\OntologyPackage`.
+10. To browse the files from your virtual machine, open File Explorer. Click on the address bar, type the path `C:\FabricIQLab\Ontology`.
 
     ![OntologyPackageFiles](../../media/OntologyPackageFiles.png)
 

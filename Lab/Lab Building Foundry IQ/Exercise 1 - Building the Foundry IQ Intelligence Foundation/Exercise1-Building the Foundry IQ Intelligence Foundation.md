@@ -140,7 +140,7 @@ In this task of the workshop, you will be creating a Lakehouse.
 
     ![UploadNotebook](../../media/UploadNotebook.png) 
 
-6. To browse the notebooks from your virtual machine, open File Explorer. Click on the address bar, type the path `C:\FabricIQLab\Notebooks`, then select the **Generate Ontology Data** notebook file and click on the **Open** button.
+6. To browse the notebooks from your virtual machine, open File Explorer. Click on the address bar, type the path `C:\FabricIQLab\Notebooks`, then select the **Generate Lakehouse Data** notebook file and click on the **Open** button.
 
      ![NBimport](../../media/NBimport.png) 
 
@@ -150,7 +150,7 @@ In this task of the workshop, you will be creating a Lakehouse.
     ![NotebookList](../../media/NotebookList.png) 
 
 #### Step 2: Execute notebook
-1. Click **Generate Ontology Data** notebook from the list.
+1. Click **Generate Lakehouse Data** notebook from the list.
   
      ![NBdirection](../../media/NBdirection.png)
   
@@ -177,13 +177,11 @@ In this task of the workshop, you will be creating a Lakehouse.
 
     >Now, we are good to run this notebook.
 
-6. Run the below cells to load batch data to the **Lakehouse**  
+6. click **Run all** button at top banner and execute entire notebook cell by cell.
     - First cell will install .whl file to execute all refrerenced files.
-    ![RunFirstCell](../../media/RunFirstCell.png) 
     - Second cell will execute ontology package and load data in the Lakehouse
-    ![RunLakehouseCell](../../media/RunLakehouseCell.png) 
-    - After successful execution, result should be like below:
-    ![LakehouseDataCreation](../../media/LakehouseDataCreation.png) 
+
+        ![LakehouseDataCreation](../../media/LakehouseDataCreation.png) 
       
 7. Wait for the execution to complete successfully.
 

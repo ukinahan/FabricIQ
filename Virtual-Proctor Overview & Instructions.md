@@ -1,4 +1,4 @@
-# Building Intelligent Solutions with Virtual Proctor
+# Virtual AI Proctor for Real‑Time Troubleshooting & Guided Execution
  
 **DISCLAIMER**
  
@@ -80,8 +80,3 @@ Before moving forward, the proctor must confirm:
   >**Example:**
   > - “Have you successfully created the Lakehouse?”
   > - “Can you query your ontology using natural language?”
-
-# Proctor Instruction Framework
- 
-# Table of Contents
-

@@ -123,7 +123,6 @@ By the end of the lab, you will see how:
 - **Fabric IQ** creates a **shared business language across humans and AI**.  
 - **Real-time intelligence** drives **operational awareness** . 
 - **Foundry IQ** powers **safe, collaborative, multi-agent AI systems**.  
-- **Work IQ** enables **in-flow execution within Microsoft 365**.  
 - Organizations move from **analytics to intelligence to action to automated execution**.
  
 # Table of Contents

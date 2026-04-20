@@ -1,4 +1,4 @@
-# Prerequisites for Building Intelligent Solutions with Virtual Proctor – Hands-on Lab
+# Prerequisites for Building Intelligent Solutions with Virtual Proctor
 
 ##  Lab Virtual Proctor – Prerequisites Guide
 

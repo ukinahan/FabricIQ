@@ -1,4 +1,4 @@
-# Prerequisites for Building Intelligent Solutions with Virtual Proctor
+# Virtual AI Proctor for Real‑Time Troubleshooting & Guided Execution
 
 ##  Lab Virtual Proctor – Prerequisites Guide
 

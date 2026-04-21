@@ -60,7 +60,7 @@ You need to know your:
 - **Foundry Hub ID** (created in Lab 2, Exercise 1)
 - **Foundry Project Name** (where agents live)
 - **Supervisor Agent Name** (created in Lab 2, Exercise 3)
-- **Model Deployment IDs** (gpt-4o-mini and embeddings)
+- **Model Deployment IDs** (gpt-4o for chat and text-embedding-ada-002 for embeddings)
 
 **Example:**
 ```
@@ -68,22 +68,6 @@ Hub: "zava-foundry-hub"
 Project: "zava-retail-agents"
 Supervisor Agent: "Inventory Supervisor"
 ```
-
-
-
-**Find Your Tenant ID:**
-```bash
-# Option 1: From Azure Portal
-# Settings → Properties → Tenant ID
-
-# Option 2: From PowerShell
-Connect-MgGraph
-(Get-MgOrganization).Id
-
-# Option 3: From M365 Admin Center
-# Settings → Org Settings → Organization profile
-```
-
 ---
 
 

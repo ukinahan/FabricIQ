@@ -74,7 +74,7 @@ This outlines the required Azure services, configurations, and setup needed befo
 
 ---
 ### 5. Azure OpenAI (Microsoft Foundry)
-- Chat model: `gpt-4o-mini`  
+- Chat model: `gpt-4o`  
 - Embedding model: `text-embedding-ada-002` 
 
 ---
@@ -109,7 +109,7 @@ Lab 3 builds directly on **Lab 1 (Fabric IQ)** and **Lab 2 (Foundry IQ)**. You m
 
 **From Lab 2: Foundry IQ**
 - ✅ **Foundry Hub & Project** — Provisioned in Microsoft Foundry
-- ✅ **LLM Models** — Deployed (gpt-4o-mini for chat, text-embedding-ada-002 for embeddings)
+- ✅ **LLM Models** — Deployed (gpt-4o for chat, text-embedding-ada-002 for embeddings)
 - ✅ **Foundry Agents** — Supervisor Agent and at least one specialist agent created
 - ✅ **Tool Calling** — Agents can call Fabric Data Agents for structured data
 - ✅ **Knowledge Sources** — Enterprise documents integrated (policies, procedures)
@@ -254,7 +254,7 @@ You need to know your:
 - **Foundry Hub ID** (created in Lab 2, Exercise 1)
 - **Foundry Project Name** (where agents live)
 - **Supervisor Agent Name** (created in Lab 2, Exercise 3)
-- **Model Deployment IDs** (gpt-4o-mini and embeddings)
+- **Model Deployment IDs** (gpt-4o for chat and text-embedding-ada-002 for embeddings)
 
 **Example:**
 ```

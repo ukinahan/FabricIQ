@@ -72,7 +72,7 @@ You need to know your:
 - **Foundry Hub ID** (created in Lab 2, Exercise 1)
 - **Foundry Project Name** (where agents live)
 - **Supervisor Agent Name** (created in Lab 2, Exercise 3)
-- **Model Deployment IDs** (gpt-4o-mini and embeddings)
+- **Model Deployment IDs** (gpt-4o for chat and text-embedding-ada-002 for embeddings)
 
 **Example:**
 ```
@@ -80,3 +80,4 @@ Hub: "zava-foundry-hub"
 Project: "zava-retail-agents"
 Supervisor Agent: "Inventory Supervisor"
 ```
+---

@@ -45,31 +45,29 @@ In this task of the workshop, you will be creating a Lakehouse.
 
    >**Note:** Both Tables and Files section is empty.
 
-8. To upload files, click **...** in Files section. Mouseover the **Upload** option and click **Upload files** option.
+8. To upload files, click **...** in Files section. Mouseover the **Upload** option and click **Upload files** option. It will open a right pan at right side to upload files.
 
-    ![MouseoverUploadFiles](../../media/MouseoverUploadFiles.png)
+    ![FileSelection](../../media/FileSelection.png)
 
 9. **Click** folder icon at right side to open and choose file path.
 
     ![ClickFolder](../../media/ClickFolder.png)
 
-10. To browse the files from your virtual machine, open File Explorer. Click on the address bar, type the path `C:\FabricIQLab\OntologyPackage`.
+10. To browse the files from your virtual machine, open File Explorer. Click on the address bar, type the path `C:\FabricIQLab\Ontology`.
 
     ![OntologyPackageFiles](../../media/OntologyPackageFiles.png)
 
-11. Select **retail_ontology_package.iq** file and click **Upload**
+11. Select below files from this folder and click **Upload**
+    - **retail_ontology_package.iq** 
+    - **fabriciq_ontology_accelerator-0.1.0-py3-none-any.whl**
+    
+    ![SelectAllFiles](../../media/SelectAllFiles.png)
 
-    ![UploadFiles](../../media/UploadFiles.png)
-
-    > Rename this file and remove .zip after all update completed.
-
-12. Repeat point 11 to upload **fabriciq_ontology_accelerator-0.1.0-py3-none-any.whl** file
-
-13. Close the upload window once both file uploaded.
+12. Close the upload window once both file uploaded.
 
     ![CurrentUpload](../../media/CurrentUpload.png)
 
-14. Now, the **Files** section of the Lakehosue will how both files. 
+13. Now, the **Files** section of the Lakehosue will how both files. 
 
     ![LakehouseWithFiles](../../media/LakehouseWithFiles.png)
 

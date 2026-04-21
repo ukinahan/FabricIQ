@@ -2,9 +2,9 @@
 
 ## Summary
 
-This demo focuses on setting up and using the Microsoft Work IQ CLI to enable calendar-based interactions. It covers installing and configuring the Work IQ plugins, authenticating through the Copilot CLI, and activating the tools.
+This demo focuses on setting up and using the GitHub Copilot CLI with Microsoft Work IQ plugins. It covers installing the required plugins, authenticating through the CLI, and enabling tool integration.
 
-Once set up, the agent uses Work IQ calendar integration to retrieve upcoming meetings and demonstrate tool-calling functionality directly from the CLI.
+Once configured, the agent interacts with the Work IQ tools to retrieve upcoming meetings, demonstrating how tool-calling works directly within the CLI environment.
 
 ### Task 2.1: Install and Configure Microsoft Work IQ CLI
 
@@ -20,11 +20,7 @@ Once set up, the agent uses Work IQ calendar integration to retrieve upcoming me
 
     ![Select step 3](../media/image15.png)
 
-4. Type your **username or email id**, then click on **Next**.
-
-    ![Select step 3](../media/image15.png)
-
-5. Type your **password**, then click on **Next**.
+4. Type your **password**, then click on **Next**.
 
     ![Select step 3](../media/image16.png)
 
@@ -36,8 +32,9 @@ Once set up, the agent uses Work IQ calendar integration to retrieve upcoming me
 
 7. Enter the following commands one by one, pressing **Enter** after each command, then review response.
 ```bash
-/plugin marketplace add microsoft/work-iq
-/plugin install workiq@work-iq
+/plugin marketplace add github/copilot-plugins
+/plugin install workiq@copilot-plugins
+
 /plugin install microsoft-365-agents-toolkit@work-iq
 /plugin install workiq-productivity@work-iq
 ```
@@ -64,4 +61,9 @@ Once set up, the agent uses Work IQ calendar integration to retrieve upcoming me
 - How to add and install required Work IQ plugins to enable productivity and Microsoft 365 agent capabilities.
 - How to activate and use Work IQ tools from the CLI to interact with calendar data.
 - How to trigger tool-calling using natural language prompts to retrieve upcoming meetings and validate responses.
+
+
+### Next Exercise
+
+In the next exercise, we will review how the approved inventory transfer actions are executed within the workflow and observe how the system tracks the in-progress status of stock movements across stores.
 

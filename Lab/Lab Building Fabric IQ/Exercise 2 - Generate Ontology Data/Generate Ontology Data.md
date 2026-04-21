@@ -55,7 +55,7 @@ In this task of the workshop, you will be creating a Lakehouse.
 
 10. To browse the files from your virtual machine, open File Explorer. Click on the address bar, type the path `C:\FabricIQLab\Ontology`.
 
-    ![OntologyPackageFiles](../../media/OntologyPackageFiles.png)
+    ![OntologyPackageTwoFiles](../../media/OntologyPackageTwoFiles.png)
 
 11. Select below files from this folder and click **Upload**
     - **retail_ontology_package.iq** 

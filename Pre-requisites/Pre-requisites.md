@@ -25,7 +25,7 @@ This outlines the required Azure services, configurations, and setup needed befo
 
 ---
 ### 5. Azure OpenAI (Microsoft Foundry)
-- Chat model: `gpt-4o-mini`  
+- Chat model: `gpt-4o`  
 - Embedding model: `text-embedding-ada-002` 
 
 ---

@@ -83,7 +83,7 @@ $deployRaw = az deployment group create `
     --resource-group $RG `
     --template-file  $ARM_TEMPLATE `
     --query          "properties.outputs" `
-    -o json 2>&1
+    -o json
 
 $deployOutput = $deployRaw | ConvertFrom-Json
 

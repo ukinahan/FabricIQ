@@ -25,7 +25,7 @@ if (-not (Test-Path $ARM_TEMPLATE)) {
     Write-Host "       Place deploy.json alongside setup.ps1 and re-run." -ForegroundColor Red
     exit 1
 }
-Write-Host "[OK] deploy.json found" -ForegroundColor Green
+Write-Host "[OK] main_template.json found" -ForegroundColor Green
 
 # ============================================================
 # STEP 1: Resolve Resource Group
@@ -45,8 +45,9 @@ if ($ResourceGroup) {
         $RG = $ResourceGroup
     }
 } else {
-    $existingRGs = az group list --query "[].name" -o tsv
-    $rgList = $existingRGs -split "`n" | Where-Object { $_.Trim() -ne "" }
+        $existingRGs = @(az group list --query "[].name" -o tsv)
+        $rgList = @($existingRGs | Where-Object { $_.Trim() -ne "" })
+ 
 
     if ($rgList.Count -eq 0) {
         $RG = "rg-fabriciqlab-$(Get-Random -Maximum 9999)"
@@ -83,7 +84,7 @@ $deployRaw = az deployment group create `
     --resource-group $RG `
     --template-file  $ARM_TEMPLATE `
     --query          "properties.outputs" `
-    -o json 2>&1
+    -o json
 
 $deployOutput = $deployRaw | ConvertFrom-Json
 

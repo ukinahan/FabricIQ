@@ -45,8 +45,9 @@ if ($ResourceGroup) {
         $RG = $ResourceGroup
     }
 } else {
-    $existingRGs = az group list --query "[].name" -o tsv
-    $rgList = $existingRGs -split "`n" | Where-Object { $_.Trim() -ne "" }
+        $existingRGs = @(az group list --query "[].name" -o tsv)
+        $rgList = @($existingRGs | Where-Object { $_.Trim() -ne "" })
+ 
 
     if ($rgList.Count -eq 0) {
         $RG = "rg-fabriciqlab-$(Get-Random -Maximum 9999)"

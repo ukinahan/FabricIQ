@@ -11,18 +11,18 @@ $ARM_TEMPLATE = "./main_template.json"
 
 Write-Host ""
 Write-Host "============================================================" -ForegroundColor Cyan
-Write-Host "  FabricIQ Lab - Azure Resource Setup  v3.0" -ForegroundColor Cyan
+Write-Host "  FabricIQ Lab - Azure Resource Setup" -ForegroundColor Cyan
 Write-Host "============================================================" -ForegroundColor Cyan
 
 # ============================================================
-# STEP 0: Verify deploy.json exists locally
+# STEP 0: Verify main_template.json exists locally
 # ============================================================
 Write-Host ""
-Write-Host "[0/7] Verifying deploy.json..." -ForegroundColor Cyan
+Write-Host "[0/7] Verifying main_template.json..." -ForegroundColor Cyan
 
 if (-not (Test-Path $ARM_TEMPLATE)) {
-    Write-Host "[FAIL] deploy.json not found in current directory." -ForegroundColor Red
-    Write-Host "       Place deploy.json alongside setup.ps1 and re-run." -ForegroundColor Red
+    Write-Host "[FAIL] main_template.json not found in current directory." -ForegroundColor Red
+    Write-Host "       Place main_template.json alongside setup.ps1 and re-run." -ForegroundColor Red
     exit 1
 }
 Write-Host "[OK] main_template.json found" -ForegroundColor Green
@@ -78,7 +78,7 @@ if ($ResourceGroup) {
 # STEP 2: Deploy ARM template and fetch keys
 # ============================================================
 Write-Host ""
-Write-Host "[2/7] Deploying Azure infrastructure via deploy.json (3-5 mins)..." -ForegroundColor Cyan
+Write-Host "[2/7] Deploying Azure infrastructure via main_template.json (3-5 mins)..." -ForegroundColor Cyan
 
 $deployRaw = az deployment group create `
     --resource-group $RG `
@@ -169,8 +169,8 @@ Write-Host "[3/7] Uploading return policy document..." -ForegroundColor Cyan
 $tempReturn = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), "returnpolicy.docx")
 
 az storage blob download `
-    --blob-url $SourceReturnPolicyUrl `
-    --file     $tempReturn `
+    --blob-url "$SourceReturnPolicyUrl" `
+    --file     "$tempReturn" `
     --output none 2>&1 | Out-Null
 
 if (Test-Path $tempReturn) {
@@ -178,7 +178,7 @@ if (Test-Path $tempReturn) {
         --connection-string $TARGET_STORAGE_CONNSTR `
         --container-name    "returnpolicy" `
         --name              "Zava Black Friday Return Policy.docx" `
-        --file              $tempReturn `
+        --file              "$tempReturn" `
         --overwrite `
         --output none 2>&1 | Out-Null
 
@@ -224,8 +224,8 @@ function Get-CosmosAuthHeader {
 $tempCsv = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), "product-catalog.csv")
 
 az storage blob download `
-    --blob-url $SourceProductCatalogUrl `
-    --file     $tempCsv `
+    --blob-url "$SourceProductCatalogUrl" `
+    --file     "$tempCsv" `
     --output none 2>&1 | Out-Null
 
 if (-not (Test-Path $tempCsv)) {
@@ -474,8 +474,8 @@ $UrlMap.Keys | Where-Object { $_ -like "Notebook/*" } | ForEach-Object {
     $blobUrl = $UrlMap[$_] # Look up the unique URL
 
     az storage blob download `
-        --blob-url $blobUrl `
-        --file (Join-Path $path $name) `
+        --blob-url "$blobUrl" `
+        --file "$((Join-Path $path $name))" `
         --only-show-errors 2>$null | Out-Null
 
     Write-Host "$name downloaded"
@@ -489,8 +489,8 @@ $UrlMap.Keys | Where-Object { $_ -like "Ontology/*" } | ForEach-Object {
     $blobUrl = $UrlMap[$_] # Look up the unique URL
 
     az storage blob download `
-        --blob-url $blobUrl `
-        --file (Join-Path $path $name) `
+        --blob-url "$blobUrl" `
+        --file "$((Join-Path $path $name))" `
         --only-show-errors 2>$null | Out-Null
 
     Write-Host "$name downloaded"

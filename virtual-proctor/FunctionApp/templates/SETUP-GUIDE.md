@@ -1,6 +1,6 @@
 # Setup Guide — `setup.ps1`
 
-This script provisions all required Azure resources for the Virtual Proctor and wires them together automatically:
+This script provisions all required Azure resources for the lab and wires them together automatically:
 
 - Azure Storage account + container
 - Azure OpenAI resource + chat and embedding deployments

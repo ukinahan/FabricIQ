@@ -1,195 +1,114 @@
 # Setup Guide — `setup.ps1`
 
-The script automates the complete setup of all required Azure services for this lab in a single run using Azure CLI.  
-It eliminates the need for manual configuration in the Azure Portal by provisioning and connecting everything programmatically.  
+This script provisions all required Azure resources for the lab and wires them together automatically:
 
-The script creates a Storage Account and uploads markdown files as the data source.  
-It provisions an Azure OpenAI resource and deploys both a chat model (e.g., gpt-4o) and an embedding model.  
-It also creates an Azure AI Search service and configures the datasource, index, skillset, and indexer.  
+- Azure Storage account + container
+- Azure OpenAI resource + chat and embedding deployments
+- Azure AI Search service + index, datasource, skillset, and indexer
 
-The script is interactive, allowing you to choose the Azure region and LLM model.  
-It is resilient and automatically retries if any service or region fails due to availability or quota issues.  
-It also handles real-world issues like model deployment failures and DNS propagation delays.  
-
-At completion, it outputs all required endpoints and environment variables for easy integration into your application.  
-This reduces manual effort, avoids configuration errors, and ensures a fully working AI-powered search setup.
+It now pulls markdown files directly from a **public GitHub repository URL** you provide, then lets you select which `.md` files to sync.
 
 ---
 
 ## Prerequisites
 
-- Azure CLI installed → [https://aka.ms/installazurecli](https://aka.ms/installazurecli)
+- Azure CLI installed: [https://aka.ms/installazurecli](https://aka.ms/installazurecli)
+- PowerShell 5.1+ or PowerShell 7+
 - An existing Azure Resource Group
-- The 12 lab markdown files (`.md`) ready to upload
-- PowerShell 5.1+ or PowerShell Core
+- A **public GitHub repository** containing the lab markdown files
+- Azure login completed (`az login`)
+
+The script auto-installs the Azure CLI `ml` extension if missing.
 
 ---
 
-## Step 1 — Upload Your 12 Markdown Files to Cloud Shell
+## Run the Script
 
-Before running the script, your markdown files need to be inside a `Markdown-Files` folder sitting **next to** `setup.ps1`.
-
-1. Open **Azure Cloud Shell** (bash or PowerShell) from the Azure Portal top bar
-2. Click the **Upload** button (the file icon in the Cloud Shell toolbar)
-3. Upload all **12 `.md` files** one by one or zip them — Cloud Shell accepts individual files
-4. Once uploaded, create the folder and move the files:
-
-```bash
-mkdir -p ~/Markdown-Files
-mv *.md ~/Markdown-Files/
-```
-
-5. Upload `setup.ps1` the same way, then confirm everything looks right:
-
-```bash
-ls ~/
-ls ~/Markdown-Files/
-```
-
-You should see `setup.ps1` and a `Markdown-Files/` folder with 12 `.md` files inside it.
-
----
-
-## Step 2 — Run the Script
-
-Switch to PowerShell in Cloud Shell if you aren't already, then run:
+Minimum required input:
 
 ```powershell
 .\setup.ps1 -RG "your-resource-group-name"
 ```
 
-Replace `your-resource-group-name` with the actual name of your Azure Resource Group. For example:
+You can also pass all inputs up front:
 
 ```powershell
-.\setup.ps1 -RG "rg-lab-demo"
+.\setup.ps1 -RG "rg-lab-demo" -RepoUrl "https://github.com/owner/repo" -Location "eastus" -ChatModel "gpt-4o"
 ```
 
-> **Note:** The script will error out immediately if the resource group doesn't exist, so double-check the name before running.
+Parameters:
+
+- `-RG` (required): existing resource group name
+- `-RepoUrl` (optional): public GitHub repo URL; if omitted, the script prompts
+- `-Location` (optional): initial region; if omitted, the script prompts
+- `-ChatModel` (optional): chat model deployment name; if omitted, the script prompts
 
 ---
 
-## Step 3 — Choose a Region
+## Interactive Prompts
 
-After you run the command, the script will prompt you to pick an Azure region for your resources:
+If values are not supplied as parameters, the script prompts for:
 
-```
-Select ORIGINAL Azure Region:
-[0] eastus        [1] eastus2       [2] westus        [3] westus2
-[4] westus3       [5] northcentralus [6] southcentralus [7] canadacentral
-[8] canadaeast    [9] brazilsouth   [10] northeurope   [11] westeurope
-[12] uksouth      [13] francecentral [14] swedencentral [15] japaneast
-[16] koreacentral [17] uaenorth
+1. Azure region (default: `eastus`)
+2. Vision-capable chat model (default: `gpt-4o`)
+3. Public GitHub repository URL
+4. Markdown file selection from the discovered `.md` files
 
-Enter the number (default is eastus):
-```
+File selection supports:
 
-Type the number next to your preferred region and press Enter. Just pressing Enter without typing anything defaults to `eastus`.
+- `all` (or blank input) for every markdown file
+- comma-separated values like `1,3,5`
+- range syntax like `1-5`
 
----
-
-## Step 4 — Choose a Chat Model
-
-Next you'll be prompted to select a vision-capable GPT model:
-
-```
-Select Vision-Capable LLM Chat Model:
-[0] gpt-4o          [1] gpt-4o-mini     [2] gpt-4-turbo
-[3] gpt-4           [4] gpt-4-vision-preview
-
-Enter the number (default is gpt-4o):
-```
-
-`gpt-4o` is recommended. Press Enter to accept it as the default.
+Selected files are downloaded to a temp folder, renamed with ordered prefixes (for example `001__...md`), uploaded to storage, and indexed in that same order.
 
 ---
 
-## What Happens Next (Automatic)
+## What the Script Does
 
-Once you've made your selections, the script runs fully automatically:
-
-| Step | What it does |
-|------|--------------|
-| Storage | Creates a storage account and uploads all 12 markdown files |
-| Azure OpenAI | Creates the OpenAI resource and deploys your chosen model + `text-embedding-ada-002` |
-| AI Search | Creates the search service, index, datasource, skillset, and indexer |
-
-The whole process typically takes **5–10 minutes**.
+1. Validates Azure CLI and resource group.
+2. Reads repo metadata using GitHub API and lists `.md` files from the default branch.
+3. Creates Azure Storage and uploads selected markdown files to container `fabric-foundry-md`.
+4. Creates Azure OpenAI and deploys:
+   - selected chat model (`gpt-4o`, `gpt-4o-mini`, `gpt-4-turbo`, `gpt-4`, or `gpt-4-vision-preview`)
+   - `text-embedding-ada-002` (dimensions `1536`)
+5. Creates Azure AI Search and configures:
+   - index `lab-proctor-index`
+   - datasource `lab-proctor-datasource`
+   - skillset `lab-proctor-skillset`
+   - indexer `lab-proctor-indexer`
+6. Runs initial indexer execution and validates indexer status.
 
 ---
 
-## How Fallback Works (If Something Fails)
+## Retry and Fallback Behavior
 
-The script never exits on a failure — it loops and asks you to pick a different region instead. Here's how each section handles it:
+The script is resilient and retries by prompting for alternate regions/models when needed:
 
-### Storage Fails
-If the storage account can't be created (quota issues, region capacity, timeout), you'll see:
+- Storage creation/key retrieval failures: prompts for a different Storage region
+- OpenAI creation/key failures: prompts for a different OpenAI region
+- Chat model deployment failure: prompts for a different model; after repeated failure, prompts for a different region + model
+- Embedding deployment failure: prompts for a different OpenAI region
+- Search provisioning or data-plane/indexing failures: prompts for a different Search region
+- Search DNS warm-up delays: automatic timed retries
 
-```
-[FAIL]
-Storage creation failed. Pick a different region:
-```
-
-Choose a different region number. The script retries with a new storage account name in that region.
-
-### Azure OpenAI Fails
-If the OpenAI resource creation fails, same thing — you'll be prompted for a different region.
-
-If the **model deployment** specifically fails (some regions don't support all models), the script first asks you to try a different model:
-
-```
-gpt-4o failed. Try a different model:
-```
-
-If the second model also fails, it assumes the region doesn't support any of them and asks you to pick a **new region and model together**.
-
-### AI Search Fails
-If the search service can't be created, you'll be prompted for a different region. If the index, datasource, skillset, or indexer fail individually, each one prompts separately so you aren't forced to redo everything from scratch.
-
-### DNS Warmup Delays
-Right after the search service is created, Azure DNS sometimes takes a moment to catch up. The script handles this automatically — it retries up to 5 times with a 15-second wait between each attempt:
-
-```
-DNS still warming up, waiting 15s (1/5)...
-```
-
-No action needed from you during this.
+Failed partially-created resources are cleaned up before retrying.
 
 ---
 
 ## Final Output
 
-When everything completes you'll see a summary like this:
+At completion, the script prints created resource names/regions and the Function App settings to copy:
 
-```
-All done.
+- `AZURE_SEARCH_ENDPOINT`
+- `AZURE_SEARCH_INDEX_NAME`
+- `AZURE_OPENAI_ENDPOINT`
+- `AZURE_OPENAI_KEY`
+- `CHAT_DEPLOYMENT`
+- `EMBEDDING_DEPLOYMENT`
+- `AZURE_STORAGE_CONNECTION_STRING`
 
-Resources in rg-lab-demo :
-  Storage : stlabdemoab1c2 (eastus)
-  Search  : srch-labdemo-ab1c2 (eastus)
-  OpenAI  : oai-labdemo-ab1c2 (eastus)
-  Models  : gpt-4o, text-embedding-ada-002
-  Portal  : https://oai.azure.com/portal/
-
-App settings to plug in:
-  AZURE_SEARCH_ENDPOINT   = https://srch-labdemo-ab1c2.search.windows.net
-  AZURE_SEARCH_INDEX_NAME = lab-proctor-index
-  AZURE_OPENAI_ENDPOINT   = https://oai-labdemo-ab1c2.openai.azure.com
-  AZURE_OPENAI_KEY        = <your-key>
-  CHAT_DEPLOYMENT         = gpt-4o
-  EMBEDDING_DEPLOYMENT    = text-embedding-ada-002
-```
-
-Copy the **App settings** block and paste them into your Function App's Application Settings in the Azure Portal.
-
----
-
-## Optional — Skip the Prompts
-
-If you already know the region and model you want, you can pass them directly and skip the interactive prompts entirely:
-
-```powershell
-.\setup.ps1 -RG "rg-lab-demo" -Location "eastus" -ChatModel "gpt-4o"
-```
+Use these values in your Function App configuration.
 
 ---
 
@@ -197,8 +116,9 @@ If you already know the region and model you want, you can pass them directly an
 
 | Problem | Fix |
 |---------|-----|
-| `Azure CLI isn't installed` | Install from [https://aka.ms/installazurecli](https://aka.ms/installazurecli) |
-| `Can't find resource group` | Check spelling — it's case-sensitive |
-| `No Markdown-Files folder` | Make sure the folder is in the same directory as the script |
-| `X file(s) didn't make it` | Usually a transient upload error — re-run the script, existing resources will be skipped |
-| Model deployment keeps failing | Try `eastus` or `swedencentral` — they have the broadest model availability |
+| Azure CLI missing | Install from [https://aka.ms/installazurecli](https://aka.ms/installazurecli) |
+| Resource group not found | Verify exact resource group name |
+| Invalid GitHub URL format | Use `https://github.com/<owner>/<repo>` (public repo) |
+| No markdown files found | Ensure the repo default branch contains `.md` files |
+| GitHub API fetch fails | Check internet connectivity and repository visibility |
+| Model deployment fails | Select another model or region when prompted |

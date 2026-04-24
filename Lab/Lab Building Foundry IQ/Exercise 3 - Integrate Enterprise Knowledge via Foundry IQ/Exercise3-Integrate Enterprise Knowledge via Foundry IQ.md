@@ -1,4 +1,4 @@
- # Exercise 3: Foundry IQ Knowledge Integration
+ # Exercise 3: Integrate Enterprise Knowledge via Foundry IQ
  
 This exercise focuses on integrating enterprise knowledge using **Foundry IQ** by enabling indexed sources for unstructured data and federated sources for real-time structured data retrieval, along with connectivity to the **Microsoft Fabric Lakehouse**.
 **Ryan** (Customer) asks detailed product-related questions during an engagement.

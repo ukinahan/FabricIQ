@@ -4,21 +4,88 @@
 
 This demo showcases the development of a scheduling agent powered by Work IQ calendar tool integration. It covers creating agent persona, defining system instructions, and enabling calendar-based tool calling. The agent identifies stock out risks and schedules a meeting with the store manager to address them.
 
-### Task 1.1: Create agent persona and system instructions
+### Task 2.1: Create agent persona and system instructions
 
 1. On the Microsoft Foundry page, on the left side, click on **Agents**.
 
-    ![Select step 1](../media/image32.png) 
-    
+    ![Select step 1](../../media/image32.png)
+
 2. Click on **Create agent**. 
+
+    ![Select step 2](../../media/image33.png)
+
+3. Enter **Supervisor-Agent** as Agent name, then click on **Create**.
+
+    ![Select step 3](../../media/image34.png)
+
+4. Once the agent is created, you will be redirected to the agent playground page. From the Model dropdown, select **gpt-4o**  and paste the following instructions in the **Instructions** section
+
+```
+You are the Supervisor Agent responsible for routing user queries to the appropriate specialized agent. Analyze the user’s request and determine which agent should handle it. Based on the intent of the query, call the relevant agent listed below.
+
+Agent Routing Rules
+1. Inventory-Agent
+•	Call this agent when the user asks about:
+      o	Product availability
+      o	Inventory levels
+      o	Stock status
+      o	Product location in the warehouse or store
+      o	Whether a product is in stock or out of stock
+2. Scheduling-Agent
+Use for questions about:
+o     Anything related to calendar, events, meetings that have to be scheduled on calendar
+o	Creating, updating, cancelling events on calendar
+When question is: What actions were taken after the Inventory Optimization Review call with Ashley, and what is the current status?
+
+Decision Rule
+•	Carefully analyze the intent of the user query and route the request to only one most relevant agent.
+
+Output Format
+Return only the agent name no extra space or new line simple string. We want for example:
+Sales-Associate-Agent
+```
+
+  ![Step 4.png](../../media/image35.png)
+
+5. Click on **Save**, then click on the back arrow (**⬅**) to create additional Agents.
+
+  ![Step 5.png](../../media/image36.png)
+
+6. Click on **Create agent**.
+
+![Step 14.png](../../media/image37.png)
+
+7. Paste **Inventory-Agent** as Agent name and then click on **Create**.
+
+![Step 15 Image](../../media/image45.png)
+
+8. Select **gpt-4o** from the drop down and paste below following instructions in the **Instructions** section.
+
+```
+You are Inventory check agent,
+•	Your task is to check the inventory status.
+•	When a user asks to check the inventory for a product, send the product name to the Fabric Data Agent tool.
+•	Return the response including inventory levels, inventory status, and location.
+Content Handling Guidelines
+•	Do not generate summaries or remove any data from the response.
+•	The response must come only from the Fabric Data Agent tool output.
+```
+
+  ![Step 16 Image](../../media/image46.png)
+
+9. Click on **Save** and then click on the back arrow (**⬅**) to return.
+
+  ![Step 17.png](../../media/image47.png)
+
+10. Click on **Create agent**. 
 
     ![Select step 2](../media/image37.png)
 
-3. Enter **Scheduling-Agent** as Agent name, then click on **Create**.
+11. Enter **Scheduling-Agent** as Agent name, then click on **Create**.
 
     ![Select step 3](../media/image1.png)
 
-4. Once the agent is created, you will be redirected to the agent playground page. From the Model dropdown, select **gpt-4o**  and paste the following instructions in the **Instructions** section
+12. Once the agent is created, you will be redirected to the agent playground page. From the Model dropdown, select **gpt-4o**  and paste the following instructions in the **Instructions** section
 
 ```
 Primary Email Context
@@ -84,102 +151,91 @@ Ashley → <Keep your personal email id to trigger outlook event>
 
  ![Step 4.png](../media/image3.png)
 
-5. Click on **Save**.
+13. Click on **Save**.
 
  ![Step 5.png](../media/image2.png)
 
 
+### Task 2.2: Implement agent Tool Calling capabilities
 
-### Task 1.2: Implement Work IQ Calender Tool Calling capabilities
+1. Click on **Inventory-Agent**.
 
-2. Under the Tools dropdown, click on **Add**, then click on **Browse all tools**.
+  ![Step 1.png](../../media/image57.png)
+
+2. Under the Tools dropdown,Click on **Add**, then click on **Browse all tools**.
+
+**Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
+
+  ![Step 2.png](../../media/image58.png)
+
+3. Click on **Fabric Data Agent**, then click on **Add tool**.
+
+  ![Step 3.png](../../media/image59.png)
+
+4. Navigate to **Microsoft Fabric**, click on **Workspace**
+
+  ![Step 4.png](../../media/image26.png)
+
+5. Click on **InventoryCheckDataAgent**
+
+  ![Step 5.png](../../media/image56.png)
+
+6. Copy the **Workspace ID** and the **Artifact ID** from URL
+
+   > You can find the Workspace ID in the URL. It is the unique string between two "/" characters after /groups/.
+    
+    >You can find the Artifact ID in the URL, it is the unique string inside two / characters after /aiskill/ in your browser window.
+
+  ![Step 6.png](../../media/image55.png)
+
+7. Navigate back to Microsoft Foundry, paste **fabriciq_dataagent** as Name, paste the previously copied **Workspace ID** and the **Artifact ID**, then click on **Create**
+
+  ![Step 7.png](../../media/image60.png)
+
+8. Review the connected **Foundry Data Agent** tool, click on **Save** and click on **⬅**.
+
+  ![Step 8.png](../../media/image61.png)
+
+
+### Task 2.3: Implement Work IQ Calender Tool Calling capabilities
+
+1. Under the Tools dropdown, click on **Add**, then click on **Browse all tools**.
 
 **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
 
   ![Step 2.png](../media/image58.png)
 
-3. Click on **Catalog**, search **Work IQ Calender** in search bar and then click on **Work IQ Calender**
+2. Click on **Catalog**, search **Work IQ Calender** in search bar and then click on **Work IQ Calender**
 
   ![Step 3.png](../media/image4.png)
 
-4. Click on **Create**.
+3. Click on **Create**.
 
   ![Step 4.png](../media/image5.png)
 
-5. Review details and click on **Connect**
+4. Review details and click on **Connect**
 
   ![Step 5.png](../media/image6.png)
 
-6. Review the connected **Work IQ Calender** tool, click on **Save** and click on **⬅**.
+5. Review the connected **Work IQ Calender** tool, click on **Save** and click on **⬅**.
   ![Step 6.png](../media/image7.png) 
 
 
-### Task 1.3: Integrate Scheduling agent in workflow
+### Task 2.4: Configure multi-agent orchestrator and specialist agents
 
-1. Click on Supervisor-Agent
- ![Step 6.png](../media/image22.png) 
-
-2. Remove if any instructions are present and then paste the following instructions in the **Instructions** section
-
-```
-You are the Supervisor Agent responsible for routing user queries to the appropriate specialized agent. Analyze the user’s request and determine which agent should handle it. Based on the intent of the query, call the relevant agent listed below.
-
-Agent Routing Rules
-1. Sales-Associate-Agent
-•	Call this agent when the user asks about:
-      o	Product recommendations
-      o	DIY project guidance
-      o	Interior design suggestions
-      o	Product features or comparisons
-      o	Requests to visualize designs or generate images
-      o	Upselling or discovering suitable products
-2. Rewards-Campaign-Agent
-•	Call this agent when the user asks about:
-      o	Loyalty programs or reward points
-      o	Promotional campaigns
-      o	Discount offers or eligibility
-      o	Black Friday or seasonal promotions
-      o	Customer-specific discounts or campaign details
-3. Inventory-Agent
-•	Call this agent when the user asks about:
-      o	Product availability
-      o	Inventory levels
-      o	Stock status
-      o	Product location in the warehouse or store
-      o	Whether a product is in stock or out of stock
-4. Scheduling-Agent
-Use for questions about:
-o     Anything related to calendar, events, meetings that have to be scheduled on calendar
-o	Creating, updating, cancelling events on calendar
-When question is: What actions were taken after the Inventory Optimization Review call with Ashley, and what is the current status?
-
-Decision Rule
-•	Carefully analyze the intent of the user query and route the request to only one most relevant agent.
-
-Output Format
-Return only the agent name no extra space or new line simple string. We want for example:
-Sales-Associate-Agent
-
-```
-![Step 1.png](../media/image23.png)
-
-3. Click on **Save**, then click on the back arrow (**⬅**) to create additional Agents.
-
-  ![Step 5.png](../media/image36.png)
-
-4. Click on **Workflows**.
+1. Click on **Workflows**.
 
   ![Step 1.png](../media/image62.png)
 
-5. Click on **Create** and then click on **Blank workflow**.
+2. Click on **Create** and then click on **Blank workflow**.
 
   ![Step 2.png](../media/image63.png)
 
-6. Click on **YAML**.
+3. Click on **YAML**.
 
   ![Step 3.png](../media/image64.png)
 
-7. Paste the below following **YAML script** and click on **Save**.
+4. Paste the below following **YAML script** and click on **Save**.
 
 ```
 kind: workflow
@@ -202,28 +258,6 @@ trigger:
         messages: Local.Var5755
     - kind: ConditionGroup
       conditions:
-        - condition: =Last(Local.Var5755).Text = "Sales-Associate-Agent"
-          actions:
-            - kind: InvokeAzureAgent
-              id: action-1768237857121
-              agent:
-                name: Sales-Associate-Agent
-              input:
-                messages: =System.LastMessage
-              output:
-                autoSend: true
-          id: if-action-1768237712578-0
-        - condition: =Last(Local.Var5755).Text = "Rewards-Campaign-Agent"
-          actions:
-            - kind: InvokeAzureAgent
-              id: action-1768237897049
-              agent:
-                name: Rewards-Campaign-Agent
-              input:
-                messages: =System.LastMessage
-              output:
-                autoSend: true
-          id: if-action-1768237712578-0p9xo7ga
         - condition: =Last(Local.Var5755).Text = "Inventory-Agent"
           actions:
             - kind: InvokeAzureAgent
@@ -258,25 +292,25 @@ description: ""
 ```
   ![Step 4.png](../media/image65.png)
 
-8. Enter **FoundryIQ-Workflow** in the Workflow Name field and click on **Save** button.
+5. Enter **FoundryIQ-Workflow** in the Workflow Name field and click on **Save** button.
 
 **Note:** if you get **A workflow with this name already exists. Please choose a different name** error, change the workflow name.
 
 ![Step 5.png](../media/image66.png)
 
-9. Review the **workflow**, click on **Publish** dropdown, then click on **Publish as workflow app**.
+6. Review the **workflow**, click on **Publish** dropdown, then click on **Publish as workflow app**.
 
 **Note:** You may see the workflow in a **horizontal layout** by default. If you want to change it to vertical, click on the Vertical Layout button.
 
 ![Step 6.png](../media/image67.png)
 
-10. Select the **checkbox**, then click on **Publish**.
+7. Select the **checkbox**, then click on **Publish**.
 
 ![Step 7.png](../media/image68.png)
 
 > It might take few seconds to publish workflow in Foundry.
 
-11. The workflow published successfully. Click on **Close**.
+8. The workflow published successfully. Click on **Close**.
 
 ![Step 8.png](../media/image99.png)
 

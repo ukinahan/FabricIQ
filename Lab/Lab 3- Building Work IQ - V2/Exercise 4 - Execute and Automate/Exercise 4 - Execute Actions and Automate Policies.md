@@ -2,7 +2,7 @@
 
 ## Summary
 
-This exercise highlights stockout risks are identified across stores, followed by an Inventory Optimization Review where transfer decisions are finalized and inventory movements are initiated, with the current status tracked as in progress.
+This demo highlights stockout risks are identified across stores, followed by an Inventory Optimization Review where transfer decisions are finalized and inventory movements are initiated, with the current status tracked as in progress.
 
 ### Task 3.1 Validate the workflow for executing inventory transfer actions
 

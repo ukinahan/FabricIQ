@@ -1,4 +1,4 @@
-# Exercise 4: 🔄 Multi-Agent Orchestration and Validation
+# Exercise 4: Multi-Agent Orchestration and Validation
 
 This exercise focuses on configuring and validating **multi-agent workflows** that coordinate interactions between specialized agents to support end-to-end business processes.
 

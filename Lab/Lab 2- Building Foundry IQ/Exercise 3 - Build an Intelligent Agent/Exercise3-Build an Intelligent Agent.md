@@ -1,4 +1,4 @@
-# Build intelligent agents with tool calling
+# Exercise 3: Build an Intelligent Agent
 This exercise focuses on building intelligent agents with tool-calling capabilities, including defining agent personas, configuring system instructions, and attaching relevant enterprise knowledge sources.
 
 Miguel creates a **Supervisor Agent** capable of orchestrating insights across enterprise systems by:

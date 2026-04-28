@@ -1,4 +1,5 @@
-# Exercise 5:🛡️ Observability, Evaluation, and Guardrails
+# Exercise 5: Observability, Evaluation, and Guardrails
+
 This exercise focuses on enabling end-to-end **observability**, implementing **evaluation frameworks**, and enforcing **guardrails** to ensure enterprise-grade safety and governance for AI-driven agents.
 
 **April (CEO)** emphasizes the need for trust and transparency in automated decision-making:

@@ -119,47 +119,66 @@ description: ""
     ![Step 8.png](../../media/image99.png)
 
 
-### Task 4.2: Validate the end-to-end agentic workflow
-
+### Task 4.2: Inspect the execution path using the Trace tool
+ 
+1. In the Workflow page, click on **Traces**, then click on **Connect**.
+ 
+**Note:** If you do not see the option to **Connect** to Application Insights, ignore Steps 1,2 and 3, as Application Insights has already been connected.
+ 
+  ![Step 1.png](../../media/image101.png)
+ 
+2. click on **Create new resource**.
+ 
+  ![Step 2.png](../../media/image102.png)
+ 
+3. Enter name as **foundryiq-app-insight**, click on **Create**
+ 
+  ![Step 3.png](../../media/image103.png)
+ 
+ 
+### Task 4.3: Validate the end-to-end agentic workflow
+ 
 **Note:** This section demonstrates how individual agents are invoked and how they operate.
 Note: Before validating the workflow, test the individual agents and approve the tools. Tool approval cannot be completed within the workflow preview and may result in errors. Also, this feature is currently in preview.
-
+ 
 1. Click on **Preview**.
-
+ 
   ![Step 1.png](../../media/image69.png)
-
+ 
 2. Enter prompt `Hey! I'm planning to paint my living room but I'm not sure which color would look best. Can you recommend some paint shades?,` then click on **Send button**.
-
+ 
   ![Step 1.png](../../media/image70.png)
-
+ 
 3. The **response** of the agents can be seen on the right side (See image pointer/box 1). You can also see the **called Agents** during the process on the right side and in the workflow (See image pointers/boxes 2 and 3).
-
+ 
 > It might take few seconds to get response.
-
+ 
 > The response provides suitable paint shade recommendations for the living room along with brief descriptions. The expected outcome is to suggest relevant and aesthetically pleasing colors that help the user make an informed decision.
-
+ 
   ![Step 3.png](../../media/image71.png)
-
+ 
 4. Enter prompt  `Can you tell me Joe's customer loyalty tier and discount?`, then click on **Send button**.
-
+ 
   ![Step 4.png](../../media/image72.png)
-
+ 
 5. The **response** of the agents can be seen on the right side (See image pointer/box 1). Note that we have received this response in JSON format.  You can also see the **called Agents** during the process on the right side and in  the workflow (See image pointers/boxes 2 and 3).
-
+ 
 > It might take few seconds to get response.
-
+ 
 > The response displays Joe’s loyalty details, including a personalized message and discount. The expected outcome is to identify Joe’s loyalty tier as Platinum and return the 32.40% discount.
-
+ 
   ![Step 5.png](../../media/image73.png)
-
+ 
 6. Enter prompt  `Which products are at risk of stockout, and how can we optimize inventory to avoid shortages?`, then click on **Send button**.
-
+ 
   ![Step 6.png](../../media/image74.png)
-
+ 
 7. The **response** of the agents can be seen on the right side (See image pointer/box 1).  You can also see the **called Agents** during the process on the right side and in  the workflow (See image pointers/boxes 2 and 3).
-
+ 
 > It might take few seconds to get response.
-
+ 
+> The response displays the inventory details for products across multiple store locations, including quantities and last restock dates. The expected outcome is to provide accurate stock availability information for the requested product.
+ 
   ![Step 7.png](../../media/image75.png)
 
 
@@ -170,23 +189,9 @@ The **response** of the agents can be seen on the right side (See image pointer/
 
   ![Step 7.png](../../media/image100.png)
 
-### Task 4.3: Inspect the execution path using the Trace tool
 
-1. In the Workflow page, click on **Traces**, then click on **Create or connect**.
-**Note:** If you do not see the option to **create or connect** to Application Insights, ignore Steps 1 and 2, as Application Insights has already been connected.
-
-  ![Step 1.png](../../media/image76.png)
-
-2. Select the **foundryiq-appinsight** as Application insights resource name, then click on **Connect**.
-
-  ![Step 2.png](../../media/image77.png)
-
-3. Review all the **details**
-
-  ![Step 3.png](../../media/image78.png)
-
-4. Click on any one of the **Conversation IDs**, to review the **agent** and **tool call**.  You can also review the **input**, **output**, and **metadata** for that conversation.
-
+8. Click on **Traces**, click on any one of the **Conversation IDs**, to review the **agent** and **tool call**.  You can also review the **input**, **output**, and **metadata** for that conversation.
+ 
   ![Step 4.png](../../media/image79.png)
 
 ### What We Learned

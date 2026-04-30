@@ -104,16 +104,17 @@ This marks a breakthrough moment in transitioning from structured data to busine
 
     ![ProductEntity](../../media/ProductEntity.png) 
 
-3. Click **Entity type overview** from top banner to see the graph views
-
-    ![GraphView](../../media/GraphView.png) 
-
-4. Click **Properties** from right side configuration area to see all attributes details binded from Lakehosue(Static) and Eventhouse(Timeseries)
+3. Click **Properties** from right side configuration area to see all attributes details binded from Lakehosue(Static) and Eventhouse(Timeseries)
 
     ![PropertiesView](../../media/PropertiesView.png) 
 
-5. Click **Bindings** to validate both statis and timeseries data binding.
+4. Click **Bindings** to validate both statis and timeseries data binding.
 
     ![BindingView](../../media/BindingView.png) 
 
     > Please validate attribute details which were provision for static and timeseries.
+
+5. Click **Entity type overview** from top banner to see the graph views
+
+    ![GraphView](../../media/GraphView.png) 
+

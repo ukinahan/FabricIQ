@@ -91,29 +91,9 @@ To address this need, EVA enhances the data model with:
     
     ![KQLDatabase](../../media/OA-KB-KQLDatabase.png)
 
-11. Click **Save** button to generate **Agent playbook**. 
-
-    > Please click "Playbook" button if it need explicit click to generate Agent playbook.
-
-    ![OpeationAgentSave](../../media/OpeationAgentSave.png)
-
-    **Save** button will be disabled and process playbook 
-
-    ![GeneratingPlaybook](../../media/GeneratingPlaybook.png)
-
-12. After few moment, Agent playbook will be generated with all its step by step action details.
-
-    **Playbook - Business glossary & Objects**
-        ![Paybook-I](../../media/Paybook-I.png)
-
-    **Playbook - Properties and Rules**
-    ![Paybook-II](../../media/Paybook-II.png)
-
-13. Read the **Agent playbook** and start the **Operation Agent** if all instructions are correct.
-
-14. Now, Operation Agent is ready to track, monitor, and sending alert message if any anomaly detected.
 
 ## Task 5.2: Observe agent behavior in real-time
+
 1. Creating **Custom Action** with clicking **Add action**
 
     ![ActionCreation](../../media/ActionCreation.png)
@@ -129,93 +109,217 @@ Inventory action is a custom action. While action required. Activator will trigg
 
     ![ActionCreated](../../media/ActionCreated.png)
 
-5. Action need to configure **Custom Action**. User need to click **Connect** for configuration.
+5. Scroll to the right of the newly created Action and select **Connect** to configure.
 
-6. In custom action configuration pan, user need to choose **Workspace**, **Activator** (if not available, select and click **Create a new item**). 
+6. In the Worskpace dropdown, select **workspacename**.
 
-    ![CreatingNewActivator](../../media/CreatingNewActivator.png)
+7. Select the **Activator** dropdown, then **Create a new item**.
 
-7. in Configure custom action pane, Provide Activator name as **Forecast_Activator**
+8. In the New item name field, enter `Forecast_Activator`, and then select **Create Activator**
+
+    ![OPAgent1.png](../../media/OPAgent1.png)
+
+9. Select **Copy** to the right of the connection string, and paste it in safe place
+
+10. Select **Open flow builder**.
+
+     ![OPAgent2.png](../../media/OPAgent2.png)
+
+     >[!Alert] If you see an error that the flow could not load, wait a few minutes and then attempt to reload the page.
+
+11. On the box labeled When an activator rule is triggered, select **Invalid parameters**
+
+    ![OPAgent3.png](../../media/OPAgent3.png)
+
+12. Enter the connection string copied in previously
+
+   ![OPAgent4.png](../../media/OPAgent4.png)
+
+13. On the same flyout, select **Change Connection**.
+
+    ![OPAgent5.png](../../media/OPAgent5.png)
+
+14. On the Change connection flyout, select **Add new**, and then select **Sign in**.
+
+    ![OPAgent6.png](../../media/OPAgent6.png)
+
+    ![OPAgent7.png](../../media/OPAgent7.png)
+
+15. Select your user account **Username**
+
+    ![OPAgent8.png](../../media/OPAgent8.png)
+
+16. Select the **+** plus sign under the existing box
+
+	![OPAgent9.png](../../media/OPAgent9.png)
+
+17. In the Add an action search bar enter `Teams`
+
+18. Next to Microsoft Teams, select **See more** to display all available choices.
+
+	![OPAgent10.png](../../media/OPAgent10.png)
+
+19. Select **Post message in a chat or channel**.
+
+	![OPAgent11.png](../../media/OPAgent11.png)
+
+20. On the Create connection flyout, select **Sign in**.
+
+    ![OPAgent12.png](../../media/OPAgent12.png)
+
+21. Select you user account **Username**
+
+    ![OPAgent13.png](../../media/OPAgent13.png)
+
+22. On the Post message in a chat or channel flyout, select the following options:
+
+    | Object | Value |
+    | -------- | -------- |
+    | Post as | **Flow bot** |
+    | Post in | **Chat with Flow bot** |
+    | Recipient | `Username` |
+    | Message | `Hi Mark, as per your advice, we have increased the stock count for the product.` |
+
+23. On the upper-right side of the bar's menu, select **Save**.
+
+     ![OPAgent14.png](../../media/OPAgent14.png)
+
+24. Return to the **Fabric tab in your browser**.
+
+     ![OPAgent15.png](../../media/OPAgent15.png)
+
+25. Select **Apply**
+
+     ![OPAgent16.png](../../media/OPAgent16.png)
+
+    >[!Note] If the apply button is not available to select, wait for the status to change to Connected.
+
+26. Select **Generate playbook** to regenerate the playbook.
+
+	![Generateplaybook.png](../../media/Generateplaybook.png)
+
+    ![GeneratingPlaybook](../../media/GeneratingPlaybook.png)
+
+27. Review the playbook, and then select **Save**.
+
+     ![OPAgent17.png](../../media/OPAgent17.png)
+
+28. Start the Operation Agent.
+
+    ![OPAgent18.png](../../media/OPAgent18.png)
+
+29. Open Microsoft Teams by creating a new tab in your Edge browser and type +++**https://teams.microsoft.com/v2/?skipauthstrap=1**+++ and press **Enter** on your laptop keyboard to navigate to the Microsoft Teams application.
+
+30. Activate the **Fabric Operations Agent** by going to **Apps** in the Microsoft Teams left pane, searching for **“Fabric Operations Agent”**.
+
+    ![Opagentadd1.png](../../media/Opagentadd1.png)
+
+31. Click on **Add**.
+
+    ![Opagentadd2.png](../../media/Opagentadd2.png)
+
+32. Click on **Open** to launch the Fabric Operation Agent card in your Teams environment..
+
+     ![Opagentadd3.png](../../media/Opagentadd3.png)
+
+
+### Steps to Process Streaming Data and Validate Anomalies
+
+1. Nagivate back to the Fabric workspace **workspace**. and Open KQL database **Retail_Eventhouse** .
+
+    ![OPAgent19.png](../../media/OPAgent19.png)
+
+2. Select your database **Retail_Eventhous** and click on **KQL Queryset**. 
+
+    ![OPAgent20.png](../../media/OPAgent20.png)
+
+   > **Note:** If any pop-up window appears, please close it.
+
+    ![OPAgent21.png](../../media/OPAgent21.png)
+
+3. **Remove** any pre-existing queries from the editor.
+
+    ![OPAgent22.png](../../media/OPAgent22.png)
+
+### Ingest Data into Forecast Table
+
+1. **Copy** the below code and **run** the following KQL command to ingest data into the **forecasts** table:
+
+   ![OPAgent23.png](../../media/OPAgent23.png)
+
+     ```kql
+     .ingest inline into table forecasts <|
+     "FCST000627", 60, 75.25, 0.10, datetime(2025-12-30T10:50:00)
+     "FCST000626", 55, 66.5, 0.00, datetime(2026-01-30T10:50:00)
+     
+     ```
+
+2. In the same **KQL Queryset **editor, **copy** the below code and select only below code and **run** the query to validate the data:
+    ```
+    forecasts
+    | where ingestion_time() > ago(5m)
+    
+    ```
+    ![OPAgent24.png](../../media/OPAgent24.png)
+
+3. Navigate back to your **Microsoft Teams** tab.
+
+4. **Open** the chats **Fabric Operation Agent**, you should see **alert messages** displaying forecast results, including **low confidence anomaly alerts** generated by the **Operation Agent**.
+
+5. Click on **Yes** to proceed with the recommended action.
+
+     ![OPAgent25.png](../../media/OPAgent25.png)
+
+6. The inventory action was **successfully** initiated using the provided parameters.
+
+     ![OPAgent26.png](../../media/OPAgent26.png)
+
+We successfully ingested streaming **forecast** data into Eventhouse and verified that the data was being processed in real time. The **Operation Agent** continuously monitored this **streaming** data and **automatically** detected anomalies, including the test record with low confidence that was intentionally introduced for validation.  As part of this process, the agent generated real-time alerts directly in **Microsoft Teams**, enabling immediate visibility into issues without **manual monitoring**.
+The solution also demonstrated how the **Operation Agent** provides recommended actions, such as triggering an inventory operation, allowing users to respond quickly and take corrective steps.  Overall, this end-to-end workflow—from streaming data ingestion to **anomaly** **detection**, **alerting**, and **action** execution—shows how Operation Agents enable real-time intelligence and automated decision-making within a business scenario.
+
+### **Summary** 
+
+
+This lab demonstrates how **Microsoft Fabric IQ acts as an end-to-end intelligence layer**, transforming fragmented enterprise data into **trusted, business-aware insights** using a unified platform.
+
+Using the **Zava Retail scenario**, the lab highlights how organizations move from **siloed systems and inconsistent reporting** to a **centralized, governed intelligence foundation**. Zava faces common challenges such as disconnected data across systems, slow decision-making, and lack of consistent business metrics.
+
+To address these issues, Fabric integrates:
+
+- **Lakehouse** (batch data)
+- **Eventhouse** (real-time data)
+- **Ontology** (business model)
+
+These components are unified within **OneLake**, enabling centralized data storage, governance, and analytics.
+
+At the core of this transformation is **Fabric IQ**, which introduces a **shared business language** by modeling data into:
+
+- Entities (e.g., Store, Product, Inventory)
+- Relationships
+- Real-time operational signals
+
+This shifts analytics from technical structures (tables and SQL) to **meaningful business context**, understandable by both humans and AI.
+
+The lab also showcases:
+
+- **Real-Time Intelligence (RTI)**  
+- **Operations Monitoring Agents**
+
+These capabilities track live events, detect anomalies (such as inventory shortages), and enable **proactive decision-making**.
+
+In the final stage, **Fabric Data Agents** connect to the ontology, allowing users to:
+
+- Ask **natural language questions**
+- Receive **accurate, explainable insights**
+
+These insights are fully grounded in the business model.
+
+## Key Outcome
+
+The lab demonstrates how organizations evolve from:
+
+**Raw Data → Unified Intelligence → Actionable Insights**
+
+This enables **consistent, trusted decision-making** across all personas—from data engineers and analysts to executive leadership.
+
  
-    ![Activatorname](../../media/Activatorname.png)
-
-   - Click **Create a connection** button to get connection details for activator.
-
-     ![CreateConnection](../../media/CreateConnection.png)
-
-   - After the connection is created, copy the connection string and save at safe place.
-   - Click **Open flow builder** to open the PowerAutomate flow in a separate browser tab.
-
-    ![ActionConfiguration](../../media/ActionConfiguration.png)
-
-8. User can see 2nd tab for PowerAutomate in the browser window.
-    ![Different Tab PowerAutomate](../../media/DifferentTabPowerAutomate.png)
-
-9. In the PowerAutomate flow page, click **Activator** action to open its properties page.
-    - Paste the connection string which was copied.
-    - Sign in to the account for proper authorization if not connected.
-
-    ![PowerAutomateActivatorSetting](../../media/PowerAutomateActivatorSetting.png)
-
-10. Only the activator will not work here. so use should add output action.
-
-11. Click "'+'" (available below activator action) to insert new action.
-
-    ![NewItemPowerAutomate](../../media/NewItemPowerAutomate.png)
-
-12. In action selection pan, please search **Team** to establich Team Chat. Click **See all** to visualize all actions for Team.
-
-    ![FindTeamAction](../../media/FindTeamAction.png)
-
-13. Select **Get messages in chat** from the list. This will help the **Activator** action to post messages in teams.
-
-    ![GetMessageChat](../../media/GetMessageChat.png)
-
-14. The User needs to authorize Teams by providing an account for message communication.
-
-    ![SignInAccountForTeam](../../media/SignInAccountForTeam.png)
-
-15. Click **Sign in** to authorize account. It will ask the account. User need to select account.
-
-    ![SelectingAccount](../../media/SelectingAccount.png)
-
-16. Now configuration required for posting team message. Configure if property window open by default at left side or click action to open.
-
-    ![TeamPostConfiguration](../../media/TeamPostConfiguration.png)    
-
-    - Post as - Flow bot (other options are MS Copilot studio agent, User, Custom value.)
-    - Post in - Chat with flow bot (Other values are Channel, Group chat, Custom value.)
-    - Recipient - Select account to get message
-    - Message - I have provided static message. We can create cutomize and dynamic message based on parameters.
-    - Autorization - Sign in account if not there.
-
-17. Click **Save** to save the flow activity. We can see successful message in the banner.
-
-    ![SaveFlow](../../media/SaveFlow.png) 
-
-18. Select Fabric tab in the browser to see the Operation agent screen. Now **Apply** button will be enable.
-    >Apply button will enable once flow saved successfully.
-
-19. Click **Apply** button to save Custom Action.
-
-    ![SavingCustomAction](../../media/SavingCustomAction.png)     
-
-20. Click **Save** button again in Operation Agent to generate Playbook.
-
-21. Start the Operation Agent once Playbook generated successfully.
-
-22. Now we can see **Team** message sent by Operation Agent when we find any anomaly. 
-    - For example : you can refer below image
-
-    ![FabricOA-TeamMessage](../../media/FabricOA-TeamMessage.png)   
-
-23. To take action, we can click **Yes/No**. Click **Yes** to activate trigger and send message to respective team.
-
-24. Activator will acknowledge with below message. 
-     - For example : you can refer below image
-
-    ![ActivatorSuccessMessage](../../media/ActivatorSuccessMessage.png)  
-
-25. After action taken by operation team, workflow will send confirmation message back.
-
-    ![WorkflowMessage](../../media/WorkflowMessage.png)  

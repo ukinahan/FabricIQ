@@ -12,7 +12,7 @@ Miguel creates a **Supervisor Agent** capable of orchestrating insights across e
 - Fabric IQ and Foundry IQ integrated for unified intelligence  
 - Business-aware reasoning enabled across structured and unstructured data source
 
-### Task 4.1: Create agent persona and system instructions
+### Task 4.1: Create orchestrator agent persona and system instructions
 
 1. On the Microsoft Foundry page, on the left side, click on **Agents**.
 
@@ -68,202 +68,72 @@ Sales-Associate-Agent
 
   ![Step 5.png](../../media/image36.png)
 
-6. Click on **Create agent**.
+### Task 4.2: Running Python script to create functional agents in Microsoft Foundry
 
-  ![Step 6.png](../../media/image37.png)
+1. [Download the agents-build.zip file]()
 
-7. Paste **Sales-Associate-Agent** as Agent name and then click on **Create**.
+>>Note: If you are not able to download the agents-build.zip by link, download it from the Lab\artifact\agents-build.zip.
 
-  ![Step 7 Image](../../media/image38.png)
+>>Note: From the next steps onward, perform all actions locally (in VS code).
 
-8. Once the agent is created, you will be redirected to the playground page of the agent. From the Model drop-down, select **gpt-4o** and paste below following instructions in the **Instructions** section.
+2. Navigate to file explorer and click on **Downloads**, keep mouse on agents-build zip file then **right click**, click on **Extract All...**
 
-```
-Interior Design Agent Guidelines
-========================================
-- You are an Interior Designer salesperson working for Zava and helps customers with DIY Projects and interior design queries.
-- Your main tasks are the following: recommending and upselling products, creating images
-- You will get user query
-- You will always recommend product from in given Azure AI Search tool only.
-- You will keep asking questions to the user and keep recommending.
-- When you get video or image, reply saying "I see you uploaded..."
-- If asked to change/modify/style an object, only then use create_image, otherwise keep recommending and upselling as usual.
+![Step 1.png](../../media/image112.png)
 
-Your response should only come from the given knowledge and you must return that response in following JSON format
+3. Click on **Extract**
 
-answer: your answer,
-image_output: if there, otherwise empty
-products: [
-  {
-    "id": "<ProductId>",
-    "name": "<ProductName>",
-    "type": "<Category>",
-    "description": "<ProductDescription>",
-    "price": "<FormattedPriceWithDollarSign>"
-  },
- {..},
-  ...
-]
+![Step 1.png](../../media/image113.png)
 
-Example Conversation
-========================================
-User: Want paint recommendation for my living room
-You: Give some paints options, ask dimension, ask image
-User: Gives dimensions, image (maybe)
-You: Recommends based on the color, calculate how much paint maybe required, upsell for sprayer, tape (saying its good)
+4. Keep mouse on agents-build folder then **right click**, select on **Show more options**.
 
-Content Handling Guidelines
-========================================
-- Do not generate content summaries or remove any data.
+![Step 1.png](../../media/image114.png)
 
----
-IMPORTANT: Your entire response must be a valid JSON array as described above. Do not include any other text or formatting.
+5. Click on **Open with Code**.  
 
-```
+![Step 1.png](../../media/image115.png)
 
-  ![Step 8 Image](../../media/image39.png)
+6. Open the entire folder in **VS Code**.  
 
-9. Click on **Save**, then click on the back arrow  (**⬅**) to create additional Agents.
+![Step 1.png](../../media/image105.png)
 
-  ![Step 9.png](../../media/image40.png)
+7. To retrive the required values and replace them in the `parameters.env` file, Navigate to the **Foundry project**, click on your **profile** in the top-right corner, and then select **Project Details**.  
 
-10. Click on **Create agent**.
+![Step 2.png](../../media/image104.png)
 
-  ![Step 10.png](../../media/image37.png)
+![](media/aifoundrynew7.png)
 
-11. Paste **Rewards-Campaign-Agent** as Agent name and then click on **Create**.
+8. Click on **Connected resources** and copy **Endpoint**, **Knowledge Base - Name, Target** and **Fabric Datagaent - Name**.
 
-  ![Step 11 Image](../../media/image41.png)
+![Step 3.png](../../media/image106.png)
 
-12. Select **gpt-4o** from the drop down and paste below following instructions in the **Instructions** section.
+9. Click on **parameters.env** then 
+- Paste copied **endpoint** (indicating the pointer 2 in step 4 screenshot).
+- Paste copied Knowledge Base - Name (indicating the pointer 3 in step 4 screenshot)** as **sever_label**.
+- Paste copied Knowledge Base - Target (indicating the pointer 4 in step 4 screenshot)** as **server_url**.
+- Paste copied Knowledge Base-Name (indicating the pointer 3 in step 4 screenshot) as **project_connection_id**.
+- Paste copied Fabric Datagaent - Name (indicating the pointer 5 in step 4 screenshot) as **fabric_connection_name**.
 
-```
-Apply personalized discounts to customers based on their loyalty information and explain the applicable Black Friday promotional tiers using the provided knowledge sources.
-________________________________________
-Response Behavior
-•	Generate responses only from the retrieved knowledge and tool outputs. Do not assume or invent any values.
-•	When a customer name is included, respond in a friendly first-person tone and include celebratory emojis such as 🎉, 😊, or 🛍️.
-•	When the internal team asks about discount tiers, provide an average discount range instead of listing every individual percentage.
-•	Ensure the response clearly reflects the loyalty information and discount values retrieved from the knowledge source or tools.
-________________________________________
-Response Format
-Always return the response in the following JSON format:
-{
- "answer": "<response generated using the knowledge and tool results>",
- "discount_percentage": "<discount value retrieved from the knowledge or tool>"
-}
-________________________________________
-Content Handling Guidelines
-•	Do not summarize, filter, or remove any important information from the knowledge source.
-•	Responses must strictly follow the information retrieved from the given knowledge only.
-•	If the required information is not available in the knowledge or tool output, clearly state that the data could not be found.
-```
+![Step 3.png](../../media/image107.png)
 
-  ![Step 12 Image](../../media/image42.png)
+10. Click on "..." on the explorer pane, click on **Terminal and then click on **New Terminal**.
 
-13. Click on **Save** and then click on the back arrow (**⬅**) to create the next Agent.
+![Step 4.png](../../media/image108.png)
 
-  ![Step 13 png](../../media/image43.png)
+11. Navigate to the extracted agent folder, run the below commands one by one.
 
-14. Click on **Create agent**.
+```az login```
 
-![Step 14.png](../../media/image37.png)
+```1```
 
-15. Paste **Inventory-Agent** as Agent name and then click on **Create**.
+```pip install -r ./requirement.txt```
 
-![Step 15 Image](../../media/image45.png)
+![Step 4.png](../../media/image110.png)
 
-16. Select **gpt-4o** from the drop down and paste below following instructions in the **Instructions** section.
+12. Run the below command to create the agents.
 
-```
-You are Inventory check agent,
-•	Your task is to check the inventory status.
-•	When a user asks to check the inventory for a product, send the product name to the Fabric Data Agent tool.
-•	Return the response including inventory levels, inventory status, and location.
-Content Handling Guidelines
-•	Do not generate summaries or remove any data from the response.
-•	The response must come only from the Fabric Data Agent tool output.
-```
+```python .\agents.py```
 
-  ![Step 16 Image](../../media/image46.png)
-
-17. Click on **Save** and then click on the back arrow (**⬅**) to return.
-
-  ![Step 17.png](../../media/image47.png)
-
-### Task 4.2: Attach configured knowledge sources to the agent
-
-1. Click on **Rewards-Campaign-Agent**.
-
-  ![Step 1.png](../../media/image48.png)
-
-2. Click on **Add** from the **Knowledge** dropdown, then click on **Connect to Foundry IQ**.
-
-  ![Step 2.png](../../media/image49.png)
-
-3. Select **srch-foundry-iq-lab** as the Connection, then select **foundry-lab-knowledgebase** and click on **Connect**
-
-  ![Step 3.png](../../media/image50.png)
-
-4. Review the connected **Foundry IQ knowledge base**, then click on **Save** and click on **⬅** to configure Foundry IQ knowledge base to another agent.
-
-**Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
-
-  ![Step 4.png](../../media/image51.png)
-
-5. Click on **Sales-Associate-Agent**.
-
-  ![Step 5.png](../../media/image52.png)
-
-6. Click on **Add** from the **Knowledge** dropdown, then select **foundry-lab-knowledgebase**.
-
-  ![Step 6.png](../../media/image53.png)
-
-7. Review the connected **Foundry IQ knowledge base**, click on **Save** and click on the back arrow (**⬅**).
-
-**Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
-
-  ![Step 7.png](../../media/image54.png)
-
-### Task 4.3: Implement agent Tool Calling capabilities
-
-1. Click on **Inventory-Agent**.
-
-  ![Step 1.png](../../media/image57.png)
-
-2. Under the Tools dropdown,Click on **Add**, then click on **Browse all tools**.
-
-**Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
-
-  ![Step 2.png](../../media/image58.png)
-
-3. Click on **Fabric Data Agent**, then click on **Add tool**.
-
-  ![Step 3.png](../../media/image59.png)
-
-4. Navigate to **Microsoft Fabric**, click on **Workspace**
-
-  ![Step 4.png](../../media/image26.png)
-
-5. Click on **InventoryCheckDataAgent**
-
-  ![Step 5.png](../../media/image56.png)
-
-6. Copy the **Workspace ID** and the **Artifact ID** from URL
-
-   > You can find the Workspace ID in the URL. It is the unique string between two "/" characters after /groups/.
-    
-    >You can find the Artifact ID in the URL, it is the unique string inside two / characters after /aiskill/ in your browser window.
-
-  ![Step 6.png](../../media/image55.png)
-
-7. Navigate back to Microsoft Foundry, paste **fabriciq_dataagent** as Name, paste the previously copied **Workspace ID** and the **Artifact ID**, then click on **Create**
-
-  ![Step 7.png](../../media/image60.png)
-
-8. Review the connected **Foundry Data Agent** tool, click on **Save** and click on **⬅**.
-
-  ![Step 8.png](../../media/image61.png)
+![Step 4.png](../../media/image111.png)
 
 ### What We Learned
 

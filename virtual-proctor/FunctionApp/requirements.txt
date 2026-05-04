@@ -1,4 +1,7 @@
 azure-functions
+fastapi
 azure-storage-blob
 openai
 python-dotenv
+requests
+azure-cosmos

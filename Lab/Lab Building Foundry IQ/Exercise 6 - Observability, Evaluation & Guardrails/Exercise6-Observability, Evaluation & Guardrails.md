@@ -24,7 +24,7 @@ To meet these requirements, Miguel enables the following capabilities:
 
     ![Step 2.png](../../media/image81.png)
 
-3. Under the **Select agents and models** section, click on **Add agents**, select the **Name** checkbox to include all agents, then click on **Save**.
+3. Under the **Select agents and models** section, click on **Add agents**, select the **Name** checkbox to include all agents.
 
     ![Step 3.png](../../media/image82.png)
 

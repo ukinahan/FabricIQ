@@ -12,7 +12,42 @@ Miguel creates a **Supervisor Agent** capable of orchestrating insights across e
 - Fabric IQ and Foundry IQ integrated for unified intelligence  
 - Business-aware reasoning enabled across structured and unstructured data source
 
-### Task 4.1: Create orchestrator agent persona and system instructions
+
+### Task 4.1: Implement agent Tool Calling capabilities
+
+1. Click on **Tools**, then again click on **Tools**, click on **Connect a tool**.
+
+  ![Step 1.png](../../media/image116.png)
+
+
+2. Click on **Fabric Data Agent**, then click on **Add tool**.
+
+  ![Step 3.png](../../media/image59.png)
+
+3. Navigate to **Microsoft Fabric**, click on **Workspace**
+
+**Note**: Select the workspace you are able to see in the workspace section. You may see a different name; proceed with that name.
+
+  ![Step 4.png](../../media/image26.png)
+
+4. Click on **Data Agent** that you created in fabric workspace.
+
+  ![Step 5.png](../../media/image56.png)
+
+5. Copy the **Workspace ID** and the **Artifact ID** from URL
+
+   > You can find the Workspace ID in the URL. It is the unique string between two "/" characters after /groups/.
+    
+    >You can find the Artifact ID in the URL, it is the unique string inside two / characters after /aiskill/ in your browser window.
+
+  ![Step 6.png](../../media/image55.png)
+
+6. Navigate back to Microsoft Foundry, paste **fabriciq_dataagent** as Name, paste the previously copied **Workspace ID** and the **Artifact ID**, then click on **Create**
+
+  ![Step 7.png](../../media/image60.png)
+
+
+### Task 4.2: Create orchestrator agent persona and system instructions
 
 1. On the Microsoft Foundry page, on the left side, click on **Agents**.
 
@@ -68,7 +103,7 @@ Sales-Associate-Agent
 
   ![Step 5.png](../../media/image36.png)
 
-### Task 4.2: Running Python script to create functional agents in Microsoft Foundry
+### Task 4.3: Running Python script to create functional agents in Microsoft Foundry
 
 1. [Download the agents-build.zip file]()
 
@@ -104,6 +139,9 @@ Sales-Associate-Agent
 
 8. Click on **Connected resources** and copy **Endpoint**, **Knowledge Base - Name, Target** and **Fabric Datagaent - Name**.
 
+**Note**: 
+1) If you don't see any required details please hard refresh the page.
+2) If the target urls are not visible properly minimize the screen.
 ![Step 3.png](../../media/image106.png)
 
 9. Click on **parameters.env** then 
@@ -134,6 +172,10 @@ Sales-Associate-Agent
 ```python .\agents.py```
 
 ![Step 4.png](../../media/image111.png)
+
+13. Navigate to Microsoft Foundry, click on **Agents** and review the **created agents**.
+
+![Step 5.png](../../media/image120.png)
 
 ### What We Learned
 

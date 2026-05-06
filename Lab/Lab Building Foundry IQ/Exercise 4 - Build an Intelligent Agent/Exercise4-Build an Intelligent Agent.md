@@ -103,6 +103,23 @@ Sales-Associate-Agent
 
   ![Step 5.png](../../media/image36.png)
 
+6. Click on **Supervisor-Agent** again, then go to **Knowledge** section and click on **Connect to Foundry IQ** to enable knowledge source.
+
+  ![Step 5.png](../../media/image121.png)
+
+7. Click on Knowledge base dropdown, select **foundry-lab-knowledgebase** and then Click on **Connect** and **Save** the agent.
+
+  ![Step 5.png](../../media/image122.png)
+
+7. Again go to Knowledge section, Click on **Ellipsis** and click on **Remove** and then Click **Save** the agent.
+
+  ![Step 5.png](../../media/image123.png)
+
+> **Note:**  
+> The **Knowledge Base** section demonstrated above was added purely for educational and learning purposes to show **how to integrate Foundry IQ with an Agent** in a no-code experience.  
+>
+> In the upcoming sections, will build functional agents using a **code-first approach**, where we will add Knowledge Bases, tools, and orchestration programmatically.  
+
 ### Task 4.3: Running Python script to create functional agents in Microsoft Foundry
 
 1. [Download the agents-build.zip file]()
@@ -144,26 +161,49 @@ Sales-Associate-Agent
 2) If the target urls are not visible properly minimize the screen.
 ![Step 3.png](../../media/image106.png)
 
-9. Click on **parameters.env** then 
-- Paste copied **endpoint** (indicating the pointer 2 in step 4 screenshot).
-- Paste copied Knowledge Base - Name (indicating the pointer 3 in step 4 screenshot)** as **sever_label**.
-- Paste copied Knowledge Base - Target (indicating the pointer 4 in step 4 screenshot)** as **server_url**.
-- Paste copied Knowledge Base-Name (indicating the pointer 3 in step 4 screenshot) as **project_connection_id**.
-- Paste copied Fabric Datagaent - Name (indicating the pointer 5 in step 4 screenshot) as **fabric_connection_name**.
+9. Click on **parameters.env** and update the following values:
+
+   - Paste the copied **Endpoint** value  
+     *(refer to Pointer 2 in the Step 4 screenshot)*.
+
+   - Paste the copied **Knowledge Base - Name** value as **server_label**  
+     *(refer to Pointer 3 in the Step 4 screenshot)*.
+
+   - Paste the copied **Knowledge Base - Target** value as **server_url**  
+     *(refer to Pointer 4 in the Step 4 screenshot)*.
+
+   - Paste the copied **Knowledge Base - Name** value as **project_connection_id**  
+     *(refer to Pointer 3 in the Step 4 screenshot)*.
+
+   - Paste the copied **Fabric Dataagent - Name** value as **fabric_connection_name**  
+     *(refer to Pointer 5 in the Step 4 screenshot)*.
+
+
 
 ![Step 3.png](../../media/image107.png)
+
+ After completing the updates, **save** the file using:
+
+   ```bash
+   CTRL + S
+   ```
 
 10. Click on "..." on the explorer pane, click on **Terminal and then click on **New Terminal**.
 
 ![Step 4.png](../../media/image108.png)
 
 11. Navigate to the extracted agent folder, run the below commands one by one.
+  ```bash
+  az login
 
-```az login```
+  pip install -r ./requirement.txt
+   ```
 
-```1```
-
-```pip install -r ./requirement.txt```
+  > **Note:**  
+> After running the `az login` command, a browser pop-up/tab will automatically open for Azure authentication.
+>
+> - Complete the sign-in process using your Azure account.
+> - Once the login is successful, close the browser tab/window and return to the terminal.
 
 ![Step 4.png](../../media/image110.png)
 

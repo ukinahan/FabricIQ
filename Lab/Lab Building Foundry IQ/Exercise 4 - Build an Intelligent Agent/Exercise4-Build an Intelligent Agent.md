@@ -196,7 +196,7 @@ Sales-Associate-Agent
   ```bash
   az login
 
-  pip install -r ./requirement.txt
+  python -m pip install -r ./requirement.txt
    ```
 
   > **Note:**  

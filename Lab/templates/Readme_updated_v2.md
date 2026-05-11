@@ -273,7 +273,8 @@ This creates persistent storage for Cloud Shell files.
   Then move into the repository:
 
   ```powershell
-  cd <repo-folder>
+  cd Microsoft-Fabric-and-Foundry-IQ-v2
+  cd Lab/templates
   ```
   >
   > *![alt text](image-19.png)*

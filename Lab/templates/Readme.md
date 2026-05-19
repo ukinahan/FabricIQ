@@ -65,25 +65,24 @@ The script creates these local folders and downloads files:
 2. Clone the repo:
 
 ```powershell
-git clone <your-repo-url>
-cd <repo-folder>\Lab\templates
+git clone --branch FoundryIQ-Automation --single-branch https://github.com/TechExperiences/Microsoft-Fabric-and-Foundry-IQ-v2.git
+cd Microsoft-Fabric-and-Foundry-IQ-v2\Lab\templates
 ```
-![alt text](image-1.png)
+!![alt text](image-4.png)
 
 3. (Optional) Set subscription:
 
 ```powershell
 az account set --subscription "<subscription-id-or-name>"
 ```
-`[Image Placeholder - Local Step 3: Set Azure subscription]`
 
 4. Run script with default behavior (auto-select/create resource group) using `pwsh`:
 
 ```powershell
 pwsh -File .\setup.ps1
 ```
-![alt text](image-3.png)
 ![alt text](image-2.png)
+![alt text](image-5.png)
 
 5. Or run with explicit resource group/location:
 
@@ -109,8 +108,7 @@ Get-ChildItem C:\FabricIQLab\Ontology
 ### Prerequisites (Cloud Shell)
 
 - Access to Azure Portal and Azure Cloud Shell.
-- Use **PowerShell** in Cloud Shell and verify:
-  - `pwsh -v`
+- Use **PowerShell** in Cloud Shell.
 - Subscription permission to create/update resources.
 - **Important (must-read):**  
   If you want the script to succeed fully (including file download step), you must run it on a **Windows VM** that has `C:` drive access.  
@@ -123,57 +121,50 @@ Get-ChildItem C:\FabricIQLab\Ontology
 When Cloud Shell starts first time or storage is missing:
 
 1. Open Azure Portal > Cloud Shell.
-   `[Image Placeholder - Cloud Step 1: Open Cloud Shell in Azure Portal]`
+   ![alt text](image-6.png)
 
 2. Select PowerShell environment.
-   `[Image Placeholder - Cloud Step 2: Select PowerShell]`
+   ![alt text](image-9.png)
 
 3. Choose **Create storage**.
-   `[Image Placeholder - Cloud Step 3: Create storage option]`
+  ![alt text](image-1.png)
 
 4. Select:
    - Subscription
    - Resource group
    - Storage account (new or existing)
    - File share
-   `[Image Placeholder - Cloud Step 4: Storage account and file share form]`
+   ![alt text](image-3.png)
+   ![alt text](image-7.png)
 
 5. Finish setup. Cloud Shell home path is then persisted.
-   `[Image Placeholder - Cloud Step 5: Cloud Shell mounted home path]`
 
 ### Clone repo manually in Cloud Shell
 
 ```powershell
 cd $HOME
-git clone <your-repo-url>
-cd <repo-folder>/Lab/templates
+git clone --branch FoundryIQ-Automation --single-branch https://github.com/TechExperiences/Microsoft-Fabric-and-Foundry-IQ-v2.git
+cd Microsoft-Fabric-and-Foundry-IQ-v2/Lab/templates
 ```
-`[Image Placeholder - Cloud Step 6: Clone repo in Cloud Shell]`
+`![alt text](image-8.png)
 
 ### Run script in Cloud Shell
 
 ```powershell
-pwsh -File ./setup.ps1
+.\setup.ps1
 ```
-`[Image Placeholder - Cloud Step 7: Run setup.ps1 in Cloud Shell]`
 
 Or:
 
 ```powershell
-pwsh -File ./setup.ps1 -ResourceGroup "rg-foundryiq-lab" -RGLocation "eastus"
+.\setup.ps1 -ResourceGroup "rg-foundryiq-lab" -RGLocation "eastus"
 ```
-`[Image Placeholder - Cloud Step 8: Run setup.ps1 with parameters in Cloud Shell]`
+![alt text](image-10.png)
+![alt text](image-11.png)
+![alt text](image-12.png)
 
 ### What happens when run in Cloud Shell
 
 - ARM deployment and Azure resource configuration steps can complete.
 - Cosmos data load and AI Search setup can complete.
 - **Notebook/Ontology download step to `C:\FabricIQLab\...` will fail in Cloud Shell** unless you execute the script inside a Windows VM.
-
-### Recommended way for full success from cloud-based environment
-
-1. Use Cloud Shell to clone and manage repo/resources.
-   `[Image Placeholder - Cloud Step 9: Repo managed from Cloud Shell]`
-
-2. Use a Windows VM (RDP/Bastion/session) to run `setup.ps1` so `C:\FabricIQLab\...` file download steps complete.
-   `[Image Placeholder - Cloud Step 10: Run setup.ps1 on Windows VM for C:\ downloads]`

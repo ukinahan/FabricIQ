@@ -15,17 +15,17 @@ Write-Host "  FabricIQ Lab - Azure Resource Setup  v3.0" -ForegroundColor Cyan
 Write-Host "============================================================" -ForegroundColor Cyan
 
 # ============================================================
-# STEP 0: Verify deploy.json exists locally
+# STEP 0: Verify main_template.json exists locally
 # ============================================================
 Write-Host ""
-Write-Host "[0/7] Verifying deploy.json..." -ForegroundColor Cyan
+Write-Host "[0/7] Verifying main_template.json..." -ForegroundColor Cyan
 
 if (-not (Test-Path $ARM_TEMPLATE)) {
-    Write-Host "[FAIL] deploy.json not found in current directory." -ForegroundColor Red
-    Write-Host "       Place deploy.json alongside setup.ps1 and re-run." -ForegroundColor Red
+    Write-Host "[FAIL] main_template.json not found in current directory." -ForegroundColor Red
+    Write-Host "       Place main_template.json alongside setup.ps1 and re-run." -ForegroundColor Red
     exit 1
 }
-Write-Host "[OK] deploy.json found" -ForegroundColor Green
+Write-Host "[OK] main_template.json found" -ForegroundColor Green
 
 # ============================================================
 # STEP 1: Resolve Resource Group
@@ -77,7 +77,7 @@ if ($ResourceGroup) {
 # STEP 2: Deploy ARM template and fetch keys
 # ============================================================
 Write-Host ""
-Write-Host "[2/7] Deploying Azure infrastructure via deploy.json (3-5 mins)..." -ForegroundColor Cyan
+Write-Host "[2/7] Deploying Azure infrastructure via main_template.json (3-5 mins)..." -ForegroundColor Cyan
 
 $deployRaw = az deployment group create `
     --resource-group $RG `

@@ -1,18 +1,18 @@
-# Prerequisites for Building Intelligent Solutions with Microsoft Fabric IQ & Foundry IQ & Work IQ – Hands-on Lab
+# Prerequisites for Building Intelligent Solutions with Microsoft Work IQ – Hands-on Lab
 
-### ✅ Access Requirements
+## ✅ Access Requirements
 - Contributor-level permission on the Azure Resource Group or Subscription.
 
-### ✅ Licenses/Capacity
+## ✅ Licenses/Capacity
 - Microsoft Fabric Capacity (**F8 or F16 SKU**) for individual lab profiles.
 - Microsoft 365 Copilot Business
 - Exchange Online Kiosk
 - Microsoft Teams Essentials
 - One Drive for Business
-- Fabric - PowerBI Pro
+- Power BI Pro (**Optional**)
  
 
-### ✅ Required Azure Resources  
+## ✅ Required Azure Resources  
 The following Azure services will be deployed using an **ARM Template**:
 
 - Microsoft AI Foundry
@@ -21,15 +21,59 @@ The following Azure services will be deployed using an **ARM Template**:
 - Azure OpenAI Service  
   - Model: `gpt-4o`  
 
----
-### Need to enable Ontology in Fabric tenant
+## AAD Users Hierarchy Setup
 
-1. **Ontology item (preview)**, **Graph (preview)**, **XMLA endpoints**, and **Data agent item types (preview)** enabled on the tenant.
+Please ensure the following prerequisite configurations are completed in lab tenant environment.
+
+### 1. Create Required Entra ID (Azure AD) Users
+
+Create the following users in your Microsoft Entra ID tenant with the specified hierarchy:
+
+```text
+Ashley (Store Manager)
+├── Robin (Store Associate)
+└── Ryan (Store Associate)
+
+```
+
+
+### Required Hierarchy
+
+- Ashley should be configured as the **manager**
+- Robin and Ryan should **report to Ashley**
+
+This hierarchy is required because the agent leverages organizational reporting structure and user-role relationships during retail workflow interactions.
+
+---
+
+### Important Note
+
+- These three AAD users (**Ashley, Robin, Ryan**) are required for **every lab profile**
+- Since all labs will use a **single tenant**, ensure that each user is **unique**
+- It is recommended to use a **suffix** for each lab instance  
+  - Example: Ashley_Lab01, Robin_Lab01, Ryan_Lab01
+
+### Automation Support
+
+A **PowerShell script** is available to:
+
+- Create the three AAD users automatically  
+- Assign the correct **manager hierarchy**  
+- Ensure consistency across all lab environments  
+
+This helps simplify setup and avoids manual configuration errors.
+
+
+---
+## Need to enable items in Fabric tenant
+
+1. **XMLA endpoints**, and **Data agent item types (preview)** enabled on the tenant.
 
 2. Navigate to [Fabric](app.powerbi.com). Click on **Settings** and select **Admin portal**.
 
    ![](/Lab/media/pre-1.png)
 
+<!--
 3. In the **tenant settings**, enable **Ontology item (preview)**.
 
     ![](/Lab/media/pre-2.png)
@@ -38,16 +82,19 @@ The following Azure services will be deployed using an **ARM Template**:
 
     ![](/Lab/media/pre-3.png)
 
-5. Enable **XMLA endpoints**.
+ -->
+
+3. Enable **XMLA endpoints**.
 
    ![](/Lab/media/pre-4.png)
 
-6. Enable **Data agent item types (preview)**.
+4. Enable **Data agent item types (preview)**.
 
     ![](/Lab/media/pre-5.png)
 
 ---
 
+<!--
 ##  Lab Virtual Proctor – Prerequisites Guide
 
 This outlines the required Azure services, configurations, and setup needed before deploying and using the **Lab Virtual Proctor (RAG-based assistant)**.
@@ -87,12 +134,14 @@ This outlines the required Azure services, configurations, and setup needed befo
 - Storage configured  
 - Search index ready  
 - Models deployed  
+-->
 
----
-
-## Lab 3: Work IQ - Additional Prerequisites
+## Lab : Work IQ - Additional Prerequisites
 
 **Time to Setup:** 20-30 minutes
+
+
+<!--
 
 ### ✅ Prerequisites from Previous Labs
 
@@ -330,5 +379,7 @@ Before starting Lab 3, verify all of these:
 - **If you need to install Node.js:** 15 minutes
 - **If you need admin consent:** 20-30 minutes (depends on approval)
 - **If you need to reconfigure from scratch:** 45 minutes
+
+-->
 
 **Total:** 5-45 minutes depending on starting point

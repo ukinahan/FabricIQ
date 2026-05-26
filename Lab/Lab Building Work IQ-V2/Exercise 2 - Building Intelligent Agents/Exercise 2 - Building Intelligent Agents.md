@@ -496,7 +496,7 @@ In this exercise, you'll configure the agents required for the stockout manageme
 
 
 ### Task 2.2: Implement agent Tool Calling capabilities
-
+#### Task 2.2.1: Implement Fabric Data Agent tool Calling capabilities for the Inventory-Agent
 1. Click on **Inventory-Agent**.
 
     ![Step 1.png](../media/image57.png)
@@ -536,7 +536,7 @@ In this exercise, you'll configure the agents required for the stockout manageme
   ![Step 8.png](../../media/image61.png)
 
 
-### Task 2.3: Implement Work IQ Tool Calling capabilities for the Hierarchy-Agent
+#### Task 2.2.2: Implement Work IQ Tool Calling capabilities for the Hierarchy-Agent
 
 Add the following Work IQ tools to the **Hierarchy-Agent**: **Work IQ User**.
 
@@ -545,7 +545,7 @@ Add the following Work IQ tools to the **Hierarchy-Agent**: **Work IQ User**.
 
 2. Under the Tools dropdown, click on **Add**, then click on **Browse all tools**.
 
-**Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
+    **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
 
     ![Step 2.png](../media/image58.png)
 
@@ -553,24 +553,24 @@ Add the following Work IQ tools to the **Hierarchy-Agent**: **Work IQ User**.
 
 3. Click on **Catalog**, search for **Work IQ User** in the search bar, then click on **Work IQ User**.
 
-  ![Step 3.png](../media/work-iq-media/Image111.png)
+    ![Step 3.png](../media/work-iq-media/Image111.png)
 
 4. Click on **Create**.
 
-  ![Step 4.png](../media/work-iq-media/Image112.png)
+    ![Step 4.png](../media/work-iq-media/Image112.png)
 
 5. Review the details and click on **Connect**.
 
-  ![Step 5.png](../media/work-iq-media/Image113.png)
+    ![Step 5.png](../media/work-iq-media/Image113.png)
 
 
 
-### Task 2.4: Implement Work IQ Tool Calling capabilities for the Communication-Agent
+#### Task 2.2.3: Implement Work IQ Tool Calling capabilities for the Communication-Agent
 Add the following Work IQ tools to the **Hierarchy-Agent**: **Work IQ Mail**, **Work IQ Teams**, and **Work IQ Calender**.
 
 1. From the Agents list, click on **Hierarchy-Agent**.
 
-  ![Step 1.png](../media/work-iq-media/Image110.png)
+    ![Step 1.png](../media/work-iq-media/Image110.png)
 
 2. Under the Tools dropdown, click on **Add**, then click on **Browse all tools**.
 
@@ -582,15 +582,15 @@ Add the following Work IQ tools to the **Hierarchy-Agent**: **Work IQ Mail**, **
 
 3. Click on **Catalog**, search for **Work IQ Mail** in the search bar, then click on **Work IQ Mail**.
 
-  ![Step 3.png](../media/work-iq-media/Image111.png)
+    ![Step 3.png](../media/work-iq-media/Image111.png)
 
 4. Click on **Create**.
 
-  ![Step 4.png](../media/work-iq-media/Image112.png)
+    ![Step 4.png](../media/work-iq-media/Image112.png)
 
 5. Review the details and click on **Connect**.
 
-  ![Step 5.png](../media/work-iq-media/Image113.png)
+    ![Step 5.png](../media/work-iq-media/Image113.png)
 
 #### Add Work IQ Teams
 
@@ -625,7 +625,7 @@ Add the following Work IQ tools to the **Hierarchy-Agent**: **Work IQ Mail**, **
   ![Step 12.png](../media/work-iq-media/Image117.png)
 
 
-### Task 2.5: Implement Work IQ Tool Calling capabilities for the SOP-Agent
+### Task 2.2.4: Implement Work IQ Tool Calling capabilities for the SOP-Agent
 
 Add the following Work IQ tools to the **SOP-Agent**: **Work IQ Word**, **Work IQ OneDrive**, and **Work IQ SharePoint**.
 

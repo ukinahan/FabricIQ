@@ -225,44 +225,46 @@ Together, **Microsoft Fabric, Fabric IQ, Foundry IQ, and Work IQ** create a sing
 
 ---
 
-### [Exercise 1: Provision the Work IQ](/Lab/Lab%203-%20Building%20Work%20IQ/Exercise%201%20-%20Identify%20Stockout%20Risks/Exercise%201%20-%20Identify%20Stockout%20Risks%20with%20AI%20Agents.md)
+### [Exercise 1: Building the Foundry IQ Intelligence Foundation](/Lab/Lab%20Building%20Work%20IQ-V2/Exercise%201%20-%20Building%20the%20Foundry%20IQ%20Foundation/Exercise1-Building%20the%20Foundry%20IQ%20Foundation.md)
 
-Install and configure Work IQ to connect with Fabric IQ and Foundry IQ. Detect inventory problems in real time using Copilot.
-
-**What You'll Do:**
-- Install Work IQ plugin and verify Node.js setup
-- Configure connection to Fabric IQ Data Agent
-- Test integration with Foundry IQ agents
-- Query for at-risk products and customer impact
-
-**Task 1.1:** Install and Configure Work IQ  \
-**Task 1.2:** Connect Copilot to Fabric IQ Ontology  \
-**Task 1.3:** Identify Stockout Risks  \
-**Task 1.4:** Identify Customer Impact
-
-### [Exercise 2: Work IQ - An Action Taker](/Lab/Lab%203-%20Building%20Work%20IQ/Exercise%202%20-%20Recommend%20and%20Approve/Exercise%202%20-%20Recommend%20and%20Approve%20Inventory%20Actions.md)
-
-Define Work IQ action logic and enable human-in-the-loop approval workflows.
+Set up the Microsoft Fabric workspace, Lakehouse, and Fabric Data Agent that serve as the intelligence foundation for the Work IQ multi-agent workflow.
 
 **What You'll Do:**
-- Define 4 proposed actions for stockout scenarios
-- Create action rules configuration with business logic
-- Integrate Work IQ with agents for recommendations
-- Build approval workflow with human oversight
+- Log in to Microsoft Fabric and create a capacity-backed workspace
+- Create a Lakehouse and upload ontology package files
+- Load retail data into the Lakehouse using a notebook
+- Create a Fabric Data Agent connected to the Lakehouse
+- Validate the Data Agent using natural language queries
 
-**Task 2.1:** Define Work IQ Action Logic  \
-**Task 2.2:** Integrate Work IQ with Agents for Recommendations  \
-**Task 2.3:** Add Human-in-the-Loop Approval Flow
+**Task 1.1:** User login to Microsoft Fabric \
+**Task 1.2:** Set up a Fabric workspace with proper capacity \
+**Task 1.3:** Building a Lakehouse for Foundry IQ \
+**Task 1.4:** Loading data into Lakehouse \
+**Task 1.5:** Create a data agent with a Lakehouse as the data source \
+**Task 1.6:** Validate the data agent using natural language queries
 
-### [Exercise 3: Creating Automated Workflow](/Lab/Lab%203-%20Building%20Work%20IQ/Exercise%203%20-%20Execute%20and%20Automate/Exercise%203%20-%20Execute%20Actions%20and%20Automate%20Policies.md)
+### [Exercise 2: Configure Work IQ Powered Scheduling Agent](/Lab/Lab%20Building%20Work%20IQ-V2/Exercise%202%20-%20Building%20Intelligent%20Agents/Exercise%202%20-%20Building%20Intelligent%20Agents.md)
 
-Execute approved actions and implement policy-based automation for future prevention.
+Create and configure all agents required for the Work IQ multi-agent workflow — including persona instructions, tool connections, and sub-agent mappings.
 
 **What You'll Do:**
-- Configure workflow automation using Work IQ / Power Automate
-- Execute actions across Microsoft 365 (Teams, Outlook, SharePoint)
-- Monitor execution in real-time
-- Implement policy-based automation for future events
+- Create Supervisor, Inventory, Hierarchy, SOP, Communication, Summarizer, and Work-IQ-Orchestrator agents with system instructions
+- Attach the Fabric Data Agent tool to the Inventory-Agent
+- Add Work IQ User tool to the Hierarchy-Agent
+- Add Work IQ Mail, Teams, and Calendar tools to the Communication-Agent
+- Add Work IQ Word and OneDrive tools to the SOP-Agent
 
-**Task 3.1:** Configure Workflow Automation Using Work IQ / Power Automate  \
-**Task 3.2:** Implement Policy-Based Automation
+**Task 2.1:** Create agent persona and system instructions \
+**Task 2.2:** Implement agent Tool Calling capabilities
+
+### [Exercise 3: Building Workflow for Multi-Agent Orchestration](/Lab/Lab%20Building%20Work%20IQ-V2/Exercise%203%20-%20Building%20Workflow%20for%20MultiAgent%20Orchestration/Exercise%203%20-%20Building%20Workflow%20for%20MultiAgent%20Orchestration.md)
+
+Wire all configured agents into a single multi-agent workflow using the YAML workflow editor in Microsoft Foundry, then publish and validate the end-to-end stockout risk scenario.
+
+**What You'll Do:**
+- Create a blank workflow in Microsoft Foundry and switch to the YAML editor
+- Paste and configure the multi-agent YAML orchestration script
+- Save and publish the workflow as a workflow app
+- Validate the end-to-end workflow across all agents
+
+**Task 3.1:** Create the multi-agent orchestration workflow

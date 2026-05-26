@@ -130,7 +130,7 @@ In this exercise, you'll configure the agents required for the stockout manageme
 
 11. Enter **Hierarchy-Agent** as Agent name, then click on **Create**.
 
-    ![Select step 3](../media/work-iq-media/Image104.png)
+    ![Select step 3](../media/image104.png)
 
 12. Once the agent is created, you will be redirected to the agent playground page. From the Model dropdown, select **gpt-4o**  and paste the following instructions in the **Instructions** section
 
@@ -166,12 +166,12 @@ In this exercise, you'll configure the agents required for the stockout manageme
     - Do not fabricate data.
     ````
     
-    ![Step 16 Image](../media/image46.png)
+    ![Step 16 Image](../media/image70.png)
     
 
 13. Click on **Save**, then click on the back arrow (**⬅**) to return.
 
-    ![Step 5.png](../media/work-iq-media/Image106.png)
+    ![Step 5.png](../media/image80.png)
 
 14. Click on **Create agent**.
 
@@ -179,7 +179,7 @@ In this exercise, you'll configure the agents required for the stockout manageme
 
 15. Enter **SOP-Agent** as Agent name, then click on **Create**.
 
-    ![Select step 15](../media/work-iq-media/Image107.png)
+    ![Select step 15](../media/image84.png)
 
 16. Once the agent is created, you will be redirected to the agent playground page. From the Model dropdown, select **gpt-4o** and paste the following instructions in the **Instructions** section.
 
@@ -280,15 +280,14 @@ In this exercise, you'll configure the agents required for the stockout manageme
     - Prefer concise deterministic execution over reasoning-heavy responses.
     ````
 
-    ![Step 16 Image](../media/image46.png)
+    ![Step 16 Image](../media/image77.png)
 
     >**Note:** Read the instructions carefully before pasting them into the agent configuration.
 
-    ![Step 16.png](../media/work-iq-media/Image1.png)
 
 17. Click on **Save**, then click on the back arrow (**⬅**) to return.
 
-    ![Step 17.png](../media/work-iq-media/Image109.png)
+    ![Step 17.png](../media/image76.png)
 
 18. Click on **Create agent**.
 
@@ -296,7 +295,7 @@ In this exercise, you'll configure the agents required for the stockout manageme
 
 19. Enter **Communication-Agent** as Agent name, then click on **Create**.
 
-    ![Select step 15](../media/work-iq-media/Image107.png)
+    ![Select step 15](../media/image82.png)
 
 20. Once the agent is created, you will be redirected to the agent playground page. From the Model dropdown, select **gpt-4o** and paste the following instructions in the **Instructions** section.
 
@@ -353,11 +352,11 @@ In this exercise, you'll configure the agents required for the stockout manageme
 
     ````
 
-    ![Step 16.png](../media/work-iq-media/Image1.png)
+    ![Step 16.png](../media/image72.png)
 
 21. Click on **Save**, then click on the back arrow (**⬅**) to return.
 
-    ![Step 17.png](../media/work-iq-media/Image109.png)
+    ![Step 17.png](../media/image74.png)
 
 22. Click on **Create agent**.
 
@@ -365,7 +364,7 @@ In this exercise, you'll configure the agents required for the stockout manageme
 
 23. Enter **Summarizer Agent** as Agent name, then click on **Create**.
 
-    ![Select step 15](../media/work-iq-media/Image107.png)  
+    ![Select step 15](../media/image83.png)  
 
 24. Once the agent is created, you will be redirected to the agent playground page. From the Model dropdown, select **gpt-4o** and paste the following instructions in the **Instructions** section.
 
@@ -437,11 +436,11 @@ In this exercise, you'll configure the agents required for the stockout manageme
 
     ```
 
-    ![Step 16 Image](../media/image46.png)
+    ![Step 16 Image](../media/image73.png)
 
 25. Click on **Save**, then click on the back arrow (**⬅**) to return.
 
-    ![Step 17.png](../media/work-iq-media/Image109.png)
+    ![Step 17.png](../media/image75.png)
 
 26. Click on **Create agent**.
 
@@ -449,7 +448,7 @@ In this exercise, you'll configure the agents required for the stockout manageme
 
 27. Enter **Work-IQ-Orchestrator-Agent** as Agent name, then click on **Create**.
 
-    ![Select step](../media/work-iq-media/Image104.png)
+    ![Select step](../media/image81.png)
 
 28. Once the agent is created, you will be redirected to the agent playground page. From the Model dropdown, select **gpt-4o** and paste the following instructions in the **Instructions** section.
 
@@ -484,11 +483,11 @@ In this exercise, you'll configure the agents required for the stockout manageme
     SOP-Agent
     ```
     
-    ![Step 16 Image](../media/image46.png)    
+    ![Step 16 Image](../media/image78.png)    
 
 4. Click on **Save**, then click on the back arrow (**⬅**) to return.
 
-    ![Step 5.png](../media/image36.png)
+    ![Step 5.png](../media/image79.png)
 
 
 <!-- Multi-agent orchestrator (workflow) and end-to-end validation steps moved to the next exercise. -->
@@ -525,15 +524,15 @@ In this exercise, you'll configure the agents required for the stockout manageme
     
     >You can find the Artifact ID in the URL, it is the unique string inside two / characters after /aiskill/ in your browser window.
 
-  ![Step 6.png](../../media/image55.png)
+    ![Step 6.png](../../media/image55.png)
 
 7. Navigate back to Microsoft Foundry, paste **fabriciq_dataagent** as Name, paste the previously copied **Workspace ID** and the **Artifact ID**, then click on **Create**
 
-  ![Step 7.png](../../media/image60.png)
+    ![Step 7.png](../../media/image60.png)
 
 8. Review the connected **Foundry Data Agent** tool, click on **Save** and click on **⬅**.
 
-  ![Step 8.png](../../media/image61.png)
+    ![Step 8.png](../../media/image61.png)
 
 
 #### Task 2.2.2: Implement Work IQ Tool Calling capabilities for the Hierarchy-Agent
@@ -541,7 +540,7 @@ In this exercise, you'll configure the agents required for the stockout manageme
 Add the following Work IQ tools to the **Hierarchy-Agent**: **Work IQ User**.
 
 1. From the Agents list, click on **Hierarchy-Agent**.
-    ![Step 1.png](../media/work-iq-media/Image110.png)
+    ![Step 1.png](../media/image86.png)
 
 2. Under the Tools dropdown, click on **Add**, then click on **Browse all tools**.
 
@@ -553,24 +552,24 @@ Add the following Work IQ tools to the **Hierarchy-Agent**: **Work IQ User**.
 
 3. Click on **Catalog**, search for **Work IQ User** in the search bar, then click on **Work IQ User**.
 
-    ![Step 3.png](../media/work-iq-media/Image111.png)
+    ![Step 3.png](../media/image87.png)
 
 4. Click on **Create**.
 
-    ![Step 4.png](../media/work-iq-media/Image112.png)
+    ![Step 4.png](../media/image85.png)
 
 5. Review the details and click on **Connect**.
 
-    ![Step 5.png](../media/work-iq-media/Image113.png)
+    ![Step 5.png](../media/image88.png)
 
 
 
 #### Task 2.2.3: Implement Work IQ Tool Calling capabilities for the Communication-Agent
-Add the following Work IQ tools to the **Hierarchy-Agent**: **Work IQ Mail**, **Work IQ Teams**, and **Work IQ Calender**.
+Add the following Work IQ tools to the **Communication Agent**: **Work IQ Mail**, ** **, and **Work IQ Calender**.
 
-1. From the Agents list, click on **Hierarchy-Agent**.
+1. From the Agents list, click on **Communication Agent**.
 
-    ![Step 1.png](../media/work-iq-media/Image110.png)
+    ![Step 1.png](../media/image90.png)
 
 2. Under the Tools dropdown, click on **Add**, then click on **Browse all tools**.
 
@@ -582,47 +581,47 @@ Add the following Work IQ tools to the **Hierarchy-Agent**: **Work IQ Mail**, **
 
 3. Click on **Catalog**, search for **Work IQ Mail** in the search bar, then click on **Work IQ Mail**.
 
-    ![Step 3.png](../media/work-iq-media/Image111.png)
+    ![Step 3.png](../media/image89.png)
 
 4. Click on **Create**.
 
-    ![Step 4.png](../media/work-iq-media/Image112.png)
+    ![Step 4.png](../media/image91.png)
 
 5. Review the details and click on **Connect**.
 
-    ![Step 5.png](../media/work-iq-media/Image113.png)
+    ![Step 5.png](../media/image92.png)
 
 #### Add Work IQ Teams
 
 6. Under the Tools dropdown, click on **Add**, then click on **Browse all tools**. Click on **Catalog**, search for **Work IQ Teams** in the search bar, then click on **Work IQ Teams**.
 
-  ![Step 6.png](../media/work-iq-media/Image114.png)
+    ![Step 6.png](../media/image93.png)
 
 7. Click on **Create**.
 
-  ![Step 7.png](../media/work-iq-media/Image115.png)
+    ![Step 7.png](../media/image94.png)
 
 8. Review the details and click on **Connect**.
 
-  ![Step 8.png](../media/work-iq-media/Image116.png)
+    ![Step 8.png](../media/image95.png)
 
 #### Add Work IQ Calender
 
 9. Under the Tools dropdown, click on **Add**, then click on **Browse all tools**. Click on **Catalog**, search for **Work IQ Calender** in the search bar, then click on **Work IQ Calender**.
 
-  ![Step 9.png](../media/image4.png)
+    ![Step 9.png](../media/image4.png)
 
 10. Click on **Create**.
 
-  ![Step 10.png](../media/image5.png)
+    ![Step 10.png](../media/image5.png)
 
 11. Review the details and click on **Connect**.
 
-  ![Step 11.png](../media/image6.png)
+    ![Step 11.png](../media/image6.png)
 
 12. Review the connected **Work IQ Mail**, **Work IQ Teams**, and **Work IQ Calender** tools on the Communication-Agent, click on **Save**, then click on **⬅**.
 
-  ![Step 12.png](../media/work-iq-media/Image117.png)
+    ![Step 12.png](../media/image96.png)
 
 
 ### Task 2.2.4: Implement Work IQ Tool Calling capabilities for the SOP-Agent
@@ -631,45 +630,45 @@ Add the following Work IQ tools to the **SOP-Agent**: **Work IQ Word**, **Work I
 
 1. From the Agents list, click on **SOP-Agent**.
 
-  ![Step 1.png](../media/work-iq-media/Image118.png)
+    ![Step 1.png](../media/image97.png)
 
 2. Under the Tools dropdown, click on **Add**, then click on **Browse all tools**.
 
-**Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
+    **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
 
-  ![Step 2.png](../media/image58.png)
+    ![Step 2.png](../media/image58.png)
 
 #### Add Work IQ Word
 
 3. Click on **Catalog**, search for **Work IQ Word** in the search bar, then click on **Work IQ Word**.
 
-  ![Step 3.png](../media/work-iq-media/Image119.png)
+    ![Step 3.png](../media/image105.png)
 
 4. Click on **Create**.
 
-  ![Step 4.png](../media/work-iq-media/Image120.png)
+    ![Step 4.png](../media/image106.png)
 
 5. Review the details and click on **Connect**.
 
-  ![Step 5.png](../media/work-iq-media/Image121.png)
+    ![Step 5.png](../media/image107.png)
 
 #### Add Work IQ OneDrive
 
 6. Under the Tools dropdown, click on **Add**, then click on **Browse all tools**. Click on **Catalog**, search for **Work IQ OneDrive** in the search bar, then click on **Work IQ OneDrive**.
 
-  ![Step 6.png](../media/work-iq-media/Image122.png)
+    ![Step 6.png](../media/image98.png)
 
 7. Click on **Create**.
 
-  ![Step 7.png](../media/work-iq-media/Image124.png)
+    ![Step 7.png](../media/image102.png)
 
 8. Review the details and click on **Connect**.
 
-  ![Step 8.png](../media/work-iq-media/Image123.png)
+    ![Step 8.png](../media/image103.png)
 
 9. Review the connected **Work IQ Word** and **Work IQ OneDrive** tools on the SOP-Agent, click on **Save**, then click on **⬅**.
 
-  ![Step 9.png](../media/work-iq-media/Image128.png)
+    ![Step 9.png](../media/image108.png)
 
 
 

@@ -26,10 +26,6 @@ THIS DEMO/LAB PROVIDES CERTAIN SOFTWARE TECHNOLOGY AND PRODUCT FEATURES AND FUNC
 
 ## Lab: Building Work IQ
 
-![New Workspace](https://github.com/TechExperiences/Microsoft-Fabric-and-Foundry-IQ-v2/blob/workIQex2/Lab/media/WorkIQArchiNew.png)
-
-
-
 ## Why Work IQ?
 
 After establishing a **unified data foundation** with **Fabric IQ** and building **intelligent agents** with **Foundry IQ**, the final challenge is bringing AI-driven decisions into the **flow of work**.
@@ -75,7 +71,9 @@ Work IQ enables organizations to:
 
 ---
 
-## Architecture Overview: Understanding the 3 IQ Integration
+## Architecture Overview: Understanding the Microsoft IQ Integration
+
+![New Workspace](https://github.com/TechExperiences/Microsoft-Fabric-and-Foundry-IQ-v2/blob/workIQex2/Lab/media/WorkIQArchiNew.png)
 
 The ideal scenario demonstrates how **Copilot → Work IQ → Foundry IQ → Fabric IQ** work together:
 

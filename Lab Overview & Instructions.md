@@ -117,6 +117,8 @@ Zava Retail Store (Holiday Sales)
     Result: Stockout prevented, customer satisfied
 ```
 
+![New Workspace](https://github.com/TechExperiences/Microsoft-Fabric-and-Foundry-IQ-v2/blob/workIQex2/Lab/Lab%20Building%20Work%20IQ-V2/media/work-iq-media/Designer.png)
+
 **Microsoft IQ Responsibilities:**
 
 | IQ Layer | Responsibility | Output |

@@ -142,7 +142,7 @@ In this task of the workshop, you will be creating a Lakehouse.
 
 7. After upload, notebook will be listed in the workspace area.
 
-    ![NotebookList](../media/NotebookList.png) 
+    ![NotebookList](../media/opening.png) 
 
 #### Step 2: Execute notebook
 1. Click **Generate Lakehouse Data** notebook from the list.
@@ -152,7 +152,7 @@ In this task of the workshop, you will be creating a Lakehouse.
 
 2. Notebook will open in a different tab without binding with any datastore(Lakehouse)
 
-    ![NotebookwithoutLakehouse](../media/NotebookwithoutLakehouse.png) 
+    ![NotebookwithoutLakehouse](../media/NBwoutlakehouse.png) 
 
     - Note: Please remove any old or unused Lakehouse attached to this notebook and attach the Lakehouse created in the previous exercise. 
     First, attach your required Lakehouse. Then, click on the three dots next to it and select “Make this Lakehouse as default.”
@@ -160,7 +160,7 @@ In this task of the workshop, you will be creating a Lakehouse.
 
 3. Click **Add data items** and select **From OneLake catalog** to open OneLake ares.
 
-    ![ChooseOneLake](../media/ChooseOneLake.png) 
+    ![ChooseOneLake](../media/ChooseOL.png) 
 
 4. Select above created Lakehosue and click **Add** to include in the notebook execution.
 
@@ -168,7 +168,7 @@ In this task of the workshop, you will be creating a Lakehouse.
 
 5. Now, selected **Lakehouse** will be binded with Notebook.
 
-    ![BindLakehouse](../media/BindLakehouse.png) 
+    ![BindLakehouse](../media/lakehousebind.png) 
 
     >Now, we are good to run this notebook.
 

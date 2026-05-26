@@ -1,6 +1,6 @@
-# Building Intelligent Solutions with Microsoft Fabric IQ & Foundry IQ – Hands-on Lab 
+# Building Intelligent Solutions with Microsoft Work IQ – Hands-on Lab 
  
-**The estimated time to complete this lab is 3-4 hours.**
+**The estimated time to complete this lab is 1 hour.**
  
 **DISCLAIMER**
  
@@ -24,7 +24,11 @@ COPYING OR REPRODUCTION OF THE DEMO/LAB (OR ANY PORTION OF IT) TO ANY OTHER SERV
  
 THIS DEMO/LAB PROVIDES CERTAIN SOFTWARE TECHNOLOGY AND PRODUCT FEATURES AND FUNCTIONALITY, INCLUDING POTENTIAL NEW FEATURES AND CONCEPTS, IN A SIMULATED ENVIRONMENT WITHOUT COMPLEX SETUP OR INSTALLATION FOR THE PURPOSE DESCRIBED ABOVE. THE TECHNOLOGY AND CONCEPTS REPRESENTED IN THIS DEMO/LAB MAY NOT REPRESENT FULL FEATURE FUNCTIONALITY AND MAY NOT WORK THE WAY A FINAL VERSION WOULD WORK. WE ALSO MAY NOT RELEASE A FINAL VERSION OF SUCH FEATURES OR CONCEPTS. YOUR EXPERIENCE USING SUCH FEATURES AND FUNCTIONALITY IN A PHYSICAL ENVIRONMENT MAY ALSO BE DIFFERENT.
 
-## Lab 3: Building Work IQ
+## Lab: Building Work IQ
+
+![New Workspace](https://github.com/TechExperiences/Microsoft-Fabric-and-Foundry-IQ-v2/blob/workIQex2/Lab/media/WorkIQArchiNew.png)
+
+
 
 ## Why Work IQ?
 
@@ -113,7 +117,7 @@ Zava Retail Store (Holiday Sales)
     Result: Stockout prevented, customer satisfied
 ```
 
-**3 IQ Responsibilities:**
+**Microsoft IQ Responsibilities:**
 
 | IQ Layer | Responsibility | Output |
 |----------|---------------|--------|

@@ -158,9 +158,9 @@ In this task of the workshop, you will be creating a Lakehouse.
     First, attach your required Lakehouse. Then, click on the three dots next to it and select “Make this Lakehouse as default.”
     After that, identify any unused Lakehouses, click on the three dots beside each one, and select “Remove.”
 
-3. Click **Add data items** and select **From OneLake catalog** to open OneLake ares.
+3. Click **Add data items** and select **From OneLake catalog** to open OneLake areas.
 
-     ![ChooseOneLake](../media/ChooseOL.png) 
+     ![ChooseOL](../media/ChooseOL.png) 
 
 4. Select above created Lakehosue and click **Add** to include in the notebook execution.
 

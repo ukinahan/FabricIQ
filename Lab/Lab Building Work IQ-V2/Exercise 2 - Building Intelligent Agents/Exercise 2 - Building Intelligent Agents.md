@@ -1,4 +1,4 @@
-## Configure Work IQ Powered Scheduling Agent
+## Building Intelligent Agents
 
 ## Summary
 

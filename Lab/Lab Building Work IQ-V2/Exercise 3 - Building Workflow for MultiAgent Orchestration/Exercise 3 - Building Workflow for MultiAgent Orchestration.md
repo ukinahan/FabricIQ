@@ -1,4 +1,4 @@
-# Exercise 3: Building Workflow for Multi-Agent Orchestration
+# Exercise 3: Building Workflow for MultiAgent Orchestration
 
 ## Summary
 

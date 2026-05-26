@@ -225,7 +225,7 @@ Together, **Microsoft Fabric, Fabric IQ, Foundry IQ, and Work IQ** create a sing
 
 ---
 
-### [Exercise 1: Building the Foundry IQ Intelligence Foundation](/Lab/Lab%20Building%20Work%20IQ-V2/Exercise%201%20-%20Building%20the%20Foundry%20IQ%20Foundation/Exercise1-Building%20the%20Foundry%20IQ%20Foundation.md)
+### [Exercise 1: Building the Work IQ Foundation](/Lab/Lab%20Building%20Work%20IQ-V2/Exercise%201%20-%20Building%20the%20Foundry%20IQ%20Foundation/Exercise1-Building%20the%20Foundry%20IQ%20Foundation.md)
 
 Set up the Microsoft Fabric workspace, Lakehouse, and Fabric Data Agent that serve as the intelligence foundation for the Work IQ multi-agent workflow.
 
@@ -243,7 +243,7 @@ Set up the Microsoft Fabric workspace, Lakehouse, and Fabric Data Agent that ser
 **Task 1.5:** Create a data agent with a Lakehouse as the data source \
 **Task 1.6:** Validate the data agent using natural language queries
 
-### [Exercise 2: Configure Work IQ Powered Scheduling Agent](/Lab/Lab%20Building%20Work%20IQ-V2/Exercise%202%20-%20Building%20Intelligent%20Agents/Exercise%202%20-%20Building%20Intelligent%20Agents.md)
+### [Exercise 2: Building Intelligent Agents](/Lab/Lab%20Building%20Work%20IQ-V2/Exercise%202%20-%20Building%20Intelligent%20Agents/Exercise%202%20-%20Building%20Intelligent%20Agents.md)
 
 Create and configure all agents required for the Work IQ multi-agent workflow â€” including persona instructions, tool connections, and sub-agent mappings.
 
@@ -257,7 +257,7 @@ Create and configure all agents required for the Work IQ multi-agent workflow â€
 **Task 2.1:** Create agent persona and system instructions \
 **Task 2.2:** Implement agent Tool Calling capabilities
 
-### [Exercise 3: Building Workflow for Multi-Agent Orchestration](/Lab/Lab%20Building%20Work%20IQ-V2/Exercise%203%20-%20Building%20Workflow%20for%20MultiAgent%20Orchestration/Exercise%203%20-%20Building%20Workflow%20for%20MultiAgent%20Orchestration.md)
+### [Exercise 3: Building Workflow for MultiAgent Orchestration](/Lab/Lab%20Building%20Work%20IQ-V2/Exercise%203%20-%20Building%20Workflow%20for%20MultiAgent%20Orchestration/Exercise%203%20-%20Building%20Workflow%20for%20MultiAgent%20Orchestration.md)
 
 Wire all configured agents into a single multi-agent workflow using the YAML workflow editor in Microsoft Foundry, then publish and validate the end-to-end stockout risk scenario.
 

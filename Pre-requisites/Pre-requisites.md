@@ -5,22 +5,21 @@
 
 ### ✅ Licenses/Capacity
 - Microsoft Fabric Capacity (**F8 or F16 SKU**) for individual lab profiles.
-- Microsoft 365 Access:
-  - Outlook
-  - Microsoft Teams
-  - Power Automate (Trial License)
+- Microsoft 365 Copilot Business
+- Exchange Online Kiosk
+- Microsoft Teams Essentials
+- One Drive for Business
+- Fabric - PowerBI Pro
  
 
 ### ✅ Required Azure Resources  
 The following Azure services will be deployed using an **ARM Template**:
 
-- Azure Data Lake Storage Gen2 (ADLS)
-- Azure Cosmos DB
-- Azure AI Search
-- Microsoft Foundry
+- Microsoft AI Foundry
+  - AI Foundry Hub
+  - AI Foundry Project
 - Azure OpenAI Service  
   - Model: `gpt-4o`  
-  - Embedding Model: `text-embedding-ada-002`
 
 ---
 ### Need to enable Ontology in Fabric tenant
@@ -29,23 +28,23 @@ The following Azure services will be deployed using an **ARM Template**:
 
 2. Navigate to [Fabric](app.powerbi.com). Click on **Settings** and select **Admin portal**.
 
-   ![](https://github.com/TechEnablementExperiences/Microsoft-Fabric-and-Foundry-IQ/blob/main/Lab/media/pre-3.png)
+   ![](/Lab/media/pre-1.png)
 
 3. In the **tenant settings**, enable **Ontology item (preview)**.
 
-    ![](https://github.com/TechEnablementExperiences/Microsoft-Fabric-and-Foundry-IQ/blob/main/Lab/media/pre-2.png)
+    ![](/Lab/media/pre-2.png)
 
 4. Enable **Graph (preview)**.
 
-    ![](https://github.com/TechEnablementExperiences/Microsoft-Fabric-and-Foundry-IQ/blob/main/Lab/media/pre-3.png)
+    ![](/Lab/media/pre-3.png)
 
 5. Enable **XMLA endpoints**.
 
-   ![](https://github.com/TechEnablementExperiences/Microsoft-Fabric-and-Foundry-IQ/blob/main/Lab/media/pre-4.png)
+   ![](/Lab/media/pre-4.png)
 
 6. Enable **Data agent item types (preview)**.
 
-    ![](https://github.com/TechEnablementExperiences/Microsoft-Fabric-and-Foundry-IQ/blob/main/Lab/media/pre-5.png)
+    ![](/Lab/media/pre-5.png)
 
 ---
 

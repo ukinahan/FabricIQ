@@ -168,28 +168,38 @@ In this task of the workshop, you will be creating a Lakehouse.
 
 5. Now, selected **Lakehouse** will be binded with Notebook.
 
-    ![BindLakehouse](../media/lakehousebind.png) 
+    ![lakehousebind](../media/lakehousebind.png) 
 
     >Now, we are good to run this notebook.
 
-6. click **Run all** button at top banner and execute entire notebook cell by cell.
+6. Run the first two notebook cells one by one by clicking the **Run (▶)** icon beside each cell.
     - First cell will install .whl file to execute all refrerenced files.
     - Second cell will execute ontology package and load data in the Lakehouse
 
-        ![LakehouseDataCreation](../media/LakehouseDataCreation.png) 
-      
-7. Wait for the execution to complete successfully.
+    ![runtwocells](../media/runtwocells.png)
 
-8. Navigate to the Lakehouse that was created earlier and verify that the data is successfully loaded. 
+7. For other two SQL cells, click the language dropdown and select **Spark SQL**.
+
+     ![sqlcells](../media/sqlcells.png)
+
+8. To execute all remaining cells together, click the dropdown beside the **Run** icon and select **Run this cell and all below**.
+
+     ![runcell](../media/runcell.png)
+
+     ![LakehouseDataCreation](../media/LakehouseDataCreation.png) 
+      
+9. Wait for the execution to complete successfully.
+
+10. Navigate to the Lakehouse that was created earlier and verify that the data is successfully loaded. 
 
     ![LakehouseData](../media/LHnavigation.png) 
 
-9. Go to the **Tables** section
+11. Go to the **Tables** section
    and Click on the three dots (⋯) menu and select **Refresh** to load all table under **dbo** schema.
 
     ![LakehouseData](../media/tablerefresh.png) 
 
-10. Verify that Tables are created automatically
+12. Verify that Tables are created automatically
     
     ![LakehouseData](../media/LakehouseData.png) 
 

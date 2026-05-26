@@ -168,20 +168,20 @@ Write-Host ""
 Write-Host "[3/8] Uploading 14 CSV files to fabriciqlabdata container (sequential)..." -ForegroundColor Cyan
 
 $CSV_FILES = @(
-    "Lakehouse/dbo.campaigns.csv",
-    "Lakehouse/dbo.feedback.csv",
-    "Lakehouse/dbo.offlinesales.csv",
-    "Lakehouse/dbo.onlinesales.csv",
-    "Lakehouse/digital_experience.clickstream.csv",
-    "Lakehouse/digital_experience.webtraffic.csv",
-    "Lakehouse/marketing.customer.csv",
-    "Lakehouse/ontology.product.csv",
-    "Lakehouse/ontology.shiftschedule.csv",
-    "Lakehouse/ontology.store.csv",
-    "Lakehouse/ontology.storemanager.csv",
-    "Lakehouse/ontology.thermostat.csv",
-    "Lakehouse/operations.inventory.csv",
-    "Lakehouse/operations.storeinventory.csv"
+    "Lakehouse/campaigns.csv",
+    "Lakehouse/feedback.csv",
+    "Lakehouse/offlinesales.csv",
+    "Lakehouse/onlinesales.csv",
+    "Lakehouse/clickstream.csv",
+    "Lakehouse/webtraffic.csv",
+    "Lakehouse/customer.csv",
+    "Lakehouse/product.csv",
+    "Lakehouse/shiftschedule.csv",
+    "Lakehouse/store.csv",
+    "Lakehouse/storemanager.csv",
+    "Lakehouse/thermostat.csv",
+    "Lakehouse/inventory.csv",
+    "Lakehouse/storeinventory.csv"
 )
 
 $csvSuccess = 0

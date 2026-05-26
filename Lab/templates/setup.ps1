@@ -11,7 +11,7 @@ $ARM_TEMPLATE = "./main_template.json"
 
 Write-Host ""
 Write-Host "============================================================" -ForegroundColor Cyan
-Write-Host "  FabricIQ Lab - Azure Resource Setup  v3.0" -ForegroundColor Cyan
+Write-Host "  FoundryIQ Lab - Azure Resource Setup  v3.0" -ForegroundColor Cyan
 Write-Host "============================================================" -ForegroundColor Cyan
 
 # ============================================================

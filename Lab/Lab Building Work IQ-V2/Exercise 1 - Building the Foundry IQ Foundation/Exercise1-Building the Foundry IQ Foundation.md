@@ -160,7 +160,7 @@ In this task of the workshop, you will be creating a Lakehouse.
 
 3. Click **Add data items** and select **From OneLake catalog** to open OneLake ares.
 
-    ![ChooseOneLake](../media/ChooseOL.png) 
+     ![ChooseOneLake](../media/ChooseOL.png) 
 
 4. Select above created Lakehosue and click **Add** to include in the notebook execution.
 
@@ -178,6 +178,8 @@ In this task of the workshop, you will be creating a Lakehouse.
 
     ![runtwocells](../media/runtwocells.png)
 
+    ![LakehouseDataCreation](../media/LakehouseDataCreation.png) 
+
 7. For other two SQL cells, click the language dropdown and select **Spark SQL**.
 
      ![sqlcells](../media/sqlcells.png)
@@ -185,9 +187,7 @@ In this task of the workshop, you will be creating a Lakehouse.
 8. To execute all remaining cells together, click the dropdown beside the **Run** icon and select **Run this cell and all below**.
 
      ![runcell](../media/runcell.png)
-
-     ![LakehouseDataCreation](../media/LakehouseDataCreation.png) 
-      
+ 
 9. Wait for the execution to complete successfully.
 
 10. Navigate to the Lakehouse that was created earlier and verify that the data is successfully loaded. 

@@ -99,18 +99,17 @@ In this task of the workshop, you will be creating a Lakehouse.
 
 10. To browse the files from your virtual machine, open File Explorer. Click on the address bar, type the path `C:\FabricIQLab\Ontology`.
 
-    ![OntologyPackageFiles](../../media/OntologyPackageFiles.png)
+    ![OntologyPackageFiles](../../media/twofiles.png)
 
 11. Select all files from this folder and click **Upload**
     - **retail_ontology_package.iq** 
     - **fabriciq_ontology_accelerator-0.1.0-py3-none-any.whl**
-    - **Zava Black Friday Return Policy**
-
-    ![SelectAllFiles](../../media/SelectAllFiles.png)
+    
+    ![SelectAllFiles](../../media/uploadfiles.png)
    
 12. Close the upload window once these files uploaded.
 
-    ![CurrentUploads](../../media/CurrentUploads.png)
+    ![CurrentUploads](../../media/filescheck.png)
 
 
 13. Now, the **Files** section of the Lakehosue has all three files. 

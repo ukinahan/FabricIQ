@@ -184,10 +184,10 @@ In this exercise, you'll bring together the agents you created in Exercise 2 - *
 
 - How to create a **blank workflow** in Microsoft Foundry and switch to the **YAML editor**.
 - How to define a **multi-agent orchestration** by wiring the Supervisor, Inventory, Work-IQ-Orchestrator, Hierarchy, Communication, SOP, and Summarizer agents together via YAML.
-- How to **save** and **publish** the workflow as a workflow app.
+- How to **save** the workflow as a workflow app.
 
 
 ### Next Step
 
-In the next section, you will **validate** the published workflow by running the end-to-end Retail scenario - from identifying at-risk SKUs, assessing the operational impact of an unavailable team member, scheduling coverage, and capturing the follow-up actions in the SOP document.
+In the next section, you will **validate** the workflow by running the end-to-end Retail scenario - from identifying at-risk SKUs, assessing the operational impact of an unavailable team member, scheduling coverage, and capturing the follow-up actions in the SOP document.
  

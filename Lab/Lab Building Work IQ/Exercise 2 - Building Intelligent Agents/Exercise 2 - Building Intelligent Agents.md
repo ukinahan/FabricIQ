@@ -504,19 +504,19 @@ In this exercise, you'll configure the agents required for the stockout manageme
 
     **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
 
-    ![Step 2.png](../../media/image58.png)
+    ![Step 2.png](../media/image58.png)
 
 3. Click on **Fabric Data Agent**, then click on **Add tool**.
 
-    ![Step 3.png](../../media/image59.png)
+    ![Step 3.png](../media/image59.png)
 
 4. Navigate to **Microsoft Fabric**, click on **Workspace**
 
-    ![Step 4.png](../../media/image26.png)
+    ![Step 4.png](../media/image26.png)
 
 5. Click on **InventoryCheckDataAgent**
 
-    ![Step 5.png](../../media/image56.png)
+    ![Step 5.png](../media/image56.png)
 
 6. Copy the **Workspace ID** and the **Artifact ID** from URL
 
@@ -524,15 +524,15 @@ In this exercise, you'll configure the agents required for the stockout manageme
     
     >You can find the Artifact ID in the URL, it is the unique string inside two / characters after /aiskill/ in your browser window.
 
-    ![Step 6.png](../../media/image55.png)
+    ![Step 6.png](../media/image55.png)
 
 7. Navigate back to Microsoft Foundry, paste **fabriciq_dataagent** as Name, paste the previously copied **Workspace ID** and the **Artifact ID**, then click on **Create**
 
-    ![Step 7.png](../../media/image60.png)
+    ![Step 7.png](../media/image60.png)
 
 8. Review the connected **Foundry Data Agent** tool, click on **Save** and click on **⬅**.
 
-    ![Step 8.png](../../media/image61.png)
+    ![Step 8.png](../media/image61.png)
 
 
 #### Task 2.2.2: Implement Work IQ Tool Calling capabilities for the Hierarchy-Agent

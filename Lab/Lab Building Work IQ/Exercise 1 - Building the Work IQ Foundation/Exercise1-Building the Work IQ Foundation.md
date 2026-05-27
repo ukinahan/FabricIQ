@@ -112,7 +112,7 @@ In this task of the workshop, you will be creating a Lakehouse.
     ![uploadfiles](../../media/uploadfiles.png)
 
 
-13. Now, the **Files** section of the Lakehosue has all three files. 
+13. Now, the **Files** section of the Lakehosue has all two files. 
 
     ![filescheck](../../media/filescheck.png)
 

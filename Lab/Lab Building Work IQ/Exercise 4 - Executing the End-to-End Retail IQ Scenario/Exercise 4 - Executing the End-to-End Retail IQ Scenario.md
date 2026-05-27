@@ -90,19 +90,19 @@ In this exercise, you'll **validate** the multi-agent workflow you published in 
     ```text
     Please create an Standard Operation Procedure SOP for it.
     ```
-    ![Step 8b.png](../media/work-iq-media/<IMAGE_PLACEHOLDER_4_2_4b>.png)
+    ![Step 8b.png](../../media/image128.png)
 
     > **Note:** As shown in step 2, approve any tool prompts the workflow displays during execution.
 
 10. Once the intermediate agents complete the execution, the **Summarizer-Agent**'s consolidated response will appear in the chat panel.
 
-    ![Step 10.png](../media/work-iq-media/<IMAGE_PLACEHOLDER_4_2_5_RESPONSE>.png)
+    ![Step 10.png](../../media/image129.png)
 
     > **Note:** Behind the scenes, the **Supervisor-Agent** routes the request to the **Work-IQ-Orchestrator-Agent**, which delegates to the **SOP-Agent** (uses **Work IQ Word** and **Work IQ OneDrive** to create a new Standard Operating Procedure document capturing the threshold-based approval rules, policy overview, workflow criteria, and implementation details, then saves it to OneDrive and generates a shareable link), before the **Summarizer-Agent** consolidates the confirmation with the document link in the final user-facing response.
 
 11. Click on the **link** provided in the Summarizer-Agent response to open the generated **Standard Operating Procedure** Word document. Review the SOP contents and verify that the document has been saved to your personal **OneDrive**.
 
-    ![Step 11.png](../media/work-iq-media/<IMAGE_PLACEHOLDER_4_2_6>.png)
+    ![Step 11.png](../../media/image130.png)
 
 
 ### What We Learned

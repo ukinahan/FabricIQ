@@ -234,13 +234,6 @@ Together, **Microsoft Fabric, Fabric IQ, Foundry IQ, and Work IQ** create a sing
 
 Set up the Microsoft Fabric workspace, Lakehouse, and Fabric Data Agent that serve as the intelligence foundation for the Work IQ multi-agent workflow.
 
-**What You'll Do:**
-- Log in to Microsoft Fabric and create a capacity-backed workspace
-- Create a Lakehouse and upload ontology package files
-- Load retail data into the Lakehouse using a notebook
-- Create a Fabric Data Agent connected to the Lakehouse
-- Validate the Data Agent using natural language queries
-
 **Task 1.1:** User login to Microsoft Fabric \
 **Task 1.2:** Set up a Fabric workspace with proper capacity \
 **Task 1.3:** Building a Lakehouse for Foundry IQ \
@@ -252,24 +245,11 @@ Set up the Microsoft Fabric workspace, Lakehouse, and Fabric Data Agent that ser
 
 Create and configure all agents required for the Work IQ multi-agent workflow — including persona instructions, tool connections, and sub-agent mappings.
 
-**What You'll Do:**
-- Create Supervisor, Inventory, Hierarchy, SOP, Communication, Summarizer, and Work-IQ-Orchestrator agents with system instructions
-- Attach the Fabric Data Agent tool to the Inventory-Agent
-- Add Work IQ User tool to the Hierarchy-Agent
-- Add Work IQ Mail, Teams, and Calendar tools to the Communication-Agent
-- Add Work IQ Word and OneDrive tools to the SOP-Agent
-
 **Task 2.1:** Create agent persona and system instructions \
 **Task 2.2:** Implement agent Tool Calling capabilities
 
 ### [Exercise 3: Building Workflow for MultiAgent Orchestration](/Lab/Lab%20Building%20Work%20IQ-V2/Exercise%203%20-%20Building%20Workflow%20for%20MultiAgent%20Orchestration/Exercise%203%20-%20Building%20Workflow%20for%20MultiAgent%20Orchestration.md)
 
 Wire all configured agents into a single multi-agent workflow using the YAML workflow editor in Microsoft Foundry, then publish and validate the end-to-end stockout risk scenario.
-
-**What You'll Do:**
-- Create a blank workflow in Microsoft Foundry and switch to the YAML editor
-- Paste and configure the multi-agent YAML orchestration script
-- Save and publish the workflow as a workflow app
-- Validate the end-to-end workflow across all agents
 
 **Task 3.1:** Create the multi-agent orchestration workflow

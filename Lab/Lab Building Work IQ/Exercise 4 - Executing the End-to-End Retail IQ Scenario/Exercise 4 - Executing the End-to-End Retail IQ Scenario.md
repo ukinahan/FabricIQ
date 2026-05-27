@@ -88,7 +88,7 @@ In this exercise, you'll **validate** the multi-agent workflow you published in 
 9. Back in the **Preview** chat, enter the following query and press **Enter**:
 
     ```text
-    Please create an Standard Operation Procedure SOP for it.
+    Create a Standard Operating Procedure SOP. If more than 20 orders are impacted, approval is required; if 20 or fewer orders are impacted, the orders can be auto assigned.
     ```
     ![Step 8b.png](../../media/image128.png)
 

@@ -179,6 +179,8 @@ In this task of the workshop, you will be creating a Lakehouse.
 
     ![LakehouseDataCreation](../../media/LakehouseDataCreation.png) 
 
+     > **Note:** **Before running the following two SQL cells, update the username values (for example: Ashley, Robin, Ryan) with your assigned lab user ID or alias, including any required prefix or suffix provided. Ensure the values match your allocated lab credentials to avoid conflicts with other users.**
+
 7. For other two SQL cells, click the language dropdown and select **Spark SQL**.
 
      ![sqlcells](../../media/sqlcells.png)

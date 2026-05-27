@@ -1,4 +1,4 @@
-# Exercise 4: Execution
+# Exercise 4: Executing the End-to-End Retail IQ Scenario
 
 ## Summary
 

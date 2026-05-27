@@ -1,4 +1,4 @@
-## Building Intelligent Agents
+# Exercise 2: Building Intelligent Agents
 
 ## Summary
 

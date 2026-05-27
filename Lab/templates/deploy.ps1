@@ -8,7 +8,12 @@ param(
     [string]$OpenAiModelName = "gpt-4o",
     [string]$OpenAiModelVersion = "2024-11-20",
     [int]$OpenAiDeploymentCapacity = 10,
-    [string]$OpenAiDeploymentSkuName = "GlobalStandard"
+    [string]$OpenAiDeploymentSkuName = "GlobalStandard",
+    [bool]$ConfigureFoundryUsers = $true,
+    [string]$Ashley_Lab01UserPrincipalName = "",
+    [string]$Robin_Lab01UserPrincipalName = "",
+    [string]$Ryan_Lab0101UserPrincipalName = "",
+    [string]$DefaultUserPassword = "ChangeM3Now!234"
 )
 
 $ErrorActionPreference = "Stop"
@@ -17,6 +22,8 @@ $scriptDir = if ($PSScriptRoot) { $PSScriptRoot } elseif ($MyInvocation.MyComman
 if ([string]::IsNullOrWhiteSpace($TemplateFile)) {
     $TemplateFile = Join-Path $scriptDir "main.bicep"
 }
+
+$userProvisionScript = Join-Path $scriptDir "create_users.ps1"
 
 function Require-AzCli {
     if (-not (Get-Command az -ErrorAction SilentlyContinue)) {
@@ -223,14 +230,23 @@ if (-not $FoundryProjectName) {
     $FoundryProjectName = "aiproj-$rgBase-$deploymentSuffix"
 }
 
+if ($ConfigureFoundryUsers -and -not (Test-Path -LiteralPath $userProvisionScript)) {
+    throw "User provisioning script not found: $userProvisionScript"
+}
+
 Write-Host ""
 Write-Host "Auto-generated resource names for this deployment:" -ForegroundColor Cyan
 Write-Host "  Foundry Hub      : $FoundryHubName"
 Write-Host "  Foundry Project  : $FoundryProjectName"
 Write-Host "  Model Deployment : $OpenAiDeploymentName"
+if ($ConfigureFoundryUsers) {
+    Write-Host "  User Script      : create_users.ps1 will be invoked"
+}
+
+$totalSteps = if ($ConfigureFoundryUsers) { 4 } else { 3 }
 
 Write-Host ""
-Write-Host "[1/3] Deploying Foundry Hub and Foundry Project..." -ForegroundColor Cyan
+Write-Host "[1/$totalSteps] Deploying Foundry Hub and Foundry Project..." -ForegroundColor Cyan
 
 $deploymentName = "foundry-bootstrap-$(Get-Date -Format 'yyyyMMdd-HHmmss')"
 
@@ -251,7 +267,7 @@ Write-Host "[OK] Deployment submitted successfully." -ForegroundColor Green
 # STEP 2: Deploy gpt-4o model
 # ============================================================
 Write-Host ""
-Write-Host "[2/3] Deploying gpt-4o model..." -ForegroundColor Cyan
+Write-Host "[2/$totalSteps] Deploying gpt-4o model..." -ForegroundColor Cyan
 Ensure-ModelDeployment `
     -ResourceGroup $RG `
     -HubName $FoundryHubName `
@@ -265,7 +281,7 @@ Ensure-ModelDeployment `
 # STEP 3: Push notebooks to VM
 # ============================================================
 Write-Host ""
-Write-Host "[3/3] Pushing notebooks and ontology to VM..." -ForegroundColor Cyan
+Write-Host "[3/$totalSteps] Pushing notebooks and ontology to VM..." -ForegroundColor Cyan
 
 $UrlMap = @{
     "Notebook/Generate Lakehouse Data.ipynb"      = "https://sttechexpcommondata01.blob.core.windows.net/workiq/Notebook/Generate Lakehouse Data.ipynb"
@@ -300,4 +316,19 @@ $UrlMap.Keys | Where-Object { $_ -like "Ontology/*" } | ForEach-Object {
     }
 }
 Write-Host ""
+if ($ConfigureFoundryUsers) {
+    Write-Host ""
+    Write-Host "[4/$totalSteps] Creating Foundry users (separate script)..." -ForegroundColor Cyan
+    $subscriptionId = (Invoke-AzCliStrict -Args @("account", "show", "--query", "id", "-o", "tsv", "--only-show-errors") -Action "Reading active subscription").Text.Trim()
+    & $userProvisionScript `
+        -ResourceGroup $RG `
+        -FoundryHubName $FoundryHubName `
+        -FoundryProjectName $FoundryProjectName `
+        -SubscriptionId $subscriptionId `
+        -Ashley_Lab01UserPrincipalName $Ashley_Lab01UserPrincipalName `
+        -Robin_Lab01UserPrincipalName $Robin_Lab01UserPrincipalName `
+        -Ryan_Lab0101UserPrincipalName $Ryan_Lab0101UserPrincipalName `
+        -DefaultUserPassword $DefaultUserPassword
+}
+
 Write-Host "Completed. Resource Group: $RG | Hub: $FoundryHubName | Project: $FoundryProjectName | Model Deployment: $OpenAiDeploymentName" -ForegroundColor Green

@@ -159,7 +159,7 @@ In this task of the workshop, you will be creating a Lakehouse.
 
 3. Click **Add data items** and select **From OneLake catalog** to open OneLake areas.
 
-      ![Choosedata](../../media/Choosedata.png) 
+      ![Choosedata](../../media/choosedata.png) 
 
 4. Select above created Lakehosue and click **Add** to include in the notebook execution.
 

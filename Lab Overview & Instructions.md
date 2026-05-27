@@ -78,45 +78,7 @@ Work IQ enables organizations to:
 
 The ideal scenario demonstrates how **Copilot → Work IQ → Foundry IQ → Fabric IQ** work together:
 
-```
-Zava Retail Store (Holiday Sales)
-            ↓
-    Ashley asks Copilot:
-    "Which products will go out of stock?"
-            ↓
-┌─────────────────────────────────────────────┐
-│         WORK IQ (Context Layer)             │
-│  - Identifies Ashley's role & permissions   │
-│  - Finds relevant M365 context              │
-│  - Routes request to appropriate agents     │
-└─────────────────────────────────────────────┘
-            ↓
-┌─────────────────────────────────────────────┐
-│       FOUNDRY IQ (Intelligence Layer)       │
-│  - Supervisor Agent orchestrates            │
-│  - Inventory Agent analyzes risks           │
-│  - Recommends actions with reasoning        │
-└─────────────────────────────────────────────┘
-            ↓
-┌─────────────────────────────────────────────┐
-│         FABRIC IQ (Data Layer)              │
-│  - Queries Ontology for inventory data      │
-│  - Real-time signals from Eventhouse        │
-│  - Analyzes demand vs stock levels          │
-└─────────────────────────────────────────────┘
-            ↓
-┌─────────────────────────────────────────────┐
-│       WORK IQ (Execution Layer)             │
-│  - Ashley approves with one click           │
-│  - Tasks auto-assigned to warehouse teams   │
-│  - Customers notified via Outlook/Teams     │
-│  - Policy learned for next event            │
-└─────────────────────────────────────────────┘
-            ↓
-    Result: Stockout prevented, customer satisfied
-```
-
-![New Workspace](https://github.com/TechExperiences/Microsoft-Fabric-and-Foundry-IQ-v2/blob/workIQex2/Lab/Lab%20Building%20Work%20IQ-V2/media/work-iq-media/Designer.png)
+![Scenerio-Demostration](./Lab/media/Scenerio-Demostration.png)
 
 **Microsoft IQ Responsibilities:**
 

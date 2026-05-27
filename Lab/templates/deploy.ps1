@@ -10,6 +10,7 @@ param(
     [int]$OpenAiDeploymentCapacity = 10,
     [string]$OpenAiDeploymentSkuName = "GlobalStandard",
     [bool]$ConfigureFoundryUsers = $true,
+    [switch]$SkipUserCreation,
     [string]$Ashley_Lab01UserPrincipalName = "",
     [string]$Robin_Lab01UserPrincipalName = "",
     [string]$Ryan_Lab0101UserPrincipalName = "",
@@ -24,6 +25,10 @@ if ([string]::IsNullOrWhiteSpace($TemplateFile)) {
 }
 
 $userProvisionScript = Join-Path $scriptDir "create_users.ps1"
+
+if ($SkipUserCreation) {
+    $ConfigureFoundryUsers = $false
+}
 
 function Require-AzCli {
     if (-not (Get-Command az -ErrorAction SilentlyContinue)) {

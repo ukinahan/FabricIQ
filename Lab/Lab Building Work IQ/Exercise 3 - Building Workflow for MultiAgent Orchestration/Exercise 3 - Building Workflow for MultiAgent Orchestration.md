@@ -2,14 +2,14 @@
 
 ## Summary
 
-In this exercise, you'll bring together the agents you created in Exercise 2 - **Supervisor-Agent**, **Inventory-Agent**, **Work-IQ-Orchestrator-Agent**, **Hierarchy-Agent**, **Communication-Agent**, **SOP-Agent**, and **Summarizer-Agent** - and wire them into a single multi-agent workflow using the YAML workflow editor in Microsoft Foundry. You will then publish the workflow as a workflow app and validate the end-to-end **stockout risk** scenario.
+In this exercise, you'll bring together the agents you created in Exercise 2 - **Supervisor-Agent**, **Inventory-Agent**, **Work-IQ-Orchestrator-Agent**, **Hierarchy-Agent**, **Communication-Agent**, **SOP-Agent**, and **Summarizer-Agent** - and wire them into a single multi-agent workflow using the YAML workflow editor in Microsoft Foundry. You will then publish the workflow as a workflow app and validate the end-to-end **Retail** scenario.
 
 ## ✅ Outcome
 
 - A blank workflow created in Microsoft Foundry
 - The multi-agent orchestration defined via YAML
 - The workflow saved and published as a workflow app
-- Workflow ready to execute the end-to-end stockout risk scenario
+- Workflow ready to execute the end-to-end Retail scenario
 
 
 ### Task 3.1: Create the multi-agent orchestration workflow
@@ -163,27 +163,18 @@ In this exercise, you'll bring together the agents you created in Exercise 2 - *
 
     ![Step 5.png](../media/work-iq-media/<IMAGE_PLACEHOLDER_3_1_5>.png)
 
-6. Enter **FoundryIQ-Workflow** in the Workflow Name field and click on **Save**.
+6. Inside **Microsoft-IQ-Workflow**, click on the **Visualizer**. You will be directed to the visualization area.
 
-    >**Note:** If you get a **A workflow with this name already exists. Please choose a different name** error, change the workflow name by adding your username suffix (e.g. `FoundryIQ-Workflow-user001`).
+    >**Note:** If you get a **A workflow with this name already exists. Please choose a different name** error, change the workflow name by adding your username suffix (e.g. `Microsoft-IQ-Workflow-user001`).
 
     ![Step 6.png](../media/work-iq-media/<IMAGE_PLACEHOLDER_3_1_6>.png)
 
-7. Review the **workflow** on the canvas, click on the **Publish** dropdown, then click on **Publish as workflow app**.
+7. Click on the **Preview** button in the top right corner of the workflow.
 
-    >**Note:** You may see the workflow in a **horizontal layout** by default. If you want to change it to vertical, click on the **Vertical Layout** button.
+    >**Note:** This is the area where user can provide the queries.
 
     ![Step 7.png](../media/work-iq-media/<IMAGE_PLACEHOLDER_3_1_7>.png)
 
-8. Select the **checkbox** to confirm, then click on **Publish**.
-
-    ![Step 8.png](../media/work-iq-media/<IMAGE_PLACEHOLDER_3_1_8>.png)
-
-    >**Note:** It might take a few seconds to publish the workflow in Foundry.
-
-9. Once the workflow is **published successfully**, click on **Close**.
-
-    ![Step 9.png](../media/work-iq-media/<IMAGE_PLACEHOLDER_3_1_9>.png)
 
 
 ### What We Learned
@@ -195,4 +186,5 @@ In this exercise, you'll bring together the agents you created in Exercise 2 - *
 
 ### Next Step
 
-In the next section, you will **validate** the published workflow by running the end-to-end stockout risk scenario - from identifying at-risk SKUs, assessing the operational impact of an unavailable team member, scheduling coverage, and capturing the follow-up actions in the SOP document.
+In the next section, you will **validate** the published workflow by running the end-to-end Retail scenario - from identifying at-risk SKUs, assessing the operational impact of an unavailable team member, scheduling coverage, and capturing the follow-up actions in the SOP document.
+ 

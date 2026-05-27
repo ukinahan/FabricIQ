@@ -105,16 +105,16 @@ In this task of the workshop, you will be creating a Lakehouse.
     - **retail_ontology_package.iq** 
     - **fabriciq_ontology_accelerator-0.1.0-py3-none-any.whl**
     
-    ![SelectAllFiles](../../media/uploadfiles.png)
+    ![SelectAllFiles](../../media/SelectAllFiles.png)
    
 12. Close the upload window once these files uploaded.
 
-    ![CurrentUploads](../../media/filescheck.png)
+    ![uploadfiles](../../media/uploadfiles.png)
 
 
 13. Now, the **Files** section of the Lakehosue has all three files. 
 
-    ![LakehouseWithFiles](../../media/LakehouseWithFiles.png)
+    ![filescheck](../../media/filescheck.png)
 
     > Dont forget to rename **retail_ontology_package.iq.zip** file and remove .zip after all update completed.
 

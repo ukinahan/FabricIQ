@@ -33,130 +33,129 @@ In this exercise, you'll bring together the agents you created in Exercise 2 - *
 5. Paste the following **YAML script** into the YAML editor.
 
     ```yaml
-        kind: workflow
+    kind: workflow
     trigger:
-    kind: OnConversationStart
-    id: trigger_wf
-    actions:
+      kind: OnConversationStart
+      id: trigger_wf
+      actions:
         - kind: InvokeAzureAgent
-        id: node-1778248476735
-        agent:
+          id: node-1778248476735
+          agent:
             name: Supervisor-Agent
-        conversationId: =System.ConversationId
-        input:
+          conversationId: =System.ConversationId
+          input:
             messages: =System.LastMessage
-        output:
+          output:
             autoSend: false
             messages: Local.Var3365
         - kind: ConditionGroup
-        conditions:
+          conditions:
             - condition: =Last(Local.Var3365).Text = "Sales-Associate-Agent"
-            actions:
+              actions:
                 - kind: InvokeAzureAgent
-                id: action-1768237857121
-                agent:
+                  id: action-1768237857121
+                  agent:
                     name: Sales-Associate-Agent
-                input:
+                  input:
                     messages: =System.LastMessage
-                output:
+                  output:
                     autoSend: false
                     messages: Local.Var7851
-                conversationId: =System.ConversationId
-            id: if-action-1768237712578-0
+                  conversationId: =System.ConversationId
+              id: if-action-1768237712578-0
             - condition: =Last(Local.Var3365).Text = "Rewards-Campaign-Agent"
-            actions:
+              actions:
                 - kind: InvokeAzureAgent
-                id: action-1768237897049
-                agent:
+                  id: action-1768237897049
+                  agent:
                     name: Rewards-Campaign-Agent
-                input:
+                  input:
                     messages: =System.LastMessage
-                output:
+                  output:
                     autoSend: false
                     messages: Local.Var7897
-                conversationId: =System.ConversationId
-            id: if-action-1768237712578-0p9xo7ga
+                  conversationId: =System.ConversationId
+              id: if-action-1768237712578-0p9xo7ga
             - condition: =Last(Local.Var3365).Text = "Inventory-Agent"
-            actions:
+              actions:
                 - kind: InvokeAzureAgent
-                id: action-1768237934785
-                agent:
+                  id: action-1768237934785
+                  agent:
                     name: Inventory-Agent
-                input:
+                  input:
                     messages: =System.LastMessage
-                output:
+                  output:
                     autoSend: false
                     messages: Local.Var7934
-                conversationId: =System.ConversationId
-            id: if-action-1768237712578-ma22fceo
-        id: action-1768237712578
-        elseActions:
+                  conversationId: =System.ConversationId
+              id: if-action-1768237712578-ma22fceo
+          id: action-1768237712578
+          elseActions:
             - kind: InvokeAzureAgent
-            id: node-1778248101343
-            agent:
+              id: node-1778248101343
+              agent:
                 name: Work-IQ-Orchestrator-Agent
-            conversationId: =System.ConversationId
-            input:
+              conversationId: =System.ConversationId
+              input:
                 messages: =System.LastMessage
-            output:
+              output:
                 autoSend: false
                 messages: Local.Var4471
             - kind: ConditionGroup
-            id: action-1778248200000
-            conditions:
+              id: action-1778248200000
+              conditions:
                 - condition: =Last(Local.Var4471).Text = "Hierarchy-Agent"
-                id: if-action-1778248200000-0
-                actions:
+                  id: if-action-1778248200000-0
+                  actions:
                     - kind: InvokeAzureAgent
-                    id: node-1779703305903
-                    agent:
+                      id: node-1779703305903
+                      agent:
                         name: Hierarchy-Agent
-                    conversationId: =System.ConversationId
-                    input:
+                      conversationId: =System.ConversationId
+                      input:
                         messages: =System.LastMessage
-                    output:
+                      output:
                         autoSend: false
                         messages: Local.Var9934
                     - kind: InvokeAzureAgent
-                    id: action-1778248200100
-                    agent:
+                      id: action-1778248200100
+                      agent:
                         name: Communication-Agent
-                    conversationId: =System.ConversationId
-                    input:
+                      conversationId: =System.ConversationId
+                      input:
                         messages: =Local.Var9934
-                    output:
+                      output:
                         autoSend: false
                         messages: Local.Var8201
                 - condition: =Last(Local.Var4471).Text = "SOP-Agent"
-                id: if-action-1778248200000-1
-                actions:
+                  id: if-action-1778248200000-1
+                  actions:
                     - kind: InvokeAzureAgent
-                    id: action-1778248200200
-                    agent:
+                      id: action-1778248200200
+                      agent:
                         name: SOP-Agent
-                    conversationId: =System.ConversationId
-                    input:
+                      conversationId: =System.ConversationId
+                      input:
                         messages: =System.LastMessage
-                    output:
+                      output:
                         autoSend: false
                         messages: Local.Var8202
-            elseActions:
+              elseActions:
                 - kind: SendActivity
-                activity: Local.Var4471
-                id: node-1778749061886
+                  activity: Local.Var4471
+                  id: node-1778749061886
         - kind: InvokeAzureAgent
-        id: node-1779705250409
-        agent:
+          id: node-1779705250409
+          agent:
             name: Summarizer-Agent
-        conversationId: =System.ConversationId
-        input:
+          conversationId: =System.ConversationId
+          input:
             messages: =System.LastMessage
-        output:
+          output:
             autoSend: true
     id: ""
     name: Microsoft-IQ-Workflow
     description: ""
-
     ```
 
     ![Step 5.png](../../media/image112.png)

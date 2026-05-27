@@ -74,7 +74,7 @@ Work IQ enables organizations to:
 ## Architecture Overview: Understanding the Microsoft IQ Integration
 
 
-![workiq architecture](/Lab/media/WorkIQArchiNew.png)
+![workiq architecture](/Lab/media/WorkIQArchi1.png)
 
 The ideal scenario demonstrates how **Copilot → Work IQ → Foundry IQ → Fabric IQ** work together:
 

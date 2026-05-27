@@ -81,7 +81,7 @@ In this exercise, you'll **validate** the multi-agent workflow you published in 
 
     ![Step 8a.png](../../media/image125.png)
 
-    b. Open your **Teams Calendar** and verify that an **event has been created for the entire day** with **Ashley and Ryan** as attendees, regarding the calendar block to handle Robin's work. 
+    b. Open **Teams** and click on **Calendar**. You will be able to see that **Ryan's** calendar has been blocked.
 
     ![Step 8b.png](../../media/image124.png)
 

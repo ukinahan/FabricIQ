@@ -16,17 +16,9 @@ In this exercise, you'll **validate** the multi-agent workflow you published in 
 
 ### Task 4.1: Open the published workflow in Preview
 
-1. On the Microsoft Foundry page, on the left side, click on **Workflows**, then click on the **Microsoft-IQ-Workflow** you published in Exercise 3.
+1. On the top-right corner of the workflow section, click on **Preview**. A **chat panel** will open on the right side with a **Message the agent...** input box at the bottom, which you will use to provide the queries in the next task.
 
-    ![Step 1.png](../media/work-iq-media/<IMAGE_PLACEHOLDER_4_1_1>.png)
-
-2. On the top-right corner of the workflow section, click on **Preview**.
-
-    ![Step 2.png](../media/work-iq-media/<IMAGE_PLACEHOLDER_4_1_2>.png)
-
-3. A **chat panel** will open on the right side of the workflow section. You will use this chat panel to provide the queries in the next task.
-
-    ![Step 3.png](../media/work-iq-media/<IMAGE_PLACEHOLDER_4_1_3>.png)
+    ![Step 1.png](../../media/image116.png)
 
 
 ### Task 4.2: Execute the end-to-end stockout risk scenario
@@ -39,73 +31,78 @@ In this exercise, you'll **validate** the multi-agent workflow you published in 
     What are my priorities for today?
     ```
 
-    **Expected Answer:**
+    ![Step 1.png](../../media/image117.png)
 
-    **Summarizer-Agent**
+2. As the workflow runs, it will prompt you for **approval** to invoke the underlying tools. Click on **Approve**, and then select **Always approve this tool**.
 
-    > Robin is out on sick leave today, and Ryan is currently offline but not marked as out of office. You may need to adjust responsibilities or check in to ensure tasks are covered.
-    >
-    > Would you like to know what is the impact of Robin on leave?
+    ![Step 2.png](../../media/image118.png)
 
-    ![Step 1.png](../media/work-iq-media/<IMAGE_PLACEHOLDER_4_2_1>.png)
+3. Once the intermediate agents complete the execution, the **Summarizer-Agent**'s consolidated response will appear in the chat panel.
 
-2. In the **Preview** chat, enter the following query and press **Enter**:
+    ![Step 3.png](../../media/image119.png)
+
+    > **Note:** Behind the scenes, the **Supervisor-Agent** routes the request to the **Work-IQ-Orchestrator-Agent**, which delegates to the **Hierarchy-Agent** (uses the **Work IQ Users** tool to identify the current user and their direct reports) and then to the **Communication-Agent** (uses **Work IQ Mail**, **Teams**, and **Calendar** to detect absence notifications and review the day's schedule), before the **Summarizer-Agent** consolidates the findings into the final user-facing response.
+
+4. In the **Preview** chat, enter the following query and press **Enter**:
 
     ```text
     What is the impact of Robin on leave?
     ```
 
-    **Expected Answer:**
+    ![Step 4.png](../../media/image120.png)
 
-    **Summarizer-Agent**
+    > **Note:** As shown in step 2, approve any tool prompts the workflow displays during execution.
 
-    > Robin is responsible for 655 orders, with $14,440.08 worth of orders currently open, in progress, or unfulfilled. There are no pending shipments tied to Robin at the moment, which minimizes immediate bottlenecks. The revenue impact lies primarily in ensuring the open orders are managed and fulfilled promptly during their absence.
-    >
-    > Want me to notify the team about the $14,440.08 at-risk orders?
+5. Once the intermediate agents complete the execution, the **Summarizer-Agent**'s consolidated response will appear in the chat panel.
 
-    ![Step 2.png](../media/work-iq-media/<IMAGE_PLACEHOLDER_4_2_2>.png)
+    ![Step 5.png](../../media/image121.png)
 
-3. In the **Preview** chat, enter the following query and press **Enter**:
+    > **Note:** Behind the scenes, the **Supervisor-Agent** routes the request to the **Inventory-Agent**, which uses the **Fabric Data Agent** to query the orders assigned to the absent team member and calculate the financial risk across open, in-progress, and unfulfilled statuses, before the **Summarizer-Agent** consolidates the impact analysis and recommends task reassignment in the final user-facing response.
+
+6. In the **Preview** chat, enter the following query and press **Enter**:
 
     ```text
     Block Ryan calendar for the entire day to handle Robin's work and send him an email notification.
     ```
 
-    **Expected Answer:**
+    ![Step 6.png](../../media/image122.png)
 
-    **Summarizer-Agent**
+    > **Note:** As shown in step 2, approve any tool prompts the workflow displays during execution.
 
-    > Ryan's calendar has already been blocked for the day to manage Robin's work, and the email notification has been sent to inform him. Let me know if you'd like me to check anything further!
+7. Once the intermediate agents complete the execution, the **Summarizer-Agent**'s consolidated response will appear in the chat panel.
 
-    ![Step 3.png](../media/work-iq-media/<IMAGE_PLACEHOLDER_4_2_3>.png)
+    ![Step 7.png](../../media/image123.png)
 
-4. Validate the side effects of the previous step:
+    > **Note:** Behind the scenes, the **Supervisor-Agent** routes the request to the **Work-IQ-Orchestrator-Agent**, which delegates to the **Hierarchy-Agent** (uses the **Work IQ Users** tool to confirm the target team member's reporting relationship) and then to the **Communication-Agent** (uses **Work IQ Calendar** to review the schedule, prepare the day-long calendar block, and stage the email notification), before the **Summarizer-Agent** consolidates the confirmation in the final user-facing response.
 
-    a. Open your **Outlook** mail and verify that an **email notification** was sent to **Ryan** regarding covering Robin's work.
+8. Validate the side effects of the previous step:
 
-    ![Step 4a.png](../media/work-iq-media/<IMAGE_PLACEHOLDER_4_2_4a>.png)
+    a. Open **Outlook** in your browser and click on **Sent Items**. At the top of the list, you will see the email sent to **Ryan** regarding covering Robin's work — click on it to open and review the message.
 
-    b. Open your **Teams Calendar** and verify that an **event has been created for the entire day** with **Ashley and Ryan** as attendees, regarding the calendar block to handle Robin's work.
+    ![Step 8a.png](../../media/image125.png)
 
-    ![Step 4b.png](../media/work-iq-media/<IMAGE_PLACEHOLDER_4_2_4b>.png)
+    b. Open your **Teams Calendar** and verify that an **event has been created for the entire day** with **Ashley and Ryan** as attendees, regarding the calendar block to handle Robin's work. 
 
-5. Back in the **Preview** chat, enter the following query and press **Enter**:
+    ![Step 8b.png](../../media/image124.png)
+
+9. Back in the **Preview** chat, enter the following query and press **Enter**:
 
     ```text
     Please create an Standard Operation Procedure SOP for it.
     ```
+    ![Step 8b.png](../media/work-iq-media/<IMAGE_PLACEHOLDER_4_2_4b>.png)
 
-    **Expected Answer:**
+    > **Note:** As shown in step 2, approve any tool prompts the workflow displays during execution.
 
-    **Summarizer-Agent**
+10. Once the intermediate agents complete the execution, the **Summarizer-Agent**'s consolidated response will appear in the chat panel.
 
-    > The Standard Operating Procedure (SOP) has already been created in the document titled "Standard Operating Procedure(26-05-2026).docx." You can access it here (Let me know if further modifications are required.
+    ![Step 10.png](../media/work-iq-media/<IMAGE_PLACEHOLDER_4_2_5_RESPONSE>.png)
 
-    ![Step 5.png](../media/work-iq-media/<IMAGE_PLACEHOLDER_4_2_5>.png)
+    > **Note:** Behind the scenes, the **Supervisor-Agent** routes the request to the **Work-IQ-Orchestrator-Agent**, which delegates to the **SOP-Agent** (uses **Work IQ Word** and **Work IQ OneDrive** to create a new Standard Operating Procedure document capturing the threshold-based approval rules, policy overview, workflow criteria, and implementation details, then saves it to OneDrive and generates a shareable link), before the **Summarizer-Agent** consolidates the confirmation with the document link in the final user-facing response.
 
-6. Click on the **link** provided in the Summarizer-Agent response to open the generated **Standard Operating Procedure** Word document. Review the SOP contents and verify that the document has been saved to your personal **OneDrive**.
+11. Click on the **link** provided in the Summarizer-Agent response to open the generated **Standard Operating Procedure** Word document. Review the SOP contents and verify that the document has been saved to your personal **OneDrive**.
 
-    ![Step 6.png](../media/work-iq-media/<IMAGE_PLACEHOLDER_4_2_6>.png)
+    ![Step 11.png](../media/work-iq-media/<IMAGE_PLACEHOLDER_4_2_6>.png)
 
 
 ### What We Learned

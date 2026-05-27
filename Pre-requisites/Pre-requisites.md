@@ -46,12 +46,83 @@ This hierarchy is required because the agent leverages organizational reporting 
 
 ---
 
-### Important Note
+### 2. Assign Required Licenses and Access
 
-- These three AAD users (**Ashley, Robin, Ryan**) are required for **every lab profile**
-- Since all labs will use a **single tenant**, ensure that each user is **unique**
-- It is recommended to use a **suffix** for each lab instance  
-  - Example: Ashley_Lab01, Robin_Lab01, Ryan_Lab01
+Assign the following licenses and application access to the created users:
+
+| User   | Required Access                                 |
+| ------ | ----------------------------------------------- |
+| Ashley | Microsoft 365 Copilot, Microsoft Teams, Outlook |
+| Ryan   | Microsoft Teams, Outlook, OneDrive              |
+| Robin  | Microsoft Teams, Outlook, OneDrive              |
+
+---
+
+### 3. Configure Orders Data in Fabric Data Agent
+
+The orders dataset connected with the Fabric Data Agent must contain orders mapped to the created users.
+
+### Example Orders Mapping
+
+| Order ID | Assigned User |
+| -------- | ------------- |
+| ORD-1001 | Robin         |
+| ORD-1002 | Ryan          |
+| ORD-1003 | Ashley        |
+
+This mapping enables the agent to:
+
+* Retrieve user-specific orders
+
+---
+
+### 4. Lab User Login Instructions
+
+Each lab participant should:
+
+1. Sign in using the `Ashley` account created for their lab profile.
+2. Access the `Microsoft-IQ-Workflow` chat experience.
+3. Start interacting with the agent using the provided retail scenario prompts and follow-up questions.
+
+The Ashley account acts as the Store Manager persona for the lab workflow demonstrations.
+
+---
+
+### Important Notes
+
+### Unique Users Required Per Lab
+
+The following three AAD users are required for every lab profile:
+
+* Ashley
+* Robin
+* Ryan
+
+Since all labs will use a shared tenant, ensure that user accounts are unique for each lab instance.
+
+---
+### Recommended Naming Convention
+
+It is recommended to use a suffix for each lab profile to avoid conflicts.
+
+### Example
+
+```text id="0mtc5w"
+Ashley_Lab01
+Robin_Lab01
+Ryan_Lab01
+```
+
+Similarly:
+
+```text id="l6d9pq"
+Ashley_Lab02
+Robin_Lab02
+Ryan_Lab02
+```
+
+ 
+---
 
 ### Automation Support
 

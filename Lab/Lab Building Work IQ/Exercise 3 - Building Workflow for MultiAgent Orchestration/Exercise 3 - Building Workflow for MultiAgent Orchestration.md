@@ -172,13 +172,6 @@ In this exercise, you'll bring together the agents you created in Exercise 2 - *
 
     ![Step 7.png](../../media/image115.png)
 
-8. Click on the **Preview** button in the top right corner of the workflow.
-
-    >**Note:** This is the area where user can provide the queries.
-
-    ![Step 8.png](../../media/image116.png)
-
-
 
 ### What We Learned
 

@@ -2,9 +2,29 @@
 
 ## Summary
 
-In this exercise, you'll configure the agents required for the stockout management workflow, including inventory analysis, communication handling, and file management. You’ll define the persona, instructions, and tool/sub-agent mappings for each agent to establish the complete workflow hierarchy before connecting the end-to-end flow in the next exercise.
+In this exercise, you will get a hands-on experience of how Work IQ can transform the experience of store employees at Zava, a fictitious retail company. You will define Work IQ action logic, integrate it with agents to generate recommendations, and enable human-in-the-loop approval workflows. Work IQ is an important part of Microsoft IQ, along with Foundry IQ and Fabric IQ. Work IQ uses predefined instructions and contextual information (as well as the other IQs such as Foundry and Fabric) to evaluate situations, recommend actions, and determine whether actions should be completed automatically or require manager approval. It is key to note that all three IQs work seamlessly with each other as one offering of Microsoft IQ to help customers achieve their business goals.
+
+
+## Outcome
+- Agent personas created with clearly defined responsibilities
+- System instructions configured for role-specific behaviour
+- Agent responsibilities aligned to workflow requirements
+- Foundation established for coordinated multi-agent execution
 
 ### Task 2.1: Create agent persona and system instructions
+
+Ashley, the store manager begins her day. She simply asks with a prompt “What are my priorities for the day?”. And AI let’s her know that Robin, a Store Associate in her team, is unexpectedly out on sick leave. The absence creates a workflow disruption that affects orders assigned to Robin, schedules, and team responsibilities. To help Ashley respond effectively, Work IQ relies on multiple specialized agents working together to understand the impact of this situation and support decision-making.
+In this task, you will create agent personas and define system instructions that establish the role, responsibilities, and behaviour of each agent within the workflow.
+- **Inventory Agent** – Evaluates operational and business impact
+- **Communication Agent** – Manages notifications, messaging, and scheduling activities
+- **Hierarchy Agent** – Retrieves organizational structure and reporting relationships
+- **Summarizer Agent** – Consolidates findings into actionable insights
+- **SOP Agent** – Creates and manages process documentation
+
+**User:** "What are my priorities for today?"
+
+This request initiates the workflow, where agents collaborate to gather context, detect disruptions, and generate an actionable response.
+
 
 1. On the Microsoft Foundry page, on the left side, click on **Agents**.
 
@@ -674,14 +694,13 @@ Add the following Work IQ tools to the **SOP-Agent**: **Work IQ Word**, **Work I
 
 ### What We Learned
 
-- How to create and configure the **Supervisor**, **Inventory**, **Hierarchy**, **SOP**, and **Work-IQ-Orchestrator** agents with clear personas and system instructions tailored to each role in the stockout management workflow.
-- How to attach the **Fabric Data Agent** to the Inventory-Agent so it can query live inventory data across stores and warehouses.
-- How to add the **Work IQ Mail**, **Work IQ Teams**, and **Work IQ Calender** tools to the Hierarchy-Agent to enable email, chat, and meeting actions from agent responses.
-- How to add the **Work IQ Word** and **Work IQ OneDrive** tools to the SOP-Agent to enable document creation and file storage.
-- How the **Work-IQ-Orchestrator-Agent** routes Work IQ requests to either the Hierarchy-Agent or SOP-Agent based on the tool required.
-- How tool/sub-agent mappings establish the foundation of a multi-agent workflow before the end-to-end orchestration is wired up in the next exercise.
+- How to create and configure specialized agents with clear personas and system - instructions aligned to specific workflow responsibilities.
+- How to integrate **Fabric Data Agent**, **Work IQ Users**, **Work IQ Mail**, **Work IQ Teams**, **Work IQ Calendar**, **Work IQ Word**, and **Work IQ OneDrive** tools to extend agent capabilities.
+- How tool and agent mappings establish the foundation for coordinated multi-agent workflows.
+- How these connected agents help Ashley quickly understand disruptions, assess business impact, and reduce manual coordination effort for future too.
+- How structured agent interactions create the foundation for intelligent, context-aware decision making.
 
 
 ###  Next Exercise
 
-In the next exercise, we will create a multi-agent workflow that brings together the **Supervisor**, **Inventory**, **Hierarchy**, **SOP**, **Work-IQ-Orchestrator**, and **Summarizer** agents configured here, wire them up using the YAML workflow, publish it as a workflow app, and use it to implement the end-to-end **stockout risk scenario** - from identifying at-risk SKUs to notifying stakeholders and capturing follow-up actions.
+In the next exercise, we will create a multi-agent workflow that brings together the Supervisor, Inventory, Communication, Hierarchy, Summarizer, and SOP agents configured in this exercise. We will connect them through the Supervisor-Agent as the orchestrator, publish the workflow as an application, and implement an end-to-end workforce disruption scenario from detecting staffing issues and assessing business impact to coordinating actions, notifications, and approvals, thereby helping Zava achieve its business goals.

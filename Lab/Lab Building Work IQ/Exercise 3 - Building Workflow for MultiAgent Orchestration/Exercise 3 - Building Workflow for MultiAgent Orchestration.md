@@ -14,19 +14,23 @@ In this exercise, you'll bring together the agents you created in Exercise 2 - *
 
 ### Task 3.1: Create the multi-agent orchestration workflow
 
-1. On the Microsoft Foundry page, on the left side, click on **Workflows**.
+1. On the Microsoft Foundry page, on the left panel, click on the **Agents** section, and then click on **Workflows**.
 
-    ![Step 1.png](../media/work-iq-media/<IMAGE_PLACEHOLDER_3_1_1>.png)
+    ![Step 1.png](../../media/image109.png)
 
 2. Click on **Create**, then click on **Blank workflow**.
 
-    ![Step 2.png](../media/work-iq-media/<IMAGE_PLACEHOLDER_3_1_2>.png)
+    ![Step 2.png](../../media/image110.png)
 
 3. Once the workflow editor opens, click on **YAML** to switch to the YAML view.
 
-    ![Step 3.png](../media/work-iq-media/<IMAGE_PLACEHOLDER_3_1_3>.png)
+    ![Step 3.png](../../media/image113.png)
 
-4. **Clear** any existing content in the YAML editor and paste the following **YAML script**:
+4. In the YAML editor canvas, you will see some pre-written YAML code. **Clear** all of the existing content from the editor.
+
+    ![Step 4.png](../../media/image111.png)
+
+5. Paste the following **YAML script** into the YAML editor.
 
     ```yaml
         kind: workflow
@@ -155,25 +159,25 @@ In this exercise, you'll bring together the agents you created in Exercise 2 - *
 
     ```
 
-    ![Step 4.png](../media/work-iq-media/<IMAGE_PLACEHOLDER_3_1_4>.png)
+    ![Step 5.png](../../media/image112.png)
 
     >**Note:** Read through the YAML carefully so you understand how the **Supervisor-Agent** routes the user query, how the **Work-IQ-Orchestrator-Agent** further routes Work IQ tool requests to the **Hierarchy-Agent**, **Communication-Agent**, or **SOP-Agent**, and how the **Summarizer-Agent** consolidates the final response.
 
-5. Click on **Save**.
-
-    ![Step 5.png](../media/work-iq-media/<IMAGE_PLACEHOLDER_3_1_5>.png)
-
-6. Inside **Microsoft-IQ-Workflow**, click on the **Visualizer**. You will be directed to the visualization area.
+6. Enter the workflow name as **Microsoft-IQ-Workflow** and click on **Save**.
 
     >**Note:** If you get a **A workflow with this name already exists. Please choose a different name** error, change the workflow name by adding your username suffix (e.g. `Microsoft-IQ-Workflow-user001`).
 
-    ![Step 6.png](../media/work-iq-media/<IMAGE_PLACEHOLDER_3_1_6>.png)
+    ![Step 6.png](../../media/image114.png)
 
-7. Click on the **Preview** button in the top right corner of the workflow.
+7. Inside **Microsoft-IQ-Workflow**, click on the **Visualizer**. You will be directed to the visualization area.
+
+    ![Step 7.png](../../media/image115.png)
+
+8. Click on the **Preview** button in the top right corner of the workflow.
 
     >**Note:** This is the area where user can provide the queries.
 
-    ![Step 7.png](../media/work-iq-media/<IMAGE_PLACEHOLDER_3_1_7>.png)
+    ![Step 8.png](../../media/image116.png)
 
 
 

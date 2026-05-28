@@ -600,13 +600,13 @@ In this task, you will create agent personas and define system instructions that
 
     ![Step 3.png](../../media/image59.png)
 
-4. Navigate to **Microsoft Fabric**, click on **Workspace**
+4. Navigate to **Microsoft Fabric**, click on **Workspaces**, then select the **Work IQ** workspace.
 
-    ![Step 4.png](../../media/image26.png)
+    ![Step 4.png](../../media/image162.png)
 
-5. Click on **InventoryCheckDataAgent**
+5. From the workspace items, select **Retail_DataAgent**.
 
-    ![Step 5.png](../../media/image56.png)
+    ![Step 5.png](../../media/image163.png)
 
 6. Copy the **Workspace ID** and the **Artifact ID** from URL
 
@@ -614,7 +614,7 @@ In this task, you will create agent personas and define system instructions that
     
     >You can find the Artifact ID in the URL, it is the unique string inside two / characters after /aiskill/ in your browser window.
 
-    ![Step 6.png](../../media/image55.png)
+    ![Step 6.png](../../media/image164.png)
 
 7. Navigate back to Microsoft Foundry, paste **fabriciq_dataagent** as Name, paste the previously copied **Workspace ID** and the **Artifact ID**, then click on **Create**
 

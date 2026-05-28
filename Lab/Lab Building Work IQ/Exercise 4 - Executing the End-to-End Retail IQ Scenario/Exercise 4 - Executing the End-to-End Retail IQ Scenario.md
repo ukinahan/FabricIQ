@@ -43,6 +43,8 @@ In this exercise, you'll **validate** the multi-agent workflow you published in 
 
     ![Step 3.png](../../media/image119.png)
 
+    > **Alert!** If the workflow gets stuck and you do not receive a response, ask the same query again in the **Preview** chat.
+
     > **Note:** Behind the scenes, the **Supervisor-Agent** routes the request to the **Work-IQ-Orchestrator-Agent**, which delegates to the **Hierarchy-Agent** (uses the **Work IQ Users** tool to identify the current user and their direct reports) and then to the **Communication-Agent** (uses **Work IQ Mail**, **Teams**, and **Calendar** to detect absence notifications and review the day's schedule), before the **Summarizer-Agent** consolidates the findings into the final user-facing response.
 
 4. In the **Preview** chat, enter the following query and press **Enter**:
@@ -59,6 +61,8 @@ In this exercise, you'll **validate** the multi-agent workflow you published in 
 
     ![Step 5.png](../../media/image121.png)
 
+    > **Alert!** If the workflow gets stuck and you do not receive a response, ask the same query again in the **Preview** chat.
+
     > **Note:** Behind the scenes, the **Supervisor-Agent** routes the request to the **Inventory-Agent**, which uses the **Fabric Data Agent** to query the orders assigned to the absent team member and calculate the financial risk across open, in-progress, and unfulfilled statuses, before the **Summarizer-Agent** consolidates the impact analysis and recommends task reassignment in the final user-facing response.
 
 6. In the **Preview** chat, enter the following query and press **Enter**:
@@ -74,6 +78,8 @@ In this exercise, you'll **validate** the multi-agent workflow you published in 
 7. Once the intermediate agents complete the execution, the **Summarizer-Agent**'s consolidated response will appear in the chat panel.
 
     ![Step 7.png](../../media/image123.png)
+
+    > **Alert!** If the workflow gets stuck and you do not receive a response, ask the same query again in the **Preview** chat.
 
     > **Note:** Behind the scenes, the **Supervisor-Agent** routes the request to the **Work-IQ-Orchestrator-Agent**, which delegates to the **Hierarchy-Agent** (uses the **Work IQ Users** tool to confirm the target team member's reporting relationship) and then to the **Communication-Agent** (uses **Work IQ Calendar** to review the schedule, prepare the day-long calendar block, and stage the email notification), before the **Summarizer-Agent** consolidates the confirmation in the final user-facing response.
 
@@ -99,6 +105,8 @@ In this exercise, you'll **validate** the multi-agent workflow you published in 
 10. Once the intermediate agents complete the execution, the **Summarizer-Agent**'s consolidated response will appear in the chat panel.
 
     ![Step 10.png](../../media/image129.png)
+
+    > **Alert!** If the workflow gets stuck and you do not receive a response, ask the same query again in the **Preview** chat.
 
     > **Note:** Behind the scenes, the **Supervisor-Agent** routes the request to the **Work-IQ-Orchestrator-Agent**, which delegates to the **SOP-Agent** (uses **Work IQ Word** and **Work IQ OneDrive** to create a new Standard Operating Procedure document capturing the threshold-based approval rules, policy overview, workflow criteria, and implementation details, then saves it to OneDrive and generates a shareable link), before the **Summarizer-Agent** consolidates the confirmation with the document link in the final user-facing response.
 

@@ -177,39 +177,61 @@ In this exercise, you'll bring together the agents you created in Exercise 2 - *
 
 > **Note:** These steps prepare the environment so the workflow in Exercise 4 can detect Robin's absence through email, Teams, and calendar signals.
 
-1. Open **Microsoft Edge** in a new window and **sign in with Robin's account**.
+1. Open **Microsoft Edge**, click on the **profile** section on the top-left, then click on **Set up a new profile**, and choose **Work or school**. **Sign in with Robin's account**.
 
-    ![Step 1.png](../../media/<IMAGE_PLACEHOLDER_3_2_1>.png)
+    ![Step 1.png](../../media/image132.png)
 
-2. Open **Microsoft Teams**. On the **top-right** corner, click on your **profile picture**, and then click on **Set status message**.
+2. A separate window will open. Click on **Sign in to sync data**.
 
-    ![Step 2.png](../../media/<IMAGE_PLACEHOLDER_3_2_2>.png)
+    ![Step 1b.png](../../media/image133.png)
 
-3. At the bottom of the status message panel, click on **Schedule out of office**.
+3. A sign-in pop-up will appear. Enter **Robin's email** and click **Next**, then enter the **password** and click **Next**.
 
-    ![Step 3.png](../../media/<IMAGE_PLACEHOLDER_3_2_3>.png)
+    ![Step 1c.png](../../media/image134.png)
 
-4. Toggle on **Turn on automatic replies**, then paste the following message into the auto-reply text box and click **Save**:
 
-    ```text
-    I'll be taking sick leave for 2 days.
-    ```
+4. Open a **new tab**, enter **`teams.microsoft.com`** in the address bar, and press **Enter** to open **Microsoft Teams**. On the **top-right** corner, click on your **profile picture**, and then click on **Set status message**.
 
-    ![Step 4.png](../../media/<IMAGE_PLACEHOLDER_3_2_4>.png)
+    ![Step 2.png](../../media/image136.png)
 
-5. Back on the **top-right** corner, click on your **profile picture** again, click on the **Available** status, and then choose **Offline**.
+5. At the bottom of the status message panel, click on **Schedule out of office**.
 
-    ![Step 5.png](../../media/<IMAGE_PLACEHOLDER_3_2_5>.png)
+    ![Step 3.png](../../media/image137.png)
 
-6. In Teams, open **Chat**, search for **Ashley**, and send the following message:
+6. Toggle on **Turn on automatic replies**, then paste the following message into the auto-reply text box and click **Save**:
 
     ```text
-    Hi Ashley, I will be on sick leave for the next 2 days.
+    I am on sick leave for the next 2 days
     ```
 
-    ![Step 6.png](../../media/<IMAGE_PLACEHOLDER_3_2_6>.png)
+    ![Step 4.png](../../media/image138.png)
 
-7. Open **Outlook**, click on **New mail**, and compose an email with the following details:
+7. Back on the **top-right** corner, click on your **profile picture** again, click on the **Available** status, and then choose **Appear Offline**.
+
+    ![Step 5.png](../../media/image139.png)
+
+8. Validate that the **pink OOF symbol** is displayed on your profile picture in the **top-right** corner, confirming the out-of-office status is active. Then, click on **Chat** in the left-side navigation.
+
+    ![Step 5b.png](../../media/image140.png)
+
+
+9. In Teams, on the **Chat** panel, search for **Ashley**.
+
+    ![Step 6.png](../../media/image141.png)
+
+10. Paste the following message and press **Enter**:
+
+    ```text
+    Hi Ashley, I am on sick leave for the next 2 days.
+    ```
+
+    ![Step 6b.png](../../media/image142.png)
+
+11. Open a **new tab**, enter **`outlook.office.com`** in the address bar, and press **Enter**. Once Outlook opens, click on **New mail**.
+
+    ![Step 7.png](../../media/image143.png)
+
+12. Compose the email with the following details, then click **Send**:
 
     - **To:** Ashley's email address
     - **Subject:**
@@ -222,18 +244,17 @@ In this exercise, you'll bring together the agents you created in Exercise 2 - *
 
         ```text
         Hi Ashley,
-        I will be on sick leave for the next 2 days due to health reasons.
+        I am on a sick leave for the next 2 days due to health reasons.
 
         Thanks for your understanding.
+        Best Regards,
+        Robin
         ```
 
-    Click **Send**.
+    ![Step 7b.png](../../media/image144.png)
 
-    ![Step 7.png](../../media/<IMAGE_PLACEHOLDER_3_2_7>.png)
+13. Once the Teams status, chat message, and email have been sent, **return to the Microsoft Foundry environment** to continue with Exercise 4.
 
-8. Once the Teams status, chat message, and email have been sent, **return to the Microsoft Foundry environment** to continue with Exercise 4.
-
-    ![Step 8.png](../../media/<IMAGE_PLACEHOLDER_3_2_8>.png)
 
 ### What We Learned
 

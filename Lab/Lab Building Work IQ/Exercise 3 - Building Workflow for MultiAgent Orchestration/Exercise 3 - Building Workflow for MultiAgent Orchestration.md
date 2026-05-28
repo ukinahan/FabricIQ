@@ -173,6 +173,68 @@ In this exercise, you'll bring together the agents you created in Exercise 2 - *
     ![Step 7.png](../../media/image115.png)
 
 
+### Task 3.2: Simulate Robin's sick leave in Microsoft 365
+
+> **Note:** These steps prepare the environment so the workflow in Exercise 4 can detect Robin's absence through email, Teams, and calendar signals.
+
+1. Open **Microsoft Edge** in a new window and **sign in with Robin's account**.
+
+    ![Step 1.png](../../media/<IMAGE_PLACEHOLDER_3_2_1>.png)
+
+2. Open **Microsoft Teams**. On the **top-right** corner, click on your **profile picture**, and then click on **Set status message**.
+
+    ![Step 2.png](../../media/<IMAGE_PLACEHOLDER_3_2_2>.png)
+
+3. At the bottom of the status message panel, click on **Schedule out of office**.
+
+    ![Step 3.png](../../media/<IMAGE_PLACEHOLDER_3_2_3>.png)
+
+4. Toggle on **Turn on automatic replies**, then paste the following message into the auto-reply text box and click **Save**:
+
+    ```text
+    I'll be taking sick leave for 2 days.
+    ```
+
+    ![Step 4.png](../../media/<IMAGE_PLACEHOLDER_3_2_4>.png)
+
+5. Back on the **top-right** corner, click on your **profile picture** again, click on the **Available** status, and then choose **Offline**.
+
+    ![Step 5.png](../../media/<IMAGE_PLACEHOLDER_3_2_5>.png)
+
+6. In Teams, open **Chat**, search for **Ashley**, and send the following message:
+
+    ```text
+    Hi Ashley, I will be on sick leave for the next 2 days.
+    ```
+
+    ![Step 6.png](../../media/<IMAGE_PLACEHOLDER_3_2_6>.png)
+
+7. Open **Outlook**, click on **New mail**, and compose an email with the following details:
+
+    - **To:** Ashley's email address
+    - **Subject:**
+
+        ```text
+        Sick Leave for 2 Days
+        ```
+
+    - **Body:**
+
+        ```text
+        Hi Ashley,
+        I will be on sick leave for the next 2 days due to health reasons.
+
+        Thanks for your understanding.
+        ```
+
+    Click **Send**.
+
+    ![Step 7.png](../../media/<IMAGE_PLACEHOLDER_3_2_7>.png)
+
+8. Once the Teams status, chat message, and email have been sent, **return to the Microsoft Foundry environment** to continue with Exercise 4.
+
+    ![Step 8.png](../../media/<IMAGE_PLACEHOLDER_3_2_8>.png)
+
 ### What We Learned
 
 - How to create a **blank workflow** in Microsoft Foundry and switch to the **YAML editor**.

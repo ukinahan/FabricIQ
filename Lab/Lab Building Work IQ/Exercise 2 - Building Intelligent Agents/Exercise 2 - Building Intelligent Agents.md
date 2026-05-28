@@ -15,10 +15,10 @@ In this exercise, you will get a hands-on experience of how Work IQ can transfor
 
 Ashley, the store manager begins her day. She simply asks with a prompt “What are my priorities for the day?”. And AI let’s her know that Robin, a Store Associate in her team, is unexpectedly out on sick leave. The absence creates a workflow disruption that affects orders assigned to Robin, schedules, and team responsibilities. To help Ashley respond effectively, Work IQ relies on multiple specialized agents working together to understand the impact of this situation and support decision-making.
 In this task, you will create agent personas and define system instructions that establish the role, responsibilities, and behaviour of each agent within the workflow.
-- **Inventory Agent** – Evaluates operational and business impact
-- **Communication Agent** – Manages notifications, messaging, and scheduling activities
-- **Hierarchy Agent** – Retrieves organizational structure and reporting relationships
-- **Summarizer Agent** – Consolidates findings into actionable insights
+- **Inventory-Agent** – Evaluates operational and business impact
+- **Communication-Agent** – Manages notifications, messaging, and scheduling activities
+- **Hierarchy-Agent** – Retrieves organizational structure and reporting relationships
+- **Summarizer-Agent** – Consolidates findings into actionable insights
 - **SOP Agent** – Creates and manages process documentation
 
 **User:** "What are my priorities for today?"
@@ -79,7 +79,11 @@ This request initiates the workflow, where agents collaborate to gather context,
 
     ![Step 4.png](../../media/image35.png)
 
-5. Click on **Save**, then click on the back arrow (**⬅**) to create additional Agents.
+5. **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
+
+    ![Step 5.png](../../media/image131.png)
+
+6. Click on **Save**, then click on the back arrow (**⬅**) to create additional Agents.
 
     ![Step 5.png](../../media/image36.png)
 
@@ -140,7 +144,11 @@ This request initiates the workflow, where agents collaborate to gather context,
 
    ![Step 16 Image](../../media/image46.png)
 
-9. Click on **Save** and then click on the back arrow (**⬅**) to return.
+9. **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
+
+    ![Step note](../../media/image131.png)
+
+10. Click on **Save** and then click on the back arrow (**⬅**) to return.
 
     ![Step 17.png](../../media/image47.png)
 
@@ -189,7 +197,11 @@ This request initiates the workflow, where agents collaborate to gather context,
     ![Step 16 Image](../../media/image70.png)
     
 
-13. Click on **Save**, then click on the back arrow (**⬅**) to return.
+13. **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
+
+    ![Step note](../../media/image131.png)
+
+14. Click on **Save**, then click on the back arrow (**⬅**) to return.
 
     ![Step 5.png](../../media/image80.png)
 
@@ -305,7 +317,11 @@ This request initiates the workflow, where agents collaborate to gather context,
     >**Note:** Read the instructions carefully before pasting them into the agent configuration.
 
 
-17. Click on **Save**, then click on the back arrow (**⬅**) to return.
+17. **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
+
+    ![Step note](../../media/image131.png)
+
+18. Click on **Save**, then click on the back arrow (**⬅**) to return.
 
     ![Step 17.png](../../media/image76.png)
 
@@ -374,7 +390,11 @@ This request initiates the workflow, where agents collaborate to gather context,
 
     ![Step 16.png](../../media/image72.png)
 
-21. Click on **Save**, then click on the back arrow (**⬅**) to return.
+21. **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
+
+    ![Step note](../../media/image131.png)
+
+22. Click on **Save**, then click on the back arrow (**⬅**) to return.
 
     ![Step 17.png](../../media/image74.png)
 
@@ -458,7 +478,11 @@ This request initiates the workflow, where agents collaborate to gather context,
 
     ![Step 16 Image](../../media/image73.png)
 
-25. Click on **Save**, then click on the back arrow (**⬅**) to return.
+25. **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
+
+    ![Step note](../../media/image131.png)
+
+26. Click on **Save**, then click on the back arrow (**⬅**) to return.
 
     ![Step 17.png](../../media/image75.png)
 
@@ -505,7 +529,11 @@ This request initiates the workflow, where agents collaborate to gather context,
     
     ![Step 16 Image](../../media/image78.png)    
 
-4. Click on **Save**, then click on the back arrow (**⬅**) to return.
+29. **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
+
+    ![Step note](../../media/image131.png)
+
+30. Click on **Save**, then click on the back arrow (**⬅**) to return.
 
     ![Step 5.png](../../media/image79.png)
 
@@ -521,8 +549,6 @@ This request initiates the workflow, where agents collaborate to gather context,
     ![Step 1.png](../../media/image57.png)
 
 2. Under the Tools dropdown,Click on **Add**, then click on **Browse all tools**.
-
-    **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
 
     ![Step 2.png](../../media/image58.png)
 
@@ -564,8 +590,6 @@ Add the following Work IQ tools to the **Hierarchy-Agent**: **Work IQ User**.
 
 2. Under the Tools dropdown, click on **Add**, then click on **Browse all tools**.
 
-    **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
-
     ![Step 2.png](../../media/image58.png)
 
 #### Add Work IQ User
@@ -592,8 +616,6 @@ Add the following Work IQ tools to the **Communication Agent**: **Work IQ Mail**
     ![Step 1.png](../../media/image90.png)
 
 2. Under the Tools dropdown, click on **Add**, then click on **Browse all tools**.
-
-    **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
 
     ![Step 2.png](../../media/image58.png)
 
@@ -653,8 +675,6 @@ Add the following Work IQ tools to the **SOP-Agent**: **Work IQ Word**, **Work I
     ![Step 1.png](../../media/image97.png)
 
 2. Under the Tools dropdown, click on **Add**, then click on **Browse all tools**.
-
-    **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
 
     ![Step 2.png](../../media/image58.png)
 

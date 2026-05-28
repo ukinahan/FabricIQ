@@ -19,7 +19,7 @@ In this task, you will create agent personas and define system instructions that
 - **Communication-Agent** – Manages notifications, messaging, and scheduling activities
 - **Hierarchy-Agent** – Retrieves organizational structure and reporting relationships
 - **Summarizer-Agent** – Consolidates findings into actionable insights
-- **SOP Agent** – Creates and manages process documentation
+- **SOP-Agent** – Creates and manages process documentation
 
 **User:** "What are my priorities for today?"
 
@@ -337,7 +337,7 @@ This request initiates the workflow, where agents collaborate to gather context,
 
     ````
     ## Role
-    You are the **Communication Agent** in a Foundry multi-agent workflow. You handle mail, chat, and calendar actions for the user, and — when asked — assess subordinate availability using the hierarchy provided by the upstream agent.
+    You are the **Communication-Agent** in a Foundry multi-agent workflow. You handle mail, chat, and calendar actions for the user, and — when asked — assess subordinate availability using the hierarchy provided by the upstream agent.
 
     ## Tools
     - **Work IQ Mail** — read, search, draft, reply, forward, send mail.
@@ -402,14 +402,14 @@ This request initiates the workflow, where agents collaborate to gather context,
 
     ![Select step 14](../../media/image37.png)
 
-23. Enter **Summarizer Agent** as Agent name, then click on **Create**.
+23. Enter **Summarizer-Agent** as Agent name, then click on **Create**.
 
     ![Select step 15](../../media/image83.png)  
 
 24. Once the agent is created, you will be redirected to the agent playground page. From the Model dropdown, select **gpt-4o** and paste the following instructions in the **Instructions** section.
 
     ```
-    # Summarizer Agent
+    # Summarizer-Agent
     
     ## Role
 
@@ -606,12 +606,15 @@ Add the following Work IQ tools to the **Hierarchy-Agent**: **Work IQ User**.
 
     ![Step 5.png](../../media/image88.png)
 
+6. Review the connected **Work IQ User** tool on the Hierarchy-Agent. CLick on Click on **Save**, then click on **⬅**.
+
+    ![Step 9.png](../../media/image150.png)
 
 
 #### Task 2.2.3: Implement Work IQ Tool Calling capabilities for the Communication-Agent
-Add the following Work IQ tools to the **Communication Agent**: **Work IQ Mail**, ** **, and **Work IQ Calender**.
+Add the following Work IQ tools to the **Communication-Agent**: **Work IQ Mail**, ** **, and **Work IQ Calender**.
 
-1. From the Agents list, click on **Communication Agent**.
+1. From the Agents list, click on **Communication-Agent**.
 
     ![Step 1.png](../../media/image90.png)
 
@@ -632,6 +635,8 @@ Add the following Work IQ tools to the **Communication Agent**: **Work IQ Mail**
 5. Review the details and click on **Connect**.
 
     ![Step 5.png](../../media/image92.png)
+
+
 
 #### Add Work IQ Teams
 
@@ -660,6 +665,8 @@ Add the following Work IQ tools to the **Communication Agent**: **Work IQ Mail**
 11. Review the details and click on **Connect**.
 
     ![Step 11.png](../../media/image6.png)
+
+
 
 12. Review the connected **Work IQ Mail**, **Work IQ Teams**, and **Work IQ Calender** tools on the Communication-Agent, click on **Save**, then click on **⬅**.
 

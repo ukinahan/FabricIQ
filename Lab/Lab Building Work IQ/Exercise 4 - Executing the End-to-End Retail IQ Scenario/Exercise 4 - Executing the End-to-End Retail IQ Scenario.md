@@ -37,6 +37,8 @@ In this exercise, you'll **validate** the multi-agent workflow you published in 
 
     ![Step 2.png](../../media/image118.png)
 
+    > **Note:** Whenever the agent asks for approval for any subsequent actions, always **Approve** them to allow the workflow to proceed.
+
 3. Once the intermediate agents complete the execution, the **Summarizer-Agent**'s consolidated response will appear in the chat panel.
 
     ![Step 3.png](../../media/image119.png)
@@ -51,7 +53,7 @@ In this exercise, you'll **validate** the multi-agent workflow you published in 
 
     ![Step 4.png](../../media/image120.png)
 
-    > **Note:** As shown in step 2, approve any tool prompts the workflow displays during execution.
+    > **Note:** Whenever the agent asks for approval for any subsequent actions, always **Approve** them to allow the workflow to proceed.
 
 5. Once the intermediate agents complete the execution, the **Summarizer-Agent**'s consolidated response will appear in the chat panel.
 
@@ -67,7 +69,7 @@ In this exercise, you'll **validate** the multi-agent workflow you published in 
 
     ![Step 6.png](../../media/image122.png)
 
-    > **Note:** As shown in step 2, approve any tool prompts the workflow displays during execution.
+    > **Note:** Whenever the agent asks for approval for any subsequent actions, always **Approve** them to allow the workflow to proceed.
 
 7. Once the intermediate agents complete the execution, the **Summarizer-Agent**'s consolidated response will appear in the chat panel.
 
@@ -92,7 +94,7 @@ In this exercise, you'll **validate** the multi-agent workflow you published in 
     ```
     ![Step 8b.png](../../media/image128.png)
 
-    > **Note:** As shown in step 2, approve any tool prompts the workflow displays during execution.
+    > **Note:** Whenever the agent asks for approval for any subsequent actions, always **Approve** them to allow the workflow to proceed.
 
 10. Once the intermediate agents complete the execution, the **Summarizer-Agent**'s consolidated response will appear in the chat panel.
 

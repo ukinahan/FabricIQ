@@ -26,6 +26,8 @@ In this task, you will create agent personas and define system instructions that
 This request initiates the workflow, where agents collaborate to gather context, detect disruptions, and generate an actionable response.
 
 
+
+
 1. On the Microsoft Foundry page, on the left side, click on **Agents**.
 
     ![Select step 1](../../media/image32.png)

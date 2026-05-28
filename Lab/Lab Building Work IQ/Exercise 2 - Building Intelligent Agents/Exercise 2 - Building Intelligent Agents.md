@@ -26,7 +26,53 @@ In this task, you will create agent personas and define system instructions that
 This request initiates the workflow, where agents collaborate to gather context, detect disruptions, and generate an actionable response.
 
 
+#### Open Microsoft Foundry
 
+1. Open **Microsoft Edge** and paste the following URL in the address bar, then press **Enter** and On the **Pick an account** screen, click on **Use another account**.
+
+    ```text
+    https://portal.azure.com/
+    ```
+
+    ![Step 1.png](../../media/image152.png)
+
+2. Enter **Ashley's email** and click on **Next**.
+
+    ![Step 3.png](../../media/image153.png)
+
+3. Enter **Ashley's password** and click on **Next**.
+
+    ![Step 4.png](../../media/image154.png)
+
+
+
+4. If a **Stay signed in?** pop-up appears, click on **Yes**.
+
+    ![Step 4.png](../../media/image155.png)
+
+5. Once the **Azure portal** is opened, click on **Resource groups**.
+
+    ![Step 4.png](../../media/image156.png)
+
+6. Click on the **resource group**.
+
+    ![Step 5.png](../../media/image157.png)
+
+7. Click on the **Foundry project**.
+
+    ![Step 7.png](../../media/image158.png)
+
+8. Click on **Go to Foundry portal**.
+
+    ![Step 8.png](../../media/image159.png)
+
+9. When **Microsoft Foundry** opens in a new tab, on the **top-right** corner you will see the **New Foundry** toggle. If it is **disabled**, enable it, then click on **Build** on the top-right.
+
+    ![Step 9.png](../../media/image160.png)
+
+    > **Note:** If a **Welcome to new Microsoft Foundry** pop-up appears after toggling **New Foundry**, click the **cross (X)** to close it.
+
+    ![Step 9.png](../../media/image161.png)
 
 1. On the Microsoft Foundry page, on the left side, click on **Agents**.
 
@@ -89,15 +135,15 @@ This request initiates the workflow, where agents collaborate to gather context,
 
     ![Step 5.png](../../media/image36.png)
 
-6. Click on **Create agent**.
+7. Click on **Create agent**.
 
     ![Step 14.png](../../media/image37.png)
 
-7. Enter **Inventory-Agent** as Agent name and then click on **Create**.
+8. Enter **Inventory-Agent** as Agent name and then click on **Create**.
 
     ![Step 15 Image](../../media/image45.png)
 
-8. Select **gpt-4o** from the drop down and paste below following instructions in the **Instructions** section.
+9. Select **gpt-4o** from the drop down and paste below following instructions in the **Instructions** section.
 
     ```
     # Inventory Agent
@@ -146,23 +192,23 @@ This request initiates the workflow, where agents collaborate to gather context,
 
    ![Step 16 Image](../../media/image46.png)
 
-9. **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
+10. **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
 
     ![Step note](../../media/image131.png)
 
-10. Click on **Save** and then click on the back arrow (**⬅**) to return.
+11. Click on **Save** and then click on the back arrow (**⬅**) to return.
 
     ![Step 17.png](../../media/image47.png)
 
-10. Click on **Create agent**. 
+12. Click on **Create agent**. 
 
     ![Select step 2](../../media/image37.png)
 
-11. Enter **Hierarchy-Agent** as Agent name, then click on **Create**.
+13. Enter **Hierarchy-Agent** as Agent name, then click on **Create**.
 
     ![Select step 3](../../media/image104.png)
 
-12. Once the agent is created, you will be redirected to the agent playground page. From the Model dropdown, select **gpt-4o**  and paste the following instructions in the **Instructions** section
+14. Once the agent is created, you will be redirected to the agent playground page. From the Model dropdown, select **gpt-4o**  and paste the following instructions in the **Instructions** section
 
     ````
     You are the Hierarchy-Agent.
@@ -199,23 +245,23 @@ This request initiates the workflow, where agents collaborate to gather context,
     ![Step 16 Image](../../media/image70.png)
     
 
-13. **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
+15. **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
 
     ![Step note](../../media/image131.png)
 
-14. Click on **Save**, then click on the back arrow (**⬅**) to return.
+16. Click on **Save**, then click on the back arrow (**⬅**) to return.
 
     ![Step 5.png](../../media/image80.png)
 
-14. Click on **Create agent**.
+17. Click on **Create agent**.
 
     ![Select step 14](../../media/image37.png)
 
-15. Enter **SOP-Agent** as Agent name, then click on **Create**.
+18. Enter **SOP-Agent** as Agent name, then click on **Create**.
 
     ![Select step 15](../../media/image84.png)
 
-16. Once the agent is created, you will be redirected to the agent playground page. From the Model dropdown, select **gpt-4o** and paste the following instructions in the **Instructions** section.
+19. Once the agent is created, you will be redirected to the agent playground page. From the Model dropdown, select **gpt-4o** and paste the following instructions in the **Instructions** section.
 
     ````
     # SOP-Agent
@@ -319,23 +365,23 @@ This request initiates the workflow, where agents collaborate to gather context,
     >**Note:** Read the instructions carefully before pasting them into the agent configuration.
 
 
-17. **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
+20. **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
 
     ![Step note](../../media/image131.png)
 
-18. Click on **Save**, then click on the back arrow (**⬅**) to return.
+21. Click on **Save**, then click on the back arrow (**⬅**) to return.
 
     ![Step 17.png](../../media/image76.png)
 
-18. Click on **Create agent**.
+22. Click on **Create agent**.
 
     ![Select step 14](../../media/image37.png)
 
-19. Enter **Communication-Agent** as Agent name, then click on **Create**.
+23. Enter **Communication-Agent** as Agent name, then click on **Create**.
 
     ![Select step 15](../../media/image82.png)
 
-20. Once the agent is created, you will be redirected to the agent playground page. From the Model dropdown, select **gpt-4o** and paste the following instructions in the **Instructions** section.
+24. Once the agent is created, you will be redirected to the agent playground page. From the Model dropdown, select **gpt-4o** and paste the following instructions in the **Instructions** section.
 
     ````
     ## Role
@@ -392,23 +438,23 @@ This request initiates the workflow, where agents collaborate to gather context,
 
     ![Step 16.png](../../media/image72.png)
 
-21. **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
+25. **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
 
     ![Step note](../../media/image131.png)
 
-22. Click on **Save**, then click on the back arrow (**⬅**) to return.
+26. Click on **Save**, then click on the back arrow (**⬅**) to return.
 
     ![Step 17.png](../../media/image74.png)
 
-22. Click on **Create agent**.
+27. Click on **Create agent**.
 
     ![Select step 14](../../media/image37.png)
 
-23. Enter **Summarizer-Agent** as Agent name, then click on **Create**.
+28. Enter **Summarizer-Agent** as Agent name, then click on **Create**.
 
     ![Select step 15](../../media/image83.png)  
 
-24. Once the agent is created, you will be redirected to the agent playground page. From the Model dropdown, select **gpt-4o** and paste the following instructions in the **Instructions** section.
+29. Once the agent is created, you will be redirected to the agent playground page. From the Model dropdown, select **gpt-4o** and paste the following instructions in the **Instructions** section.
 
     ```
     # Summarizer-Agent
@@ -480,23 +526,23 @@ This request initiates the workflow, where agents collaborate to gather context,
 
     ![Step 16 Image](../../media/image73.png)
 
-25. **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
+30. **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
 
     ![Step note](../../media/image131.png)
 
-26. Click on **Save**, then click on the back arrow (**⬅**) to return.
+31. Click on **Save**, then click on the back arrow (**⬅**) to return.
 
     ![Step 17.png](../../media/image75.png)
 
-26. Click on **Create agent**.
+32. Click on **Create agent**.
 
     ![Select step](../../media/image37.png)
 
-27. Enter **Work-IQ-Orchestrator-Agent** as Agent name, then click on **Create**.
+33. Enter **Work-IQ-Orchestrator-Agent** as Agent name, then click on **Create**.
 
     ![Select step](../../media/image81.png)
 
-28. Once the agent is created, you will be redirected to the agent playground page. From the Model dropdown, select **gpt-4o** and paste the following instructions in the **Instructions** section.
+34. Once the agent is created, you will be redirected to the agent playground page. From the Model dropdown, select **gpt-4o** and paste the following instructions in the **Instructions** section.
 
     ```
     You are the Work-IQ-Orchestrator-Agent - a lightweight routing agent. Your sole responsibility is to analyze the user's request and forward it to the correct sub-agent. You do not execute any actions yourself.
@@ -531,11 +577,11 @@ This request initiates the workflow, where agents collaborate to gather context,
     
     ![Step 16 Image](../../media/image78.png)    
 
-29. **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
+35. **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
 
     ![Step note](../../media/image131.png)
 
-30. Click on **Save**, then click on the back arrow (**⬅**) to return.
+36. Click on **Save**, then click on the back arrow (**⬅**) to return.
 
     ![Step 5.png](../../media/image79.png)
 

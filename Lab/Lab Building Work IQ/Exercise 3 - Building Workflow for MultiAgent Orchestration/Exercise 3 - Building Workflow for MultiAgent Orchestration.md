@@ -2,14 +2,24 @@
 
 ## Summary
 
-In this exercise, you'll bring together the agents you created in Exercise 2 - **Supervisor-Agent**, **Inventory-Agent**, **Work-IQ-Orchestrator-Agent**, **Hierarchy-Agent**, **Communication-Agent**, **SOP-Agent**, and **Summarizer-Agent** - and wire them into a single multi-agent workflow using the YAML workflow editor in Microsoft Foundry. You will then publish the workflow as a workflow app and validate the end-to-end **Retail** scenario.
+In this exercise, you will connect the specialized agents configured in the previous exercise into a coordinated multi-agent workflow using the Supervisor-Agent as the orchestrator. Work IQ enables agents to collaborate, exchange context, route requests intelligently, and execute approved operational actions across Microsoft 365.
+
+Building on the workforce disruption identified earlier, Ashley now relies on Work IQ to coordinate operational actions across multiple systems and agents. Instead of manually managing schedules, notifications, approvals, and documentation, the workflow orchestrates these actions automatically while maintaining governance and transparency.
+The Supervisor-Agent coordinates with the Work-IQ-Orchestrator-Agent to route requests across specialized agents:
+- **Hierarchy-Agent** – Retrieves organizational structure and team relationships
+- **Communication-Agent** – Manages emails, Teams notifications, and calendar coordination
+- **Inventory-Agent** – Evaluates operational and business impact
+- **Summarizer-Agent** – Consolidates workflow insights and recommendations
+- **SOP-Agent** – Creates and manages SOP documents via Work IQ OneDrive
 
 ## ✅ Outcome
 
-- A blank workflow created in Microsoft Foundry
-- The multi-agent orchestration defined via YAML
-- The workflow saved and published as a workflow app
-- Workflow ready to execute the end-to-end Retail scenario
+- Multi-agent orchestration workflow successfully configured
+- Supervisor-Agent connected with specialized operational agents
+- Workflow execution enabled across Microsoft 365 services
+- Approval-driven operational actions coordinated successfully
+- SOP-based operational policies created for future workflow automation
+- End-to-end workforce disruption workflow validated successfully
 
 
 ### Task 3.1: Create the multi-agent orchestration workflow
@@ -258,12 +268,15 @@ In this exercise, you'll bring together the agents you created in Exercise 2 - *
 
 ### What We Learned
 
-- How to create a **blank workflow** in Microsoft Foundry and switch to the **YAML editor**.
-- How to define a **multi-agent orchestration** by wiring the Supervisor, Inventory, Work-IQ-Orchestrator, Hierarchy, Communication, SOP, and Summarizer agents together via YAML.
-- How to **save** the workflow as a workflow app.
+- How the Supervisor-Agent orchestrates communication between specialized agents
+- How Work IQ coordinates workflows across mail, Teams, calendar, and documentation systems
+- How agents exchange context and collaborate to execute operational actions intelligently
+- How approval workflows maintain governance while reducing manual coordination effort
+- How multi-agent orchestration helps operational teams respond quickly and consistently to disruptions
+- How SOP-driven workflows create repeatable operational processes for future event 
 
 
 ### Next Step
 
-In the next section, you will **validate** the workflow by running the end-to-end Retail scenario - from identifying at-risk SKUs, assessing the operational impact of an unavailable team member, scheduling coverage, and capturing the follow-up actions in the SOP document.
+In the next exercise, we will extend the workflow with advanced automation, policy learning, and observability capabilities to further improve operational responsiveness, governance, and intelligent execution across Microsoft 365.
  

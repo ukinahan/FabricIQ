@@ -2,16 +2,26 @@
 
 ## Summary
 
-In this exercise, you'll **validate** the multi-agent workflow you published in Exercise 3 by running the end-to-end **Retail** scenario through the workflow's built-in **Preview** chat. You will issue a sequence of business queries and confirm that the **Summarizer-Agent** returns the expected consolidated responses, while the underlying agents (Supervisor, Work-IQ-Orchestrator, Hierarchy, Communication, SOP, etc.) work behind the scenes.
+In this exercise, you will validate the multi-agent workflow created in the previous exercises by running the end-to-end operational scenario through the workflow’s Preview chat. You will issue a sequence of business requests and observe how Work IQ coordinates multiple agents behind the scenes to generate consolidated responses, execute operational actions, and maintain workflow governance.
+
+At Zava Retail, Ashley continues managing the workforce disruption caused by Robin’s unexpected absence. Instead of manually coordinating schedules, notifications, approvals, and operational follow-ups across multiple systems, Ashley now interacts with Work IQ through a single conversational experience.
+Throughout the workflow, Work IQ helps Ashley:
+- Understand operational priorities for the day
+- Assess the business impact of Robin’s absence
+- Reassign operational responsibilities to Ryan
+- Coordinate calendar updates and notifications across Microsoft 365
+- Generate a reusable Standard Operating Procedure (SOP) for future disruptions
+
+As the workflow executes, the Supervisor-Agent, Work-IQ-Orchestrator-Agent, Inventory-Agent, Communication-Agent, Hierarchy-Agent, Summarizer-Agent, and SOP-Agent collaborate behind the scenes to coordinate the end-to-end operational response.
 
 ## ✅ Outcome
 
-- The published **Microsoft-IQ-Workflow** opened in the workflow editor
-- The **Preview** chat opened alongside the workflow canvas
-- Four end-to-end queries executed against the workflow
-- The **Summarizer-Agent** responses validated against the expected output
-- Side effects validated in **Outlook** (email notification) and **Teams Calendar** (calendar block)
-- A **Standard Operating Procedure (SOP)** document generated in **OneDrive**
+- Published Microsoft-IQ workflow validated successfully
+- End-to-end operational workflow executed through Preview chat
+- Multi-agent responses consolidated through the Summarizer-Agent
+- Calendar updates and email notifications validated successfully
+- SOP document generated and stored in OneDrive
+- Workforce disruption workflow executed successfully across Microsoft 365
 
 
 ### Task 4.1: Open the published workflow in Preview
@@ -117,13 +127,15 @@ In this exercise, you'll **validate** the multi-agent workflow you published in 
 
 ### What We Learned
 
-- How to open a published workflow and launch the **Preview** chat panel in Microsoft Foundry.
-- How to run an **end-to-end stockout risk scenario** through the multi-agent workflow using natural-language queries.
-- How the **Summarizer-Agent** consolidates intermediate agent outputs into a single, user-facing response.
-- How to validate the workflow's real-world side effects across **Outlook** (email notification), **Teams Calendar** (calendar block), and **OneDrive** (generated SOP document).
+- How to validate an end-to-end multi-agent workflow using Preview chat
+- How Work IQ coordinates multiple specialized agents through a single conversational workflow
+- How operational actions are executed across Outlook, Teams Calendar, and OneDrive
+- How the Summarizer-Agent consolidates multiple agent responses into a unified user experience
+- How intelligent operational workflows help reduce manual coordination effort during workforce disruptions
+- How approval-driven workflows maintain governance and operational transparency
 
 
 ### Conclusion
 
-You have successfully built and executed an end-to-end multi-agent workflow that combines **Microsoft Fabric** data, **Foundry IQ** knowledge, and Microsoft 365 actions (Outlook, Teams, OneDrive) via **Work IQ** to detect a stockout risk, assess operational impact, schedule coverage, notify stakeholders, and capture the procedure as a reusable SOP - all orchestrated through a single conversational interface.
+You have successfully built and executed an end-to-end operational workflow that combines intelligent agents, operational reasoning, Microsoft 365 actions, and approval-driven execution through a single conversational experience. Work IQ enabled Ashley to assess operational impact, coordinate workforce coverage, notify stakeholders, and document operational policies while maintaining governance and transparency across the workflow.
  

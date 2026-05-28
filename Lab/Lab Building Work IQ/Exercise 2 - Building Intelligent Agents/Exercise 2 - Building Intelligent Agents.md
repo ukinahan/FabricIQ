@@ -21,10 +21,6 @@ In this task, you will create agent personas and define system instructions that
 - **Summarizer-Agent** – Consolidates findings into actionable insights
 - **SOP-Agent** – Creates and manages process documentation
 
-**User:** "What are my priorities for today?"
-
-This request initiates the workflow, where agents collaborate to gather context, detect disruptions, and generate an actionable response.
-
 
 #### Open Microsoft Foundry
 

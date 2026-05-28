@@ -78,6 +78,21 @@ Work IQ enables organizations to:
 
 The ideal scenario demonstrates how **Copilot → Work IQ → Foundry IQ → Fabric IQ** work together:
 
+This lab demonstrates how Work IQ transforms operational disruptions into intelligent, coordinated workplace actions within Microsoft 365.
+
+Using the Zava Retail scenario, participants experience how a modern organization evolves from disconnected workflows and manual coordination into a Frontier Organization — one that is human-led and AI-operated.
+
+Zava operates hundreds of physical stores alongside a rapidly growing e-commerce platform. Despite significant investments in operational systems and workplace collaboration tools, store operations teams continue to face critical challenges:
+- Delayed operational response during workforce disruptions
+- Manual coordination across emails, calendars, and operational systems
+- Limited visibility into operational ownership and business impact
+- Slow approvals and inconsistent execution across teams
+- No connected workflow between operational insights, decision-making, and execution
+
+To address these challenges, Zava’s leadership adopts Work IQ to unify workplace context, intelligent coordination, approvals, and operational execution across Microsoft 365.
+
+Throughout the lab, Ashley, a Store Manager, relies on Work IQ to coordinate operational workflows when Robin, a Store Associate, is unexpectedly out on sick leave. Instead of manually assessing impact and coordinating responses, Work IQ analyzes the disruption, recommends actions, routes approvals, and executes workflows across specialized agents and Microsoft 365 services.
+
 ![Scenerio-Demostration](./Lab/media/Scenerio-Demostration.png)
 
 **Microsoft IQ Responsibilities:**
@@ -109,17 +124,16 @@ Work IQ solves this by connecting:
 
 ---
 
-## The Scenario: Preventing Stockouts at Zava
+## The Scenario: Managing Workforce Disruptions at Zava
 
-**Ashley** (Store Manager) is managing a busy store during Holiday Sales.
+**Ashley** (Store Manager) is managing a busy store during a high-demand operational period.
+She uses Microsoft 365 Copilot with Work IQ to:
 
-She uses **Microsoft 365 Copilot** with Work IQ to:
-
-1. **Ask**: "Which products are at risk of stockout?"
-2. **Understand**: Copilot, powered by Fabric IQ, identifies at-risk items and customer impact
-3. **Review**: Copilot recommends actions (transfer stock, expedite orders)
-4. **Approve**: Ashley clicks "Approve" — Work IQ handles the rest
-5. **Execute**: Tasks are assigned to warehouse teams, customers are notified, future policies are learned
+1. **Ask** : “What are my priorities for today?”
+2. **Understand** : Copilot identifies workforce disruptions, operational impact, and scheduling conflicts
+3. **Review** : Copilot recommends actions such as reassignment, notifications, and schedule adjustments
+4. **Approve** : Ashley clicks “Approve” and Work IQ coordinates the workflow
+5. **Execute** : Calendars are updated, notifications are sent, responsibilities are reassigned, and operational policies are documented for future use
 
 ---
 
@@ -140,9 +154,14 @@ The solution demonstrates how AI agents can:
 
 | Persona | Role | Task |
 |---------|------|------|
-| **Ashley** | Store Manager | Reviews recommendations, approves actions |
-| **Ryan** | Store Associate | Receives assigned tasks for stock transfers |
-| **Copilot** | AI Assistant | Analyzes risks, recommends actions, executes tasks |
+| **April** | CEO | Accountable for revenue, customer experience, and growth |
+| **Rupesh** | Chief Data Officer | Responsible for data unification and governance |
+| **Eva** | Data Engineer | Building the data foundation |
+| **Serena** | Data Analyst | Driving insights using business language |
+| **Miguel** | AI Engineer / Data Scientist | Designing intelligent agents |
+| **Ashley** | Store Manager | Coordinating operational workflows and approvals |
+| **Robin** | Store Associate | Whose absence triggers operational workflow disruptions |
+| **Ryan** | Store Associate | Supporting reassignment activities and operational continuity |
 
 ---
 

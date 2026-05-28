@@ -31,7 +31,7 @@ As the workflow executes, the Supervisor-Agent, Work-IQ-Orchestrator-Agent, Inve
     ![Step 1.png](../../media/image116.png)
 
 
-### Task 4.2: Execute the end-to-end stockout risk scenario
+### Task 4.2: Execute the end-to-end workflow
 
 > **Note:** For each query below, you should consider the **Summarizer-Agent** response as the final output. The intermediate agent node outputs (Supervisor, Work-IQ-Orchestrator, Hierarchy, Communication, SOP) are part of the routing and processing flow and are not the final response shown to the user.
 

@@ -60,32 +60,6 @@ The Supervisor-Agent coordinates with the Work-IQ-Orchestrator-Agent to route re
             messages: Local.Var3365
         - kind: ConditionGroup
           conditions:
-            - condition: =Last(Local.Var3365).Text = "Sales-Associate-Agent"
-              actions:
-                - kind: InvokeAzureAgent
-                  id: action-1768237857121
-                  agent:
-                    name: Sales-Associate-Agent
-                  input:
-                    messages: =System.LastMessage
-                  output:
-                    autoSend: false
-                    messages: Local.Var7851
-                  conversationId: =System.ConversationId
-              id: if-action-1768237712578-0
-            - condition: =Last(Local.Var3365).Text = "Rewards-Campaign-Agent"
-              actions:
-                - kind: InvokeAzureAgent
-                  id: action-1768237897049
-                  agent:
-                    name: Rewards-Campaign-Agent
-                  input:
-                    messages: =System.LastMessage
-                  output:
-                    autoSend: false
-                    messages: Local.Var7897
-                  conversationId: =System.ConversationId
-              id: if-action-1768237712578-0p9xo7ga
             - condition: =Last(Local.Var3365).Text = "Inventory-Agent"
               actions:
                 - kind: InvokeAzureAgent

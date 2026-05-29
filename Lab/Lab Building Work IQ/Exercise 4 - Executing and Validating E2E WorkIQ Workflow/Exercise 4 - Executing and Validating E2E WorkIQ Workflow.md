@@ -120,8 +120,11 @@ As the workflow executes, the Supervisor-Agent, Work-IQ-Orchestrator-Agent, Inve
 
     > **Note:** Behind the scenes, the **Supervisor-Agent** routes the request to the **Work-IQ-Orchestrator-Agent**, which delegates to the **SOP-Agent** (uses **Work IQ Word** and **Work IQ OneDrive** to create a new Standard Operating Procedure document capturing the threshold-based approval rules, policy overview, workflow criteria, and implementation details, then saves it to OneDrive and generates a shareable link), before the **Summarizer-Agent** consolidates the confirmation with the document link in the final user-facing response.
 
-11. Click on the **link** provided in the Summarizer-Agent response to open the generated **Standard Operating Procedure** Word document. Review the SOP contents and verify that the document has been saved to your personal **OneDrive**.
+11. Click on the **link** provided in the Summarizer-Agent response to open the generated **Standard Operating Procedure** Word document. 
 
+    ![Step 11.png](../../media/image165.png)
+
+12.  Review the SOP contents and verify that the document has been saved to your personal **OneDrive**.
     ![Step 11.png](../../media/image130.png)
 
 

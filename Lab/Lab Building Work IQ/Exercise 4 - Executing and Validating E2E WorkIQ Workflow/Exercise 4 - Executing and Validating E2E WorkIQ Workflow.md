@@ -1,4 +1,4 @@
-# Exercise 4: Executing the End-to-End Retail IQ Scenario
+# Exercise 4: Executing and Validating E2E WorkIQ Workflow
 
 ## Summary
 

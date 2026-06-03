@@ -233,4 +233,12 @@ Create and configure all agents required for the Work IQ multi-agent workflow â€
 
 Wire all configured agents into a single multi-agent workflow using the YAML workflow editor in Microsoft Foundry, then publish and validate the end-to-end stockout risk scenario.
 
-**Task 3.1:** Create the multi-agent orchestration workflow
+**Task 3.1:** Create the multi-agent orchestration workflow \
+**Task 3.2:** Simulate Robin's sick leave in Microsoft 365
+
+### [Exercise 4: Executing and Validating E2E WorkIQ Workflow](/Lab/Lab%20Building%20Work%20IQ/Exercise%204%20-%20Executing%20and%20Validating%20E2E%20WorkIQ%20Workflow/Exercise%204%20-%20Executing%20and%20Validating%20E2E%20WorkIQ%20Workflow.md)
+
+This exercise is to validate WorkIQ E2E Workflow capabilities.
+
+**Task 4.1:** Open the published workflow in Preview \
+**Task 4.2:** Execute the end-to-end workflow

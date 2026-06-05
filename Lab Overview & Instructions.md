@@ -1,6 +1,6 @@
 # Building Intelligent Solutions with Microsoft Fabric IQ, Foundry IQ and Work IQ – Hands-on Lab 
  
-**The estimated time to complete this lab is 3-4 hours.**
+**The estimated time to complete this lab is 3 hours.**
  
 **DISCLAIMER**
  

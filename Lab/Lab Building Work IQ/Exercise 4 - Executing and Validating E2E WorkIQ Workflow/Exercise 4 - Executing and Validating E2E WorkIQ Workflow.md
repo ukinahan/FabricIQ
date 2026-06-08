@@ -78,7 +78,7 @@ As the workflow executes, the Supervisor-Agent, Work-IQ-Orchestrator-Agent, Inve
 6. In the **Preview** chat, enter the following query and press **Enter**:
 
     ```text
-    Block Ryan calendar for the entire day to handle Robin's work and send him an email notification.
+    Proceed with creating an event with Ryan calendar for the entire day to handle Robin's work and send him an email notification now.
     ```
 
     ![Step 6.png](../../media/image122.png)

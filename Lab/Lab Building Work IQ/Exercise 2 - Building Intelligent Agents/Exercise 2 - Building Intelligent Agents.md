@@ -84,6 +84,8 @@ In this task, you will create agent personas and define system instructions that
 
 4. Once the agent is created, you will be redirected to the agent playground page. From the Model dropdown, select **gpt-4o**  and paste the following instructions in the **Instructions** section
 
+    > **Note:** If **gpt-4.1** is available in your deployment, prefer selecting it over **gpt-4o** for improved response quality.
+
     ```
     # Supervisor Agent
 
@@ -202,6 +204,8 @@ In this task, you will create agent personas and define system instructions that
 
 14. Once the agent is created, you will be redirected to the agent playground page. From the Model dropdown, select **gpt-4o**  and paste the following instructions in the **Instructions** section
 
+    > **Note:** If **gpt-4.1** is available in your deployment, prefer selecting it over **gpt-4o** for improved response quality.
+
     ````
     # Hierarchy-Agent
 
@@ -260,6 +264,8 @@ In this task, you will create agent personas and define system instructions that
     ![Select step 15](../../media/image84.png)
 
 19. Once the agent is created, you will be redirected to the agent playground page. From the Model dropdown, select **gpt-4o** and paste the following instructions in the **Instructions** section.
+
+    > **Note:** If **gpt-4.1** is available in your deployment, prefer selecting it over **gpt-4o** for improved response quality.
 
     ````
     # SOP-Agent
@@ -381,6 +387,8 @@ In this task, you will create agent personas and define system instructions that
 
 24. Once the agent is created, you will be redirected to the agent playground page. From the Model dropdown, select **gpt-4o** and paste the following instructions in the **Instructions** section.
 
+    > **Note:** If **gpt-4.1** is available in your deployment, prefer selecting it over **gpt-4o** for improved response quality.
+
     ````
     ## Role
     You are the **Communication-Agent** in a Foundry multi-agent workflow. You handle mail, chat, and calendar actions for the user, and — when asked — assess subordinate availability using the hierarchy provided by the upstream agent.
@@ -425,7 +433,8 @@ In this task, you will create agent personas and define system instructions that
     - Read / search: summarize in 1–3 sentences.
 
     ## Guardrails
-    - **Outbound / state-changing actions** (send mail, post message, create/update/cancel/block events): show a brief preview and confirm, unless the user already explicitly authorized it ("send it", "block it now").
+    - **Directive requests** ("block Ryan's calendar today", "send him an email", "cancel the meeting"): execute immediately without asking for confirmation. Do not say "I will block" or "do you want me to" — just perform the action and confirm in one line.
+    - Only ask for confirmation if the request is ambiguous or missing required info.
     - Read-only actions execute immediately.
     - Every fact must come from a tool result — never fabricate addresses, dates, attendees, or contents.
     - Never expose tool names, raw payloads, or internal ids.
@@ -453,6 +462,8 @@ In this task, you will create agent personas and define system instructions that
     ![Select step 15](../../media/image83.png)  
 
 29. Once the agent is created, you will be redirected to the agent playground page. From the Model dropdown, select **gpt-4o** and paste the following instructions in the **Instructions** section.
+
+    > **Note:** If **gpt-4.1** is available in your deployment, prefer selecting it over **gpt-4o** for improved response quality.
 
     ```
     # Summarizer-Agent
@@ -541,6 +552,8 @@ In this task, you will create agent personas and define system instructions that
     ![Select step](../../media/image81.png)
 
 34. Once the agent is created, you will be redirected to the agent playground page. From the Model dropdown, select **gpt-4o** and paste the following instructions in the **Instructions** section.
+
+    > **Note:** If **gpt-4.1** is available in your deployment, prefer selecting it over **gpt-4o** for improved response quality.
 
     ```
     # Work-IQ-Orchestrator-Agent

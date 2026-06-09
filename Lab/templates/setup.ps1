@@ -1,37 +1,75 @@
-﻿$UrlMap = @{
-    "Notebook/Create Ontology from Package.ipynb" = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Notebook/Create Ontology from Package.ipynb"
-    "Notebook/Generate Ontology Data.ipynb"      = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Notebook/Generate Ontology Data.ipynb"
-    "Ontology/fabriciq_ontology_accelerator-0.1.0-py3-none-any.whl" = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Ontology/fabriciq_ontology_accelerator-0.1.0-py3-none-any.whl"
-    "Ontology/retail_ontology_package.iq.zip" = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Ontology/retail_ontology_package.iq.zip"
-    "Ontology/Zava Black Friday Return Policy.docx"= "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Ontology/Zava Black Friday Return Policy.docx"
+function Load-DotEnv {
+    param([Parameter(Mandatory = $true)][string]$Path)
+
+    if (-not (Test-Path -LiteralPath $Path)) {
+        throw ".env file not found at '$Path'. Create it from .env.example and set blob URLs."
     }
 
-$path = "C:\FabricIQLab\Notebooks"
-New-Item -ItemType Directory -Path $path -Force | Out-Null
+    Get-Content -LiteralPath $Path | ForEach-Object {
+        $line = $_.Trim()
+        if ([string]::IsNullOrWhiteSpace($line) -or $line.StartsWith("#")) {
+            return
+        }
 
-$UrlMap.Keys | Where-Object { $_ -like "Notebook/*" } | ForEach-Object {
-    $name = Split-Path $_ -Leaf
-    $blobUrl = $UrlMap[$_] # Look up the unique URL
+        $delimiterIndex = $line.IndexOf("=")
+        if ($delimiterIndex -lt 1) {
+            return
+        }
 
-    az storage blob download `
-        --blob-url $blobUrl `
-        --file (Join-Path $path $name) `
-        --only-show-errors 2>$null | Out-Null
+        $key = $line.Substring(0, $delimiterIndex).Trim()
+        $value = $line.Substring($delimiterIndex + 1).Trim()
 
-    Write-Host "$name downloaded"
+        if (($value.StartsWith('"') -and $value.EndsWith('"')) -or ($value.StartsWith("'") -and $value.EndsWith("'"))) {
+            $value = $value.Substring(1, $value.Length - 2)
+        }
+
+        Set-Item -Path "Env:$key" -Value $value
+    }
 }
 
-$path = "C:\FabricIQLab\Ontology"
-New-Item -ItemType Directory -Path $path -Force | Out-Null
+function Get-RequiredEnv {
+    param([Parameter(Mandatory = $true)][string]$Name)
 
-$UrlMap.Keys | Where-Object { $_ -like "Ontology/*" } | ForEach-Object {
-    $name = Split-Path $_ -Leaf
-    $blobUrl = $UrlMap[$_] # Look up the unique URL
+    $value = [Environment]::GetEnvironmentVariable($Name)
+    if ([string]::IsNullOrWhiteSpace($value)) {
+        throw "Missing required environment variable '$Name' in .env."
+    }
 
-    az storage blob download `
-        --blob-url $blobUrl `
-        --file (Join-Path $path $name) `
-        --only-show-errors 2>$null | Out-Null
-
-    Write-Host "$name downloaded"
+    return $value
 }
+
+function Download-Blobs {
+    param(
+        [Parameter(Mandatory = $true)][hashtable]$Map,
+        [Parameter(Mandatory = $true)][string]$Pattern,
+        [Parameter(Mandatory = $true)][string]$Destination
+    )
+
+    New-Item -ItemType Directory -Path $Destination -Force | Out-Null
+
+    $Map.Keys | Where-Object { $_ -like $Pattern } | ForEach-Object {
+        $name = Split-Path $_ -Leaf
+        $blobUrl = $Map[$_]
+
+        az storage blob download `
+            --blob-url $blobUrl `
+            --file (Join-Path $Destination $name) `
+            --only-show-errors 2>$null | Out-Null
+
+        Write-Host "$name downloaded"
+    }
+}
+
+$envPath = Join-Path $PSScriptRoot ".env"
+Load-DotEnv -Path $envPath
+
+$UrlMap = @{
+    "Notebook/Create Ontology from Package.ipynb" = Get-RequiredEnv "BLOB_NOTEBOOK_CREATE_ONTOLOGY_FROM_PACKAGE"
+    "Notebook/Generate Ontology Data.ipynb" = Get-RequiredEnv "BLOB_NOTEBOOK_GENERATE_ONTOLOGY_DATA"
+    "Ontology/fabriciq_ontology_accelerator-0.1.0-py3-none-any.whl" = Get-RequiredEnv "BLOB_ONTOLOGY_ACCELERATOR_WHL"
+    "Ontology/retail_ontology_package.iq.zip" = Get-RequiredEnv "BLOB_ONTOLOGY_RETAIL_PACKAGE_ZIP"
+    "Ontology/Zava Black Friday Return Policy.docx" = Get-RequiredEnv "BLOB_ONTOLOGY_ZAVA_RETURN_POLICY_DOCX"
+}
+
+Download-Blobs -Map $UrlMap -Pattern "Notebook/*" -Destination "C:\FabricIQLab\Notebooks"
+Download-Blobs -Map $UrlMap -Pattern "Ontology/*" -Destination "C:\FabricIQLab\Ontology"

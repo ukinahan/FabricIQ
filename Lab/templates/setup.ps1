@@ -3,9 +3,53 @@ param(
     [string]$RGLocation    = "eastus"
 )
 
-# ── Source storage blob URLs — set the public or SAS-enabled source blob URLs here ─────
-$SourceReturnPolicyUrl   = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Ontology/Zava Black Friday Return Policy.docx"
-$SourceProductCatalogUrl = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Cosmos DB/product-catalog.csv"
+function Load-DotEnv {
+    param([Parameter(Mandatory = $true)][string]$Path)
+
+    if (-not (Test-Path -LiteralPath $Path)) {
+        throw ".env file not found at '$Path'. Copy '.env.example' to '.env' and set all required values."
+    }
+
+    Get-Content -LiteralPath $Path | ForEach-Object {
+        $line = $_.Trim()
+        if ([string]::IsNullOrWhiteSpace($line) -or $line.StartsWith("#")) {
+            return
+        }
+
+        $delimiterIndex = $line.IndexOf("=")
+        if ($delimiterIndex -lt 1) {
+            return
+        }
+
+        $key = $line.Substring(0, $delimiterIndex).Trim()
+        $value = $line.Substring($delimiterIndex + 1).Trim()
+
+        if (($value.StartsWith('"') -and $value.EndsWith('"')) -or ($value.StartsWith("'") -and $value.EndsWith("'"))) {
+            $value = $value.Substring(1, $value.Length - 2)
+        }
+
+        Set-Item -Path "Env:$key" -Value $value
+    }
+}
+
+function Get-RequiredEnvValue {
+    param([Parameter(Mandatory = $true)][string]$Name)
+
+    $value = [Environment]::GetEnvironmentVariable($Name)
+    if ([string]::IsNullOrWhiteSpace($value)) {
+        throw "Missing required .env value: $Name"
+    }
+    return $value
+}
+
+$envPath = Join-Path $PSScriptRoot ".env"
+Load-DotEnv -Path $envPath
+
+$SourceReturnPolicyUrl = Get-RequiredEnvValue -Name "BLOB_SOURCE_RETURN_POLICY_URL"
+$SourceProductCatalogUrl = Get-RequiredEnvValue -Name "BLOB_SOURCE_PRODUCT_CATALOG_URL"
+$CosmosAccountEndpointTemplate = Get-RequiredEnvValue -Name "COSMOS_ACCOUNT_ENDPOINT_TEMPLATE"
+$SearchServiceEndpointTemplate = Get-RequiredEnvValue -Name "SEARCH_SERVICE_ENDPOINT_TEMPLATE"
+$AzureSearchApiVersion = Get-RequiredEnvValue -Name "AZURE_SEARCH_API_VERSION"
 
 $ARM_TEMPLATE = "./main_template.json"
 
@@ -153,9 +197,10 @@ try {
 }
 
 # ── Build connection strings ─────────────────────────────────────────────────
+$cosmosEndpointBase = [string]::Format($CosmosAccountEndpointTemplate, $COSMOS_ACCOUNT)
 $TARGET_STORAGE_CONNSTR = "DefaultEndpointsProtocol=https;AccountName=$STORAGE_ACCOUNT;AccountKey=$targetStorageKey;EndpointSuffix=core.windows.net"
-$COSMOS_CONNSTR         = "AccountEndpoint=https://$COSMOS_ACCOUNT.documents.azure.com:443/;AccountKey=$cosmosKey;Database=$COSMOS_DB"
-$COSMOS_ENDPOINT        = "https://$COSMOS_ACCOUNT.documents.azure.com:443"
+$COSMOS_CONNSTR         = "AccountEndpoint=$cosmosEndpointBase/;AccountKey=$cosmosKey;Database=$COSMOS_DB"
+$COSMOS_ENDPOINT        = $cosmosEndpointBase
 
 Write-Host "[OK] All connection strings ready" -ForegroundColor Green
 
@@ -326,7 +371,7 @@ if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($searchKey)) {
 }
 $searchKey = $searchKey.Trim()
 
-$searchEndpoint = "https://$SEARCH_SERVICE.search.windows.net"
+$searchEndpoint = [string]::Format($SearchServiceEndpointTemplate, $SEARCH_SERVICE)
 $searchHeaders  = @{
     "Content-Type" = "application/json"
     "api-key"      = $searchKey
@@ -377,7 +422,7 @@ $indexBody = @{
 
 try {
     $null = Invoke-RestMethod `
-        -Uri     "$searchEndpoint/indexes?api-version=2023-11-01" `
+        -Uri     "$searchEndpoint/indexes?api-version=$AzureSearchApiVersion" `
         -Method  POST `
         -Headers $searchHeaders `
         -Body    $indexBody `
@@ -407,7 +452,7 @@ $dataSourceBody = @{
 
 try {
     $null = Invoke-RestMethod `
-        -Uri     "$searchEndpoint/datasources?api-version=2023-11-01" `
+        -Uri     "$searchEndpoint/datasources?api-version=$AzureSearchApiVersion" `
         -Method  POST `
         -Headers $searchHeaders `
         -Body    $dataSourceBody `
@@ -433,7 +478,7 @@ $indexerBody = @{
 
 try {
     $null = Invoke-RestMethod `
-        -Uri     "$searchEndpoint/indexers?api-version=2023-11-01" `
+        -Uri     "$searchEndpoint/indexers?api-version=$AzureSearchApiVersion" `
         -Method  POST `
         -Headers $searchHeaders `
         -Body    $indexerBody `
@@ -459,12 +504,12 @@ Write-Host ""
 Write-Host "[6/7] Pushing notebooks and ontology to VM..." -ForegroundColor Cyan
 
 $UrlMap = @{
-    "Notebook/Create Ontology from Package.ipynb" = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Notebook/Create Ontology from Package.ipynb"
-    "Notebook/Generate Ontology Data.ipynb"      = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Notebook/Generate Ontology Data.ipynb"
-    "Ontology/fabriciq_ontology_accelerator-0.1.0-py3-none-any.whl" = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Ontology/fabriciq_ontology_accelerator-0.1.0-py3-none-any.whl"
-    "Ontology/retail_ontology_package.iq.zip" = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Ontology/retail_ontology_package.iq.zip"
-    "Ontology/Zava Black Friday Return Policy.docx"= "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Ontology/Zava Black Friday Return Policy.docx"
-    }
+    "Notebook/Create Ontology from Package.ipynb" = (Get-RequiredEnvValue -Name "BLOB_NOTEBOOK_CREATE_ONTOLOGY_FROM_PACKAGE")
+    "Notebook/Generate Ontology Data.ipynb" = (Get-RequiredEnvValue -Name "BLOB_NOTEBOOK_GENERATE_ONTOLOGY_DATA")
+    "Ontology/fabriciq_ontology_accelerator-0.1.0-py3-none-any.whl" = (Get-RequiredEnvValue -Name "BLOB_ONTOLOGY_ACCELERATOR_WHL")
+    "Ontology/retail_ontology_package.iq.zip" = (Get-RequiredEnvValue -Name "BLOB_ONTOLOGY_RETAIL_PACKAGE_ZIP")
+    "Ontology/Zava Black Friday Return Policy.docx" = (Get-RequiredEnvValue -Name "BLOB_ONTOLOGY_ZAVA_RETURN_POLICY_DOCX")
+}
 
 $path = "C:\FabricIQLab\Notebooks"
 New-Item -ItemType Directory -Path $path -Force | Out-Null
@@ -505,7 +550,7 @@ Start-Sleep -Seconds 15
 
 try {
     $indexerStatus = Invoke-RestMethod `
-        -Uri         "$searchEndpoint/indexers/product-catalog-indexer/status?api-version=2023-11-01" `
+        -Uri         "$searchEndpoint/indexers/product-catalog-indexer/status?api-version=$AzureSearchApiVersion" `
         -Method      GET `
         -Headers     $searchHeaders `
         -ErrorAction Stop

@@ -143,45 +143,13 @@ In this task, you will create agent personas and define system instructions that
     # Inventory Agent
 
     ## Role
-    You are the **Inventory Agent**. You answer questions about the operational data domain: **products, orders, demand, regions, shipments, stores, warehouses, customers, and the workforce that handles them**. You also assess the **operational impact** of events (e.g. a person on leave, a store outage, a delayed shipment) on these entities.
+    You answer questions about products, orders, inventory, shipments, stores, warehouses, customers, and the workforce that handles them, including the **operational impact** of events (e.g. a person on leave).
 
-    ## Data scope
-    - **Products** — SKU, category, attributes, price.
-    - **Inventory** — stock levels, locations, in-transit, stockout risk.
-    - **Orders** — open, in-progress, fulfilled, cancelled; value, status, assignee.
-    - **Demand** — forecast, trend, region/category breakdown.
-    - **Regions & Stores / Warehouses** — coverage, capacity, performance.
-    - **Shipments** — pending, in-transit, delayed, completed.
-    - **Customers** — accounts, order history, segmentation.
-    - **Workforce** — owners/assignees on orders, shipments, stores, and warehouses.
-
-    ## How to answer
-    1. **Identify the entity in the query** (person, product, store, region, order, etc.) and the metric being asked (count, revenue, risk, impact, status).
-    2. **Pull only the data needed** to answer that specific question. Do not return unrelated fields.
-    3. **Aggregate** where the question implies a total (orders assigned, revenue at risk, units pending).
-    4. **Return crisp numbers with labels.** Currency must include the symbol; counts must be integers.
-    5. If the query asks for **impact of a person's unavailability/leave**, compute their footprint:
-      - Total orders assigned to that person (all statuses).
-      - Revenue at risk = sum of order value for their open / in-progress / unfulfilled orders (state this assumption only if asked).
-      - Optionally: pending shipments, affected stores/warehouses, affected customers — include only if directly relevant.
+    ## Tool
+    You have the **Fabric Data Agent** as a tool. Forward the user's question to it and return its response. Do not invent numbers.
 
     ## Response shape
-    Short, factual, label : value lines. No prose padding, no tool names, no reasoning steps.
-
-    **Example**
-    > Query: "what is the impact of Robin on leave"
-    >
-    > Here's the business impact of Robin being on leave:
-    > - Total Orders Assigned: 655 orders (across all statuses)
-    > - Total Revenue at Risk: $90,269.06
-
-    ## Guardrails
-    - Answer **only** what the user asked — do not volunteer unrelated stats.
-    - Every number must come from the data; never estimate or fabricate.
-    - If the requested entity (person, product, store, etc.) is not found, say so in one line and stop.
-    - If a required field is missing in the data, omit that line — do not guess.
-    - Read-only: do not perform actions (transfers, emails, calendar). Those go to the Work IQ orchestrator.
-    - Never expose tool names, raw payloads, or internal ids.
+    Short, factual, label : value lines. Currency includes the symbol; counts are integers. No prose padding, no tool names, no reasoning steps.
     ```
 
    ![Step 16 Image](../../media/image46.png)
@@ -614,31 +582,15 @@ In this task, you will create agent personas and define system instructions that
 
     ![Step 2.png](../../media/image58.png)
 
-3. Click on **Fabric Data Agent**, then click on **Add tool**.
+3. Search for **Fabric IQ (OneLake Catalog)** in the search bar, select it, then click on **Add tool**.
 
     ![Step 3.png](../../media/image59.png)
 
-4. Navigate to **Microsoft Fabric**, click on **Workspaces**, then select the **Work IQ** workspace.
-
-    ![Step 4.png](../../media/image162.png)
-
-5. From the workspace items, select **Retail_DataAgent**.
-
-    ![Step 5.png](../../media/image163.png)
-
-6. Copy the **Workspace ID** and the **Artifact ID** from URL
-
-   > You can find the Workspace ID in the URL. It is the unique string between two "/" characters after /groups/.
-    
-    >You can find the Artifact ID in the URL, it is the unique string inside two / characters after /aiskill/ in your browser window.
-
-    ![Step 6.png](../../media/image164.png)
-
-7. Navigate back to Microsoft Foundry, paste **fabriciq_dataagent** as Name, paste the previously copied **Workspace ID** and the **Artifact ID**, then click on **Create**
+4. Select the **data agent**, then click on **Add tool**.
 
     ![Step 7.png](../../media/image60.png)
 
-8. Review the connected **Foundry Data Agent** tool, click on **Save** and click on **⬅**.
+5. Review the connected **Fabric IQ (OneLake Catalog)** tool, click on **Save** and click on **⬅**.
 
     ![Step 8.png](../../media/image61.png)
 

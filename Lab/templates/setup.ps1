@@ -3,9 +3,51 @@ param(
     [string]$RGLocation    = "eastus"
 )
 
-# ── Source storage blob URLs — set the public or SAS-enabled source blob URLs here ─────
-$SourceReturnPolicyUrl   = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Ontology/Zava Black Friday Return Policy.docx"
-$SourceProductCatalogUrl = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Cosmos DB/product-catalog.csv"
+function Load-DotEnv {
+    param([Parameter(Mandatory = $true)][string]$Path)
+
+    if (-not (Test-Path -LiteralPath $Path)) {
+        throw ".env file not found at '$Path'. Copy '.env.example' to '.env' and set all blob URL values."
+    }
+
+    Get-Content -LiteralPath $Path | ForEach-Object {
+        $line = $_.Trim()
+        if ([string]::IsNullOrWhiteSpace($line) -or $line.StartsWith("#")) {
+            return
+        }
+
+        $delimiterIndex = $line.IndexOf("=")
+        if ($delimiterIndex -lt 1) {
+            return
+        }
+
+        $key = $line.Substring(0, $delimiterIndex).Trim()
+        $value = $line.Substring($delimiterIndex + 1).Trim()
+
+        if (($value.StartsWith('"') -and $value.EndsWith('"')) -or ($value.StartsWith("'") -and $value.EndsWith("'"))) {
+            $value = $value.Substring(1, $value.Length - 2)
+        }
+
+        Set-Item -Path "Env:$key" -Value $value
+    }
+}
+
+function Get-RequiredEnvValue {
+    param([Parameter(Mandatory = $true)][string]$Name)
+
+    $value = [Environment]::GetEnvironmentVariable($Name)
+    if ([string]::IsNullOrWhiteSpace($value)) {
+        throw "Missing required .env value: $Name"
+    }
+
+    return $value
+}
+
+$envPath = Join-Path $PSScriptRoot ".env"
+Load-DotEnv -Path $envPath
+
+$SourceReturnPolicyUrl = Get-RequiredEnvValue -Name "BLOB_SOURCE_RETURN_POLICY_URL"
+$SourceProductCatalogUrl = Get-RequiredEnvValue -Name "BLOB_SOURCE_PRODUCT_CATALOG_URL"
 
 $ARM_TEMPLATE = "./main_template.json"
 
@@ -460,12 +502,12 @@ Write-Host ""
 Write-Host "[6/7] Pushing notebooks and ontology to VM..." -ForegroundColor Cyan
 
 $UrlMap = @{
-    "Notebook/Create Ontology from Package.ipynb" = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Notebook/Create Ontology from Package.ipynb"
-    "Notebook/Generate Ontology Data.ipynb"      = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Notebook/Generate Ontology Data.ipynb"
-    "Ontology/fabriciq_ontology_accelerator-0.1.0-py3-none-any.whl" = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Ontology/fabriciq_ontology_accelerator-0.1.0-py3-none-any.whl"
-    "Ontology/retail_ontology_package.iq.zip" = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Ontology/retail_ontology_package.iq.zip"
-    "Ontology/Zava Black Friday Return Policy.docx"= "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Ontology/Zava Black Friday Return Policy.docx"
-    }
+    "Notebook/Create Ontology from Package.ipynb" = (Get-RequiredEnvValue -Name "BLOB_NOTEBOOK_CREATE_ONTOLOGY_FROM_PACKAGE")
+    "Notebook/Generate Ontology Data.ipynb" = (Get-RequiredEnvValue -Name "BLOB_NOTEBOOK_GENERATE_ONTOLOGY_DATA")
+    "Ontology/fabriciq_ontology_accelerator-0.1.0-py3-none-any.whl" = (Get-RequiredEnvValue -Name "BLOB_ONTOLOGY_ACCELERATOR_WHL")
+    "Ontology/retail_ontology_package.iq.zip" = (Get-RequiredEnvValue -Name "BLOB_ONTOLOGY_RETAIL_PACKAGE_ZIP")
+    "Ontology/Zava Black Friday Return Policy.docx" = (Get-RequiredEnvValue -Name "BLOB_ONTOLOGY_ZAVA_RETURN_POLICY_DOCX")
+}
 
 $path = "C:\FabricIQLab\Notebooks"
 New-Item -ItemType Directory -Path $path -Force | Out-Null

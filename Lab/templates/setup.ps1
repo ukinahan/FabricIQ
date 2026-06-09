@@ -3,10 +3,57 @@ param(
     [string]$RGLocation    = "eastus"
 )
 
-# ── Source storage — fixed, read-only, never changes ─────────────────────────
-$SOURCE_ACCOUNT   = "sttechexpcommondata01"
-$SOURCE_CONTAINER = "fabriciqlab"
-$SOURCE_CONNSTR   = "DefaultEndpointsProtocol=https;AccountName=sttechexpcommondata01;AccountKey=vgAsavvgMomUpnpDs7PwJIitqQZriVmCbxSofHom5hg8q9R62kqVlkq8hyLFbUXY3884WK+THwNW+AStihstZA==;EndpointSuffix=core.windows.net"
+function Load-DotEnv {
+    param([Parameter(Mandatory = $true)][string]$Path)
+
+    if (-not (Test-Path -LiteralPath $Path)) {
+        throw ".env file not found at '$Path'. Copy '.env.example' to '.env' and set blob URL values."
+    }
+
+    Get-Content -LiteralPath $Path | ForEach-Object {
+        $line = $_.Trim()
+        if ([string]::IsNullOrWhiteSpace($line) -or $line.StartsWith("#")) {
+            return
+        }
+
+        $delimiterIndex = $line.IndexOf("=")
+        if ($delimiterIndex -lt 1) {
+            return
+        }
+
+        $key = $line.Substring(0, $delimiterIndex).Trim()
+        $value = $line.Substring($delimiterIndex + 1).Trim()
+
+        if (($value.StartsWith('"') -and $value.EndsWith('"')) -or ($value.StartsWith("'") -and $value.EndsWith("'"))) {
+            $value = $value.Substring(1, $value.Length - 2)
+        }
+
+        Set-Item -Path "Env:$key" -Value $value
+    }
+}
+
+function Get-RequiredEnvValue {
+    param([Parameter(Mandatory = $true)][string]$Name)
+
+    $value = [Environment]::GetEnvironmentVariable($Name)
+    if ([string]::IsNullOrWhiteSpace($value)) {
+        throw "Missing required .env value: $Name"
+    }
+    return $value
+}
+
+function Get-SourceBlobUrl {
+    param([Parameter(Mandatory = $true)][string]$RelativePath)
+
+    $normalizedPath = $RelativePath.TrimStart("/")
+    $encodedPath = $normalizedPath -replace " ", "%20"
+    return "$script:SourceBlobBaseUrl/$encodedPath"
+}
+
+$envPath = Join-Path $PSScriptRoot ".env"
+Load-DotEnv -Path $envPath
+
+$script:SourceBlobBaseUrl = (Get-RequiredEnvValue -Name "SOURCE_BLOB_BASE_URL").TrimEnd("/")
 
 $ARM_TEMPLATE = "./main_template.json"
 
@@ -193,10 +240,9 @@ foreach ($file in $CSV_FILES) {
     # Step A: Download from source storage to temp file
     $tmpFile = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), $blobName)
 
+    $sourceBlobUrl = Get-SourceBlobUrl -RelativePath $file
     az storage blob download `
-        --connection-string $SOURCE_CONNSTR `
-        --container-name    $SOURCE_CONTAINER `
-        --name              $file `
+        --blob-url          $sourceBlobUrl `
         --file              $tmpFile `
         --output none 2>&1 | Out-Null
 
@@ -237,9 +283,7 @@ Write-Host "[4/8] Uploading return policy document..." -ForegroundColor Cyan
 $tempReturn = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), "returnpolicy.docx")
 
 az storage blob download `
-    --connection-string $SOURCE_CONNSTR `
-    --container-name    $SOURCE_CONTAINER `
-    --name              "Retunpolicy/Zava Black Friday Return Policy.docx" `
+    --blob-url          (Get-SourceBlobUrl -RelativePath (Get-RequiredEnvValue -Name "BLOB_RETURN_POLICY_RELATIVE_PATH")) `
     --file              $tempReturn `
     --output none 2>&1 | Out-Null
 
@@ -294,9 +338,7 @@ function Get-CosmosAuthHeader {
 $tempCsv = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), "product-catalog.csv")
 
 az storage blob download `
-    --connection-string $SOURCE_CONNSTR `
-    --container-name    $SOURCE_CONTAINER `
-    --name              "Cosmos DB/product-catalog.csv" `
+    --blob-url          (Get-SourceBlobUrl -RelativePath (Get-RequiredEnvValue -Name "BLOB_PRODUCT_CATALOG_RELATIVE_PATH")) `
     --file              $tempCsv `
     --output none 2>&1 | Out-Null
 
@@ -533,8 +575,8 @@ Write-Host "[7/8] Pushing notebooks to VM..." -ForegroundColor Cyan
 
 $VM_TARGET_PATH = "C:\FabricIQLab\Notebooks"
 $NOTEBOOKS = @(
-    "Notebook/Generate Realtime Inventory (1).ipynb",
-    "Notebook/Auto Create Tables from Files.ipynb"
+    (Get-RequiredEnvValue -Name "BLOB_NOTEBOOK_GENERATE_REALTIME_INVENTORY_RELATIVE_PATH"),
+    (Get-RequiredEnvValue -Name "BLOB_NOTEBOOK_AUTO_CREATE_TABLES_RELATIVE_PATH")
 )
 
 # Null-safe VM lookup: az vm list outputs nothing when no VMs exist.
@@ -570,9 +612,7 @@ if ($vmName -and $vmName -ne "") {
         $tempNB = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), $notebookName)
 
         az storage blob download `
-            --connection-string $SOURCE_CONNSTR `
-            --container-name    $SOURCE_CONTAINER `
-            --name              $notebook `
+            --blob-url          (Get-SourceBlobUrl -RelativePath $notebook) `
             --file              $tempNB `
             --output none 2>&1 | Out-Null
 

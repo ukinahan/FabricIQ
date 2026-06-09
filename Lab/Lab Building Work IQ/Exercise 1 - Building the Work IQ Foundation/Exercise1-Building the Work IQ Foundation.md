@@ -253,7 +253,7 @@ In this task, a **Data Agent** will be created in Fabric workspace and linked wi
 
      ```
     **Purpose**
-    This data agent is designed to answer analytical and operational retail business questions using governed retail Lakehouse data from Microsoft Fabric and Azure Databricks.
+    This data agent is designed to answer analytical and operational retail business questions using governed retail Lakehouse data from Microsoft Fabric.
     The agent uses curated retail tables to provide insights across:
     - sales
     - orders

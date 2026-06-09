@@ -10,6 +10,90 @@ if (Get-Variable -Name PSNativeCommandUseErrorActionPreference -ErrorAction Sile
     $PSNativeCommandUseErrorActionPreference = $false
 }
 
+function Load-DotEnv {
+    param([Parameter(Mandatory = $true)][string]$Path)
+
+    if (-not (Test-Path -LiteralPath $Path)) {
+        throw ".env file not found at '$Path'. Copy '.env.example' to '.env' and set values."
+    }
+
+    Get-Content -LiteralPath $Path | ForEach-Object {
+        $line = $_.Trim()
+        if ([string]::IsNullOrWhiteSpace($line) -or $line.StartsWith("#")) {
+            return
+        }
+
+        $delimiterIndex = $line.IndexOf("=")
+        if ($delimiterIndex -lt 1) {
+            return
+        }
+
+        $key = $line.Substring(0, $delimiterIndex).Trim()
+        $value = $line.Substring($delimiterIndex + 1).Trim()
+
+        if (($value.StartsWith('"') -and $value.EndsWith('"')) -or ($value.StartsWith("'") -and $value.EndsWith("'"))) {
+            $value = $value.Substring(1, $value.Length - 2)
+        }
+
+        Set-Item -Path "Env:$key" -Value $value
+    }
+}
+
+function Get-RequiredEnvValue {
+    param([Parameter(Mandatory = $true)][string]$Name)
+
+    $value = [Environment]::GetEnvironmentVariable($Name)
+    if ([string]::IsNullOrWhiteSpace($value)) {
+        throw "Missing required .env value: $Name"
+    }
+    return $value
+}
+
+function Get-OptionalEnvValue {
+    param([Parameter(Mandatory = $true)][string]$Name)
+
+    $value = [Environment]::GetEnvironmentVariable($Name)
+    if ([string]::IsNullOrWhiteSpace($value)) {
+        return $null
+    }
+    return $value.Trim()
+}
+
+function Get-OptionalEnvArray {
+    param([Parameter(Mandatory = $true)][string]$Name)
+
+    $value = Get-OptionalEnvValue -Name $Name
+    if ([string]::IsNullOrWhiteSpace($value)) {
+        return @()
+    }
+
+    return @(
+        $value -split '[,;]' |
+        ForEach-Object { $_.Trim() } |
+        Where-Object { -not [string]::IsNullOrWhiteSpace($_) }
+    )
+}
+
+function Get-SetupConfiguration {
+    return @{
+        DefaultLocation = Get-OptionalEnvValue -Name "DEFAULT_LOCATION"
+        DefaultSku = Get-OptionalEnvValue -Name "DEFAULT_SKU"
+        CapacityLocation = Get-OptionalEnvValue -Name "FABRIC_CAPACITY_LOCATION"
+        CapacitySku = Get-OptionalEnvValue -Name "FABRIC_CAPACITY_SKU"
+        CapacityNamePrefix = Get-OptionalEnvValue -Name "FABRIC_CAPACITY_NAME_PREFIX"
+        CapacityAdministrators = Get-OptionalEnvArray -Name "FABRIC_CAPACITY_ADMINISTRATORS"
+        NotebookOutputPath = Get-OptionalEnvValue -Name "NOTEBOOK_OUTPUT_PATH"
+        OntologyOutputPath = Get-OptionalEnvValue -Name "ONTOLOGY_OUTPUT_PATH"
+        UrlMap = @{
+            "Notebook/Create Ontology from Package.ipynb" = Get-RequiredEnvValue -Name "BLOB_NOTEBOOK_CREATE_ONTOLOGY_FROM_PACKAGE"
+            "Notebook/Generate Ontology Data.ipynb" = Get-RequiredEnvValue -Name "BLOB_NOTEBOOK_GENERATE_ONTOLOGY_DATA"
+            "Ontology/fabriciq_ontology_accelerator-0.1.0-py3-none-any.whl" = Get-RequiredEnvValue -Name "BLOB_ONTOLOGY_ACCELERATOR_WHL"
+            "Ontology/retail_ontology_package.iq.zip" = Get-RequiredEnvValue -Name "BLOB_ONTOLOGY_RETAIL_PACKAGE_ZIP"
+            "Ontology/Zava Black Friday Return Policy.docx" = Get-RequiredEnvValue -Name "BLOB_ONTOLOGY_ZAVA_RETURN_POLICY_DOCX"
+        }
+    }
+}
+
 function New-AccessErrorMessage {
     param(
         [string] $Action,
@@ -192,7 +276,8 @@ function Deploy-FabricCapacity {
         [string] $ResourceGroupName,
         [string] $ResourceGroupLocation,
         [string] $DefaultSkuName,
-        [array] $AllCapacities
+        [array] $AllCapacities,
+        [hashtable] $Config
     )
 
     $capacitiesInSelectedRg = Get-FabricCapacities -ResourceGroupName $ResourceGroupName
@@ -231,13 +316,13 @@ function Deploy-FabricCapacity {
 
     Write-Host "Creating a new Fabric capacity in '$ResourceGroupName'..." -ForegroundColor Yellow
 
-    $sku = $DefaultSkuName
+    $sku = if ($Config.CapacitySku) { $Config.CapacitySku } else { $DefaultSkuName }
     Write-Host "Using default SKU: $sku" -ForegroundColor Green
 
-    $capacityLocation = "eastus2"
+    $capacityLocation = if ($Config.CapacityLocation) { $Config.CapacityLocation } else { "eastus2" }
     Write-Host "Using default capacity location: $capacityLocation" -ForegroundColor Green
 
-    $prefixSource = ($ResourceGroupName -replace '^rg-', '')
+    $prefixSource = if ($Config.CapacityNamePrefix) { $Config.CapacityNamePrefix } else { ($ResourceGroupName -replace '^rg-', '') }
     $capacityName = New-FabricCapacityName -Prefix $prefixSource
     Write-Host "Generated unique Fabric capacity name: $capacityName" -ForegroundColor Green
 
@@ -245,6 +330,7 @@ function Deploy-FabricCapacity {
     if ([string]::IsNullOrWhiteSpace($upn)) {
         throw "Could not determine signed-in user UPN for Fabric capacity administration members."
     }
+    $adminMembers = if ($Config.CapacityAdministrators.Count -gt 0) { $Config.CapacityAdministrators } else { @($upn) }
 
     $templateFile = Join-Path $PSScriptRoot "fabric-capacity.bicep"
     if (-not (Test-Path $templateFile)) {
@@ -263,7 +349,7 @@ function Deploy-FabricCapacity {
                 capacityName = @{ value = $capacityName }
                 capacityLocation = @{ value = $capacityLocation }
                 skuName = @{ value = $sku }
-                administrators = @{ value = @($upn) }
+                administrators = @{ value = $adminMembers }
             }
         }
         $paramsObject | ConvertTo-Json -Depth 10 | Set-Content -Path $paramsFile -Encoding UTF8
@@ -317,16 +403,13 @@ function Deploy-FabricCapacity {
 }
 
 function Download-LabAssets {
-    $UrlMap = @{
-        "Notebook/Create Ontology from Package.ipynb" = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Notebook/Create Ontology from Package.ipynb"
-        "Notebook/Generate Ontology Data.ipynb"      = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Notebook/Generate Ontology Data.ipynb"
-        "Ontology/fabriciq_ontology_accelerator-0.1.0-py3-none-any.whl" = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Ontology/fabriciq_ontology_accelerator-0.1.0-py3-none-any.whl"
-        "Ontology/retail_ontology_package.iq.zip" = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Ontology/retail_ontology_package.iq.zip"
-        "Ontology/Zava Black Friday Return Policy.docx"= "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Ontology/Zava Black Friday Return Policy.docx"
-    }
+    param([hashtable]$Config)
 
-    $path = "C:\FabricIQLab\Notebooks"
-    New-Item -ItemType Directory -Path $path -Force | Out-Null
+    $urlMap = $Config.UrlMap
+    $notebookPath = if ($Config.NotebookOutputPath) { $Config.NotebookOutputPath } else { "C:\FabricIQLab\Notebooks" }
+    $ontologyPath = if ($Config.OntologyOutputPath) { $Config.OntologyOutputPath } else { "C:\FabricIQLab\Ontology" }
+
+    New-Item -ItemType Directory -Path $notebookPath -Force | Out-Null
 
     function Download-PublicBlobFile {
         param(
@@ -350,23 +433,29 @@ function Download-LabAssets {
         }
     }
 
-    $UrlMap.Keys | Where-Object { $_ -like "Notebook/*" } | ForEach-Object {
+    $urlMap.Keys | Where-Object { $_ -like "Notebook/*" } | ForEach-Object {
         $name = Split-Path $_ -Leaf
-        $blobUrl = $UrlMap[$_]
+        $blobUrl = $urlMap[$_]
         $blobUrl = $blobUrl -replace ' ', '%20'
-        Download-PublicBlobFile -Uri $blobUrl -OutFile (Join-Path $path $name) -Label $name
+        Download-PublicBlobFile -Uri $blobUrl -OutFile (Join-Path $notebookPath $name) -Label $name
     }
 
-    $path = "C:\FabricIQLab\Ontology"
-    New-Item -ItemType Directory -Path $path -Force | Out-Null
+    New-Item -ItemType Directory -Path $ontologyPath -Force | Out-Null
 
-    $UrlMap.Keys | Where-Object { $_ -like "Ontology/*" } | ForEach-Object {
+    $urlMap.Keys | Where-Object { $_ -like "Ontology/*" } | ForEach-Object {
         $name = Split-Path $_ -Leaf
-        $blobUrl = $UrlMap[$_]
+        $blobUrl = $urlMap[$_]
         $blobUrl = $blobUrl -replace ' ', '%20'
-        Download-PublicBlobFile -Uri $blobUrl -OutFile (Join-Path $path $name) -Label $name
+        Download-PublicBlobFile -Uri $blobUrl -OutFile (Join-Path $ontologyPath $name) -Label $name
     }
 }
+
+$envPath = Join-Path $PSScriptRoot ".env"
+Load-DotEnv -Path $envPath
+$config = Get-SetupConfiguration
+
+$effectiveDefaultLocation = if ($config.DefaultLocation) { $config.DefaultLocation } else { $DefaultLocation }
+$effectiveDefaultSku = if ($config.DefaultSku) { $config.DefaultSku } else { $DefaultSku }
 
 Test-AzCli
 Test-SubscriptionAccess
@@ -375,8 +464,8 @@ $allResourceGroups = Get-ResourceGroups
 $allCapacities = Get-AllFabricCapacities
 
 Write-Host "Preparing Azure resource group + Fabric capacity..." -ForegroundColor Cyan
-$selectedRg = Select-OrCreateResourceGroup -ExistingGroups $allResourceGroups -FallbackLocation $DefaultLocation
-$selectedCapacity = Deploy-FabricCapacity -ResourceGroupName $selectedRg.Name -ResourceGroupLocation $selectedRg.Location -DefaultSkuName $DefaultSku -AllCapacities $allCapacities
+$selectedRg = Select-OrCreateResourceGroup -ExistingGroups $allResourceGroups -FallbackLocation $effectiveDefaultLocation
+$selectedCapacity = Deploy-FabricCapacity -ResourceGroupName $selectedRg.Name -ResourceGroupLocation $selectedRg.Location -DefaultSkuName $effectiveDefaultSku -AllCapacities $allCapacities -Config $config
 
 if ($selectedCapacity.resourceGroup -and ($selectedCapacity.resourceGroup -ne $selectedRg.Name)) {
     $matchedRg = az group show --name $selectedCapacity.resourceGroup --query "{name:name,location:location}" -o json | ConvertFrom-Json
@@ -389,5 +478,5 @@ Write-Host "`nUsing Resource Group : $($selectedRg.Name) ($($selectedRg.Location
 Write-Host "Using Fabric Capacity: $($selectedCapacity.name)" -ForegroundColor Green
 
 Write-Host "`nDownloading lab assets..." -ForegroundColor Cyan
-Download-LabAssets
+Download-LabAssets -Config $config
 Write-Host "Setup complete." -ForegroundColor Green

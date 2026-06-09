@@ -115,7 +115,19 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 This only affects the current PowerShell session.
 ---
 
-## Step 6 — Run the Script
+## Step 6 — Configure `.env`
+
+Create a local `.env` file from the example in the same folder (`Lab/templates`):
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Open `.env` and set the required blob URLs and any optional sensitive values (for example admin UPNs or custom output paths).
+
+---
+
+## Step 7 — Run the Script
 
 Run:
 
@@ -278,6 +290,18 @@ This creates persistent storage for Cloud Shell files.
   ```
   >
   > *![alt text](image-19.png)*
+
+  ---
+
+  ## Step 6 — Configure `.env`
+
+  Create a local `.env` file in `Lab/templates`:
+
+  ```powershell
+  cp .env.example .env
+  ```
+
+  Update `.env` with required blob URLs and optional deployment values.
 
   ---
 

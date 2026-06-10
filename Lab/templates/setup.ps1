@@ -3,11 +3,70 @@ param(
     [string]$RGLocation    = "eastus"
 )
 
-# ── Source storage blob URLs — set the public or SAS-enabled source blob URLs here ─────
-$SourceReturnPolicyUrl   = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Ontology/Zava Black Friday Return Policy.docx"
-$SourceProductCatalogUrl = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Cosmos DB/product-catalog.csv"
+function Get-TemplateEnvMap {
+    param([Parameter(Mandatory = $true)] [string]$Path)
 
-$ARM_TEMPLATE = "./main_template.json"
+    if (-not (Test-Path -LiteralPath $Path)) {
+        throw "Missing required env file at '$Path'."
+    }
+
+    $values = @{}
+    foreach ($line in Get-Content -LiteralPath $Path) {
+        $trimmed = $line.Trim()
+        if ([string]::IsNullOrWhiteSpace($trimmed) -or $trimmed.StartsWith("#")) {
+            continue
+        }
+
+        $separatorIndex = $trimmed.IndexOf("=")
+        if ($separatorIndex -le 0) {
+            continue
+        }
+
+        $key = $trimmed.Substring(0, $separatorIndex).Trim()
+        $value = $trimmed.Substring($separatorIndex + 1).Trim()
+
+        if (($value.StartsWith('"') -and $value.EndsWith('"')) -or ($value.StartsWith("'") -and $value.EndsWith("'"))) {
+            $value = $value.Substring(1, $value.Length - 2)
+        }
+
+        $values[$key] = $value
+    }
+
+    return $values
+}
+
+function Get-TemplateEnvValue {
+    param([Parameter(Mandatory = $true)] [string]$Name)
+
+    if (-not $script:TemplateEnv.ContainsKey($Name) -or [string]::IsNullOrWhiteSpace([string]$script:TemplateEnv[$Name])) {
+        throw "Missing required value '$Name' in templates/.env."
+    }
+
+    return [string]$script:TemplateEnv[$Name]
+}
+
+$scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+$templateEnvPath = Join-Path $scriptDir ".env"
+$script:TemplateEnv = Get-TemplateEnvMap -Path $templateEnvPath
+
+# Source storage blob URLs loaded from templates/.env
+$SourceReturnPolicyUrl   = Get-TemplateEnvValue -Name "BLOB_SOURCE_RETURN_POLICY_URL"
+$SourceProductCatalogUrl = Get-TemplateEnvValue -Name "BLOB_SOURCE_PRODUCT_CATALOG_URL"
+$ARM_TEMPLATE = Get-TemplateEnvValue -Name "ARM_TEMPLATE_PATH"
+$TEMP_RETURN_POLICY_FILENAME = Get-TemplateEnvValue -Name "TEMP_RETURN_POLICY_FILENAME"
+$TEMP_PRODUCT_CATALOG_FILENAME = Get-TemplateEnvValue -Name "TEMP_PRODUCT_CATALOG_FILENAME"
+$RETURN_POLICY_CONTAINER_NAME = Get-TemplateEnvValue -Name "RETURN_POLICY_CONTAINER_NAME"
+$RETURN_POLICY_BLOB_NAME = Get-TemplateEnvValue -Name "RETURN_POLICY_BLOB_NAME"
+$COSMOS_REST_API_VERSION = Get-TemplateEnvValue -Name "COSMOS_REST_API_VERSION"
+$SEARCH_API_VERSION = Get-TemplateEnvValue -Name "SEARCH_API_VERSION"
+$SEARCH_INDEX_NAME = Get-TemplateEnvValue -Name "SEARCH_INDEX_NAME"
+$SEARCH_DATASOURCE_NAME = Get-TemplateEnvValue -Name "SEARCH_DATASOURCE_NAME"
+$SEARCH_INDEXER_NAME = Get-TemplateEnvValue -Name "SEARCH_INDEXER_NAME"
+$SEARCH_INDEXER_INTERVAL = Get-TemplateEnvValue -Name "SEARCH_INDEXER_INTERVAL"
+$INDEXER_STATUS_WAIT_SECONDS = [int](Get-TemplateEnvValue -Name "INDEXER_STATUS_WAIT_SECONDS")
+$NOTEBOOKS_TARGET_PATH = Get-TemplateEnvValue -Name "NOTEBOOKS_TARGET_PATH"
+$ONTOLOGY_TARGET_PATH = Get-TemplateEnvValue -Name "ONTOLOGY_TARGET_PATH"
+
 
 Write-Host ""
 Write-Host "============================================================" -ForegroundColor Cyan
@@ -165,7 +224,7 @@ Write-Host "[OK] All connection strings ready" -ForegroundColor Green
 Write-Host ""
 Write-Host "[3/7] Uploading return policy document..." -ForegroundColor Cyan
 
-$tempReturn = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), "returnpolicy.docx")
+$tempReturn = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), "$TEMP_RETURN_POLICY_FILENAME")
 
 az storage blob download `
     --blob-url $SourceReturnPolicyUrl `
@@ -175,8 +234,8 @@ az storage blob download `
 if (Test-Path $tempReturn) {
     az storage blob upload `
         --connection-string $TARGET_STORAGE_CONNSTR `
-        --container-name    "returnpolicy" `
-        --name              "Zava Black Friday Return Policy.docx" `
+        --container-name    $RETURN_POLICY_CONTAINER_NAME `
+        --name              $RETURN_POLICY_BLOB_NAME `
         --file              $tempReturn `
         --overwrite `
         --output none 2>&1 | Out-Null
@@ -220,7 +279,7 @@ function Get-CosmosAuthHeader {
     return [Uri]::EscapeDataString("type=master&ver=1.0&sig=$sig")
 }
 
-$tempCsv = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), "product-catalog.csv")
+$tempCsv = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), "$TEMP_PRODUCT_CATALOG_FILENAME")
 
 az storage blob download `
     --blob-url $SourceProductCatalogUrl `
@@ -267,7 +326,7 @@ if (-not (Test-Path $tempCsv)) {
         $headers = @{
             "Authorization"                = $authHdr
             "x-ms-date"                    = $utcDate
-            "x-ms-version"                 = "2018-12-31"
+            "x-ms-version"                 = $COSMOS_REST_API_VERSION
             "x-ms-documentdb-partitionkey" = "[`"$partitionKeyValue`"]"
             "Content-Type"                 = "application/json"
         }
@@ -336,7 +395,7 @@ $searchHeaders  = @{
 Write-Host "  Creating search index..." -NoNewline
 
 $indexBody = @{
-    name   = "product-catalog-index"
+    name   = $SEARCH_INDEX_NAME
     fields = @(
         @{ name = "id";          type = "Edm.String"; key = $true;  searchable = $false; filterable = $true;  sortable = $true  }
         @{ name = "ProductId";   type = "Edm.String"; key = $false; searchable = $true;  filterable = $true;  sortable = $true  }
@@ -377,7 +436,7 @@ $indexBody = @{
 
 try {
     $null = Invoke-RestMethod `
-        -Uri     "$searchEndpoint/indexes?api-version=2023-11-01" `
+        -Uri     "$searchEndpoint/indexes?api-version=$SEARCH_API_VERSION" `
         -Method  POST `
         -Headers $searchHeaders `
         -Body    $indexBody `
@@ -395,7 +454,7 @@ try {
 Write-Host "  Creating search datasource..." -NoNewline
 
 $dataSourceBody = @{
-    name        = "product-catalog-datasource"
+    name        = $SEARCH_DATASOURCE_NAME
     type        = "cosmosdb"
     credentials = @{ connectionString = $COSMOS_CONNSTR }
     container   = @{ name = $COSMOS_CONTAINER; query = $null }
@@ -407,7 +466,7 @@ $dataSourceBody = @{
 
 try {
     $null = Invoke-RestMethod `
-        -Uri     "$searchEndpoint/datasources?api-version=2023-11-01" `
+        -Uri     "$searchEndpoint/datasources?api-version=$SEARCH_API_VERSION" `
         -Method  POST `
         -Headers $searchHeaders `
         -Body    $dataSourceBody `
@@ -425,15 +484,15 @@ try {
 Write-Host "  Creating search indexer..." -NoNewline
 
 $indexerBody = @{
-    name            = "product-catalog-indexer"
-    dataSourceName  = "product-catalog-datasource"
-    targetIndexName = "product-catalog-index"
-    schedule        = @{ interval = "PT24H" }
+    name            = $SEARCH_INDEXER_NAME
+    dataSourceName  = $SEARCH_DATASOURCE_NAME
+    targetIndexName = $SEARCH_INDEX_NAME
+    schedule        = @{ interval = $SEARCH_INDEXER_INTERVAL }
 } | ConvertTo-Json -Depth 10
 
 try {
     $null = Invoke-RestMethod `
-        -Uri     "$searchEndpoint/indexers?api-version=2023-11-01" `
+        -Uri     "$searchEndpoint/indexers?api-version=$SEARCH_API_VERSION" `
         -Method  POST `
         -Headers $searchHeaders `
         -Body    $indexerBody `
@@ -448,9 +507,9 @@ try {
 }
 
 Write-Host "[OK] AI Search fully configured:" -ForegroundColor Green
-Write-Host "     Index:      product-catalog-index (6 fields)"
-Write-Host "     Datasource: product-catalog-datasource"
-Write-Host "     Indexer:    product-catalog-indexer (crawling Cosmos DB)"
+Write-Host "     Index:      $SEARCH_INDEX_NAME (6 fields)"
+Write-Host "     Datasource: $SEARCH_DATASOURCE_NAME"
+Write-Host "     Indexer:    $SEARCH_INDEXER_NAME (crawling Cosmos DB)"
 
 # ============================================================
 # STEP 7: Push notebooks to VM
@@ -459,14 +518,14 @@ Write-Host ""
 Write-Host "[6/7] Pushing notebooks and ontology to VM..." -ForegroundColor Cyan
 
 $UrlMap = @{
-    "Notebook/Create Ontology from Package.ipynb" = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Notebook/Create Ontology from Package.ipynb"
-    "Notebook/Generate Ontology Data.ipynb"      = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Notebook/Generate Ontology Data.ipynb"
-    "Ontology/fabriciq_ontology_accelerator-0.1.0-py3-none-any.whl" = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Ontology/fabriciq_ontology_accelerator-0.1.0-py3-none-any.whl"
-    "Ontology/retail_ontology_package.iq.zip" = "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Ontology/retail_ontology_package.iq.zip"
-    "Ontology/Zava Black Friday Return Policy.docx"= "https://sttechexpcommondata01.blob.core.windows.net/fabriciqlab/Ontology/Zava Black Friday Return Policy.docx"
+    "Notebook/Create Ontology from Package.ipynb" = Get-TemplateEnvValue -Name "BLOB_NOTEBOOK_CREATE_ONTOLOGY_FROM_PACKAGE"
+    "Notebook/Generate Ontology Data.ipynb"      = Get-TemplateEnvValue -Name "BLOB_NOTEBOOK_GENERATE_ONTOLOGY_DATA"
+    "Ontology/fabriciq_ontology_accelerator-0.1.0-py3-none-any.whl" = Get-TemplateEnvValue -Name "BLOB_ONTOLOGY_ACCELERATOR_WHL"
+    "Ontology/retail_ontology_package.iq.zip" = Get-TemplateEnvValue -Name "BLOB_ONTOLOGY_RETAIL_PACKAGE_ZIP"
+    "Ontology/Zava Black Friday Return Policy.docx"= Get-TemplateEnvValue -Name "BLOB_ONTOLOGY_ZAVA_RETURN_POLICY_DOCX"
     }
 
-$path = "C:\FabricIQLab\Notebooks"
+$path = $NOTEBOOKS_TARGET_PATH
 New-Item -ItemType Directory -Path $path -Force | Out-Null
 
 $UrlMap.Keys | Where-Object { $_ -like "Notebook/*" } | ForEach-Object {
@@ -481,7 +540,7 @@ $UrlMap.Keys | Where-Object { $_ -like "Notebook/*" } | ForEach-Object {
     Write-Host "$name downloaded"
 }
 
-$path = "C:\FabricIQLab\Ontology"
+$path = $ONTOLOGY_TARGET_PATH
 New-Item -ItemType Directory -Path $path -Force | Out-Null
 
 $UrlMap.Keys | Where-Object { $_ -like "Ontology/*" } | ForEach-Object {
@@ -501,11 +560,11 @@ $UrlMap.Keys | Where-Object { $_ -like "Ontology/*" } | ForEach-Object {
 Write-Host ""
 Write-Host "[7/7] Verifying indexer status..." -ForegroundColor Cyan
 
-Start-Sleep -Seconds 15
+Start-Sleep -Seconds $INDEXER_STATUS_WAIT_SECONDS
 
 try {
     $indexerStatus = Invoke-RestMethod `
-        -Uri         "$searchEndpoint/indexers/product-catalog-indexer/status?api-version=2023-11-01" `
+        -Uri         "$searchEndpoint/indexers/$SEARCH_INDEXER_NAME/status?api-version=$SEARCH_API_VERSION" `
         -Method      GET `
         -Headers     $searchHeaders `
         -ErrorAction Stop
@@ -518,7 +577,7 @@ try {
             "success"    { Write-Host "[OK] Indexer completed — $docCount documents indexed" -ForegroundColor Green }
             "inProgress" {
                 Write-Host "[OK] Indexer running — $docCount documents indexed so far" -ForegroundColor Yellow
-                Write-Host "     Check later: az search indexer show --service-name $SEARCH_SERVICE --resource-group $RG --name product-catalog-indexer" -ForegroundColor Yellow
+                Write-Host "     Check later: az search indexer show --service-name $SEARCH_SERVICE --resource-group $RG --name $SEARCH_INDEXER_NAME" -ForegroundColor Yellow
             }
             default      { Write-Host "[WARN] Indexer status: $status" -ForegroundColor Yellow }
         }
@@ -538,15 +597,15 @@ Write-Host " Setup Complete!" -ForegroundColor Green
 Write-Host "============================================================" -ForegroundColor Cyan
 Write-Host " Resource Group:  $RG"
 Write-Host " Storage:         $STORAGE_ACCOUNT"
-Write-Host "   returnpolicy     -> Zava Black Friday Return Policy.docx"
+Write-Host "   $RETURN_POLICY_CONTAINER_NAME     -> $RETURN_POLICY_BLOB_NAME"
 Write-Host " Cosmos DB:       $COSMOS_ACCOUNT"
 Write-Host "   Database:        $COSMOS_DB"
 Write-Host "   Container:       $COSMOS_CONTAINER (product catalog loaded)"
 Write-Host " AI Search:       $SEARCH_SERVICE"
-Write-Host "   Index:           product-catalog-index"
-Write-Host "   Datasource:      product-catalog-datasource"
-Write-Host "   Indexer:         product-catalog-indexer (crawling)"
+Write-Host "   Index:           $SEARCH_INDEX_NAME"
+Write-Host "   Datasource:      $SEARCH_DATASOURCE_NAME"
+Write-Host "   Indexer:         $SEARCH_INDEXER_NAME (crawling)"
 Write-Host " AI Foundry:      $AI_FOUNDRY"
-Write-Host " Notebooks:       C:\FabricIQLab\Notebooks"
-Write-Host " Ontology:        C:\FabricIQLab\Ontology"
+Write-Host " Notebooks:       $NOTEBOOKS_TARGET_PATH"
+Write-Host " Ontology:        $ONTOLOGY_TARGET_PATH"
 Write-Host "============================================================" -ForegroundColor Cyan

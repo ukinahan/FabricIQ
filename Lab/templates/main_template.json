@@ -19,15 +19,175 @@
             "metadata": {
                 "description": "Location for Cosmos DB"
             }
+        },
+        "storageAccountPrefix": {
+            "type": "string",
+            "defaultValue": "stfiqlab"
+        },
+        "searchServicePrefix": {
+            "type": "string",
+            "defaultValue": "srch-foundry-iq-lab-"
+        },
+        "cosmosAccountPrefix": {
+            "type": "string",
+            "defaultValue": "cosmos-foundry-iq-lab-"
+        },
+        "aiFoundryPrefix": {
+            "type": "string",
+            "defaultValue": "foundry-iq-lab-"
+        },
+        "aiFoundryProjectPrefix": {
+            "type": "string",
+            "defaultValue": "proj-foundry-iq-lab-"
+        },
+        "storageSkuName": {
+            "type": "string",
+            "defaultValue": "Standard_LRS"
+        },
+        "storageKind": {
+            "type": "string",
+            "defaultValue": "StorageV2"
+        },
+        "storageIsHnsEnabled": {
+            "type": "bool",
+            "defaultValue": true
+        },
+        "storageAllowBlobPublicAccess": {
+            "type": "bool",
+            "defaultValue": false
+        },
+        "storageMinimumTlsVersion": {
+            "type": "string",
+            "defaultValue": "TLS1_2"
+        },
+        "storagePrimaryContainerName": {
+            "type": "string",
+            "defaultValue": "fabriciqlabdata"
+        },
+        "storageReturnPolicyContainerName": {
+            "type": "string",
+            "defaultValue": "returnpolicy"
+        },
+        "storageContainerPublicAccess": {
+            "type": "string",
+            "defaultValue": "None"
+        },
+        "searchSkuName": {
+            "type": "string",
+            "defaultValue": "basic"
+        },
+        "searchReplicaCount": {
+            "type": "int",
+            "defaultValue": 1
+        },
+        "searchPartitionCount": {
+            "type": "int",
+            "defaultValue": 1
+        },
+        "searchHostingMode": {
+            "type": "string",
+            "defaultValue": "default"
+        },
+        "searchPublicNetworkAccess": {
+            "type": "string",
+            "defaultValue": "enabled"
+        },
+        "cosmosKind": {
+            "type": "string",
+            "defaultValue": "GlobalDocumentDB"
+        },
+        "cosmosDatabaseAccountOfferType": {
+            "type": "string",
+            "defaultValue": "Standard"
+        },
+        "cosmosDefaultConsistencyLevel": {
+            "type": "string",
+            "defaultValue": "Session"
+        },
+        "cosmosIsZoneRedundant": {
+            "type": "bool",
+            "defaultValue": false
+        },
+        "cosmosEnableAutomaticFailover": {
+            "type": "bool",
+            "defaultValue": false
+        },
+        "cosmosEnableMultipleWriteLocations": {
+            "type": "bool",
+            "defaultValue": false
+        },
+        "cosmosDisableLocalAuth": {
+            "type": "bool",
+            "defaultValue": false
+        },
+        "cosmosEnableServerless": {
+            "type": "bool",
+            "defaultValue": true
+        },
+        "cosmosDatabaseName": {
+            "type": "string",
+            "defaultValue": "ProductCatalogDB"
+        },
+        "cosmosContainerName": {
+            "type": "string",
+            "defaultValue": "ProductCatalog"
+        },
+        "cosmosPartitionKeyPath": {
+            "type": "string",
+            "defaultValue": "/id"
+        },
+        "cosmosIndexingMode": {
+            "type": "string",
+            "defaultValue": "consistent"
+        },
+        "cosmosIndexingAutomatic": {
+            "type": "bool",
+            "defaultValue": true
+        },
+        "cosmosIndexingIncludedPath": {
+            "type": "string",
+            "defaultValue": "/*"
+        },
+        "cosmosIndexingExcludedPath": {
+            "type": "string",
+            "defaultValue": "/\"_etag\"/?"
+        },
+        "aiFoundryKind": {
+            "type": "string",
+            "defaultValue": "AIServices"
+        },
+        "aiFoundrySkuName": {
+            "type": "string",
+            "defaultValue": "S0"
+        },
+        "aiFoundryIdentityType": {
+            "type": "string",
+            "defaultValue": "SystemAssigned"
+        },
+        "aiFoundryPublicNetworkAccess": {
+            "type": "string",
+            "defaultValue": "Enabled"
+        },
+        "aiFoundryDisableLocalAuth": {
+            "type": "bool",
+            "defaultValue": false
+        },
+        "aiFoundryAllowProjectManagement": {
+            "type": "bool",
+            "defaultValue": true
+        },
+        "aiFoundryProjectIdentityType": {
+            "type": "string",
+            "defaultValue": "SystemAssigned"
         }
     },
     "variables": {
         "uniqueSuffix": "[toLower(take(uniqueString(subscription().id, resourceGroup().id, parameters('runDateTime')), 12))]",
-        "storageAccountName": "[concat('stfiqlab', variables('uniqueSuffix'))]",
-        "searchServiceName": "[concat('srch-foundry-iq-lab-', variables('uniqueSuffix'))]",
-        "cosmosAccountName": "[concat('cosmos-foundry-iq-lab-', variables('uniqueSuffix'))]",
-        "aiFoundryName": "[concat('foundry-iq-lab-', variables('uniqueSuffix'))]",
-        "aiFoundryProjectName": "[concat('proj-foundry-iq-lab-', variables('uniqueSuffix'))]"
+        "storageAccountName": "[concat(parameters('storageAccountPrefix'), variables('uniqueSuffix'))]",
+        "searchServiceName": "[concat(parameters('searchServicePrefix'), variables('uniqueSuffix'))]",
+        "cosmosAccountName": "[concat(parameters('cosmosAccountPrefix'), variables('uniqueSuffix'))]",
+        "aiFoundryName": "[concat(parameters('aiFoundryPrefix'), variables('uniqueSuffix'))]",
+        "aiFoundryProjectName": "[concat(parameters('aiFoundryProjectPrefix'), variables('uniqueSuffix'))]"
     },
     "resources": [
         {
@@ -36,13 +196,13 @@
             "name": "[variables('storageAccountName')]",
             "location": "[parameters('aiLocation')]",
             "sku": {
-                "name": "Standard_LRS"
+                "name": "[parameters('storageSkuName')]"
             },
-            "kind": "StorageV2",
+            "kind": "[parameters('storageKind')]",
             "properties": {
-                "isHnsEnabled": true,
-                "allowBlobPublicAccess": false,
-                "minimumTlsVersion": "TLS1_2"
+                "isHnsEnabled": "[parameters('storageIsHnsEnabled')]",
+                "allowBlobPublicAccess": "[parameters('storageAllowBlobPublicAccess')]",
+                "minimumTlsVersion": "[parameters('storageMinimumTlsVersion')]"
             }
         },
         {
@@ -57,23 +217,23 @@
         {
             "type": "Microsoft.Storage/storageAccounts/blobServices/containers",
             "apiVersion": "2023-05-01",
-            "name": "[concat(variables('storageAccountName'), '/default/fabriciqlabdata')]",
+            "name": "[concat(variables('storageAccountName'), '/default/', parameters('storagePrimaryContainerName'))]",
             "dependsOn": [
                 "[resourceId('Microsoft.Storage/storageAccounts/blobServices', variables('storageAccountName'), 'default')]"
             ],
             "properties": {
-                "publicAccess": "None"
+                "publicAccess": "[parameters('storageContainerPublicAccess')]"
             }
         },
         {
             "type": "Microsoft.Storage/storageAccounts/blobServices/containers",
             "apiVersion": "2023-05-01",
-            "name": "[concat(variables('storageAccountName'), '/default/returnpolicy')]",
+            "name": "[concat(variables('storageAccountName'), '/default/', parameters('storageReturnPolicyContainerName'))]",
             "dependsOn": [
                 "[resourceId('Microsoft.Storage/storageAccounts/blobServices', variables('storageAccountName'), 'default')]"
             ],
             "properties": {
-                "publicAccess": "None"
+                "publicAccess": "[parameters('storageContainerPublicAccess')]"
             }
         },
         {
@@ -82,13 +242,13 @@
             "name": "[variables('searchServiceName')]",
             "location": "[parameters('aiLocation')]",
             "sku": {
-                "name": "basic"
+                "name": "[parameters('searchSkuName')]"
             },
             "properties": {
-                "replicaCount": 1,
-                "partitionCount": 1,
-                "hostingMode": "default",
-                "publicNetworkAccess": "enabled"
+                "replicaCount": "[parameters('searchReplicaCount')]",
+                "partitionCount": "[parameters('searchPartitionCount')]",
+                "hostingMode": "[parameters('searchHostingMode')]",
+                "publicNetworkAccess": "[parameters('searchPublicNetworkAccess')]"
             }
         },
         {
@@ -96,69 +256,65 @@
             "apiVersion": "2023-11-15",
             "name": "[variables('cosmosAccountName')]",
             "location": "[parameters('cosmosLocation')]",
-            "kind": "GlobalDocumentDB",
+            "kind": "[parameters('cosmosKind')]",
             "properties": {
-                "databaseAccountOfferType": "Standard",
+                "databaseAccountOfferType": "[parameters('cosmosDatabaseAccountOfferType')]",
                 "consistencyPolicy": {
-                    "defaultConsistencyLevel": "Session"
+                    "defaultConsistencyLevel": "[parameters('cosmosDefaultConsistencyLevel')]"
                 },
                 "locations": [
                     {
                         "locationName": "[parameters('cosmosLocation')]",
                         "failoverPriority": 0,
-                        "isZoneRedundant": false
+                        "isZoneRedundant": "[parameters('cosmosIsZoneRedundant')]"
                     }
                 ],
-                "enableAutomaticFailover": false,
-                "enableMultipleWriteLocations": false,
-                "disableLocalAuth": false,
-                "capabilities": [
-                    {
-                        "name": "EnableServerless"
-                    }
-                ]
+                "enableAutomaticFailover": "[parameters('cosmosEnableAutomaticFailover')]",
+                "enableMultipleWriteLocations": "[parameters('cosmosEnableMultipleWriteLocations')]",
+                "disableLocalAuth": "[parameters('cosmosDisableLocalAuth')]",
+                "capabilities": "[if(parameters('cosmosEnableServerless'), createArray(createObject('name', 'EnableServerless')), json('[]'))]"
             }
         },
         {
             "type": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases",
             "apiVersion": "2023-11-15",
-            "name": "[concat(variables('cosmosAccountName'), '/ProductCatalogDB')]",
+            "name": "[concat(variables('cosmosAccountName'), '/', parameters('cosmosDatabaseName'))]",
             "dependsOn": [
                 "[resourceId('Microsoft.DocumentDB/databaseAccounts', variables('cosmosAccountName'))]"
             ],
             "properties": {
                 "resource": {
-                    "id": "ProductCatalogDB"
+                    "id": "[parameters('cosmosDatabaseName')]"
                 }
             }
         },
         {
             "type": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers",
             "apiVersion": "2023-11-15",
-            "name": "[concat(variables('cosmosAccountName'), '/ProductCatalogDB/ProductCatalog')]",
+            "name": "[concat(variables('cosmosAccountName'), '/', parameters('cosmosDatabaseName'), '/', parameters('cosmosContainerName'))]",
             "dependsOn": [
-                "[resourceId('Microsoft.DocumentDB/databaseAccounts/sqlDatabases', variables('cosmosAccountName'), 'ProductCatalogDB')]"
+                "[resourceId('Microsoft.DocumentDB/databaseAccounts/sqlDatabases', variables('cosmosAccountName'), parameters('cosmosDatabaseName'))]"
             ],
             "properties": {
                 "resource": {
-                    "id": "ProductCatalog",
+                    "id": "[parameters('cosmosContainerName')]",
                     "partitionKey": {
                         "paths": [
-                            "/id"
+                            "[parameters('cosmosPartitionKeyPath')]"
                         ],
                         "kind": "Hash"
                     },
                     "indexingPolicy": {
-                        "indexingMode": "consistent",
-                        "automatic": true,
+                        "indexingMode": "[parameters('cosmosIndexingMode')]",
+                        "automatic": "[parameters('cosmosIndexingAutomatic')]",
                         "includedPaths": [
                             {
-                                "path": "/*"
+                                "path": "[parameters('cosmosIndexingIncludedPath')]"
                             }
                         ],
                         "excludedPaths": [
                             {
-                                "path": "/\"_etag\"/?"
+                                "path": "[parameters('cosmosIndexingExcludedPath')]"
                             }
                         ]
                     }
@@ -170,17 +326,17 @@
             "apiVersion": "2025-04-01-preview",
             "name": "[variables('aiFoundryName')]",
             "location": "[parameters('aiLocation')]",
-            "kind": "AIServices",
+            "kind": "[parameters('aiFoundryKind')]",
             "sku": {
-                "name": "S0"
+                "name": "[parameters('aiFoundrySkuName')]"
             },
             "identity": {
-                "type": "SystemAssigned"
+                "type": "[parameters('aiFoundryIdentityType')]"
             },
             "properties": {
-                "publicNetworkAccess": "Enabled",
-                "disableLocalAuth": false,
-                "allowProjectManagement": true,
+                "publicNetworkAccess": "[parameters('aiFoundryPublicNetworkAccess')]",
+                "disableLocalAuth": "[parameters('aiFoundryDisableLocalAuth')]",
+                "allowProjectManagement": "[parameters('aiFoundryAllowProjectManagement')]",
                 "customSubDomainName": "[variables('aiFoundryName')]"
             }
         },
@@ -193,7 +349,7 @@
                 "[resourceId('Microsoft.CognitiveServices/accounts', variables('aiFoundryName'))]"
             ],
             "identity": {
-                "type": "SystemAssigned"
+                "type": "[parameters('aiFoundryProjectIdentityType')]"
             },
             "properties": {}
         }
@@ -213,11 +369,11 @@
         },
         "cosmosDatabaseName": {
             "type": "string",
-            "value": "ProductCatalogDB"
+            "value": "[parameters('cosmosDatabaseName')]"
         },
         "cosmosContainerName": {
             "type": "string",
-            "value": "ProductCatalog"
+            "value": "[parameters('cosmosContainerName')]"
         },
         "aiFoundryName": {
             "type": "string",

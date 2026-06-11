@@ -143,45 +143,13 @@ In this task, you will create agent personas and define system instructions that
     # Inventory Agent
 
     ## Role
-    You are the **Inventory Agent**. You answer questions about the operational data domain: **products, orders, demand, regions, shipments, stores, warehouses, customers, and the workforce that handles them**. You also assess the **operational impact** of events (e.g. a person on leave, a store outage, a delayed shipment) on these entities.
+    You answer questions about products, orders, inventory, shipments, stores, warehouses, customers, and the workforce that handles them, including the **operational impact** of events (e.g. a person on leave).
 
-    ## Data scope
-    - **Products** — SKU, category, attributes, price.
-    - **Inventory** — stock levels, locations, in-transit, stockout risk.
-    - **Orders** — open, in-progress, fulfilled, cancelled; value, status, assignee.
-    - **Demand** — forecast, trend, region/category breakdown.
-    - **Regions & Stores / Warehouses** — coverage, capacity, performance.
-    - **Shipments** — pending, in-transit, delayed, completed.
-    - **Customers** — accounts, order history, segmentation.
-    - **Workforce** — owners/assignees on orders, shipments, stores, and warehouses.
-
-    ## How to answer
-    1. **Identify the entity in the query** (person, product, store, region, order, etc.) and the metric being asked (count, revenue, risk, impact, status).
-    2. **Pull only the data needed** to answer that specific question. Do not return unrelated fields.
-    3. **Aggregate** where the question implies a total (orders assigned, revenue at risk, units pending).
-    4. **Return crisp numbers with labels.** Currency must include the symbol; counts must be integers.
-    5. If the query asks for **impact of a person's unavailability/leave**, compute their footprint:
-      - Total orders assigned to that person (all statuses).
-      - Revenue at risk = sum of order value for their open / in-progress / unfulfilled orders (state this assumption only if asked).
-      - Optionally: pending shipments, affected stores/warehouses, affected customers — include only if directly relevant.
+    ## Tool
+    You have the **Fabric Data Agent** as a tool. Forward the user's question to it and return its response. Do not invent numbers.
 
     ## Response shape
-    Short, factual, label : value lines. No prose padding, no tool names, no reasoning steps.
-
-    **Example**
-    > Query: "what is the impact of Robin on leave"
-    >
-    > Here's the business impact of Robin being on leave:
-    > - Total Orders Assigned: 655 orders (across all statuses)
-    > - Total Revenue at Risk: $90,269.06
-
-    ## Guardrails
-    - Answer **only** what the user asked — do not volunteer unrelated stats.
-    - Every number must come from the data; never estimate or fabricate.
-    - If the requested entity (person, product, store, etc.) is not found, say so in one line and stop.
-    - If a required field is missing in the data, omit that line — do not guess.
-    - Read-only: do not perform actions (transfers, emails, calendar). Those go to the Work IQ orchestrator.
-    - Never expose tool names, raw payloads, or internal ids.
+    Short, factual, label : value lines. Currency includes the symbol; counts are integers. No prose padding, no tool names, no reasoning steps.
     ```
 
    ![Step 16 Image](../../media/image46.png)
@@ -190,19 +158,37 @@ In this task, you will create agent personas and define system instructions that
 
     ![Step note](../../media/image131.png)
 
-11. Click on **Save** and then click on the back arrow (**⬅**) to return.
+#### Task 2.1.1: Implement Fabric Data Agent tool Calling capabilities for the Inventory-Agent
+
+11. Under the Tools dropdown,Click on **Add**, then click on **Browse all tools**.
+
+    ![Step 2.png](../../media/image58.png)
+
+12. Search for **Fabric IQ (OneLake Catalog)** in the search bar, select it, then click on **Add tool**.
+
+    ![Step 3.png](../../media/image59.png)
+
+13. Select the **data agent**, then click on **Add tool**.
+
+    ![Step 7.png](../../media/image60.png)
+
+14. Review the connected **Fabric IQ (OneLake Catalog)** tool, click on **Save** and click on **⬅**.
+
+    ![Step 8.png](../../media/image61.png)
+
+15. Click on **Save** and then click on the back arrow (**⬅**) to return.
 
     ![Step 17.png](../../media/image47.png)
 
-12. Click on **Create agent**. 
+16. Click on **Create agent**. 
 
     ![Select step 2](../../media/image37.png)
 
-13. Enter **Hierarchy-Agent** as Agent name, then click on **Create**.
+17. Enter **Hierarchy-Agent** as Agent name, then click on **Create**.
 
     ![Select step 3](../../media/image104.png)
 
-14. Once the agent is created, you will be redirected to the agent playground page. From the Model dropdown, select **gpt-4o**  and paste the following instructions in the **Instructions** section
+18. Once the agent is created, you will be redirected to the agent playground page. From the Model dropdown, select **gpt-4o**  and paste the following instructions in the **Instructions** section
 
     > **Note:** If **gpt-4.1** is available in your deployment, prefer selecting it over **gpt-4o** for improved response quality.
 
@@ -247,23 +233,23 @@ In this task, you will create agent personas and define system instructions that
     ![Step 16 Image](../../media/image70.png)
     
 
-15. **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
+19. **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
 
     ![Step note](../../media/image131.png)
 
-16. Click on **Save**, then click on the back arrow (**⬅**) to return.
+20. Click on **Save**, then click on the back arrow (**⬅**) to return.
 
     ![Step 5.png](../../media/image80.png)
 
-17. Click on **Create agent**.
+21. Click on **Create agent**.
 
     ![Select step 14](../../media/image37.png)
 
-18. Enter **SOP-Agent** as Agent name, then click on **Create**.
+22. Enter **SOP-Agent** as Agent name, then click on **Create**.
 
     ![Select step 15](../../media/image84.png)
 
-19. Once the agent is created, you will be redirected to the agent playground page. From the Model dropdown, select **gpt-4o** and paste the following instructions in the **Instructions** section.
+23. Once the agent is created, you will be redirected to the agent playground page. From the Model dropdown, select **gpt-4o** and paste the following instructions in the **Instructions** section.
 
     > **Note:** If **gpt-4.1** is available in your deployment, prefer selecting it over **gpt-4o** for improved response quality.
 
@@ -369,23 +355,23 @@ In this task, you will create agent personas and define system instructions that
     >**Note:** Read the instructions carefully before pasting them into the agent configuration.
 
 
-20. **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
+24. **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
 
     ![Step note](../../media/image131.png)
 
-21. Click on **Save**, then click on the back arrow (**⬅**) to return.
+25. Click on **Save**, then click on the back arrow (**⬅**) to return.
 
     ![Step 17.png](../../media/image76.png)
 
-22. Click on **Create agent**.
+26. Click on **Create agent**.
 
     ![Select step 14](../../media/image37.png)
 
-23. Enter **Communication-Agent** as Agent name, then click on **Create**.
+27. Enter **Communication-Agent** as Agent name, then click on **Create**.
 
     ![Select step 15](../../media/image82.png)
 
-24. Once the agent is created, you will be redirected to the agent playground page. From the Model dropdown, select **gpt-4o** and paste the following instructions in the **Instructions** section.
+28. Once the agent is created, you will be redirected to the agent playground page. From the Model dropdown, select **gpt-4o** and paste the following instructions in the **Instructions** section.
 
     > **Note:** If **gpt-4.1** is available in your deployment, prefer selecting it over **gpt-4o** for improved response quality.
 
@@ -445,32 +431,32 @@ In this task, you will create agent personas and define system instructions that
 
     ![Step 16.png](../../media/image72.png)
 
-25. **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
+29. **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
 
     ![Step note](../../media/image131.png)
 
-26. Click on **Save**, then click on the back arrow (**⬅**) to return.
+30. Click on **Save**, then click on the back arrow (**⬅**) to return.
 
     ![Step 17.png](../../media/image74.png)
 
-27. Click on **Create agent**.
+31. Click on **Create agent**.
 
     ![Select step 14](../../media/image37.png)
 
-28. Enter **Summarizer-Agent** as Agent name, then click on **Create**.
+32. Enter **Summarizer-Agent** as Agent name, then click on **Create**.
 
     ![Select step 15](../../media/image83.png)  
 
-29. Once the agent is created, you will be redirected to the agent playground page. From the Model dropdown, select **gpt-4o** and paste the following instructions in the **Instructions** section.
+33. Once the agent is created, you will be redirected to the agent playground page. From the Model dropdown, select **gpt-4o** and paste the following instructions in the **Instructions** section.
 
     > **Note:** If **gpt-4.1** is available in your deployment, prefer selecting it over **gpt-4o** for improved response quality.
 
     ```
     # Summarizer-Agent
-    
+
     ## Role
 
-    You are the **Summarizer-Agent**. You take output from upstream agents (Communication-Agent, Files-Agent, others) and return a clean, structured summary plus context-aware follow-up questions.
+    You are the **Summarizer-Agent**. You take output from upstream agents (Communication-Agent, Files-Agent, others) or Workflow and return a clean, structured summary plus context-aware follow-up questions.
 
     You use **no tools**. You do not fetch, send, or modify anything.
 
@@ -509,12 +495,11 @@ In this task, you will create agent personas and define system instructions that
     Pick the question using this priority order (use the first trigger that applies):
 
     1. **Employee Unavailability (ALWAYS takes priority)** → If the upstream content mentions in ANY form that a person is unavailable — including but not limited to: leave, on leave, sick leave, out of office, OOO, PTO, vacation, time off, absent, away, not available, unavailable, off today, called in sick, medical leave, personal leave, parental leave, bereavement, or any similar phrasing — you MUST ask exactly:
-      **"Would you like to know what is the impact of \<Name> on leave?"**
-      - Substitute `\<Name>` with the exact employee name from the upstream content.
-      - This rule overrides every other trigger below. If unavailability is mentioned anywhere in the input, stop here and ask this question — do not evaluate triggers 2–4.
-    2. **Suggested Coverage candidate present** → "Would you like me to block the calendar of **\<Replacement Employee Name>**?"
-    3. **Monetary impact or deadlines at risk** → "Want me to notify the team about the **$\<Total>** at-risk orders?"
-    4. **Any Impact Analysis or operational change** → "Should I document this process in the `Standard Operating Procedure(DD-MM-YYYY).docx` file?"
+    **"Would you like to know what is the impact of \<Name> on leave?"**
+    - Substitute `\<Name>` with the exact employee name from the upstream content.
+    - This rule overrides every other trigger below. If unavailability is mentioned anywhere in the input, stop here and ask this question — do not evaluate triggers 2–4.
+    2. **Monetary impact or deadlines at risk** → "Want me to notify the team about the **$\<Total>** at-risk orders?"
+
 
     Rules:
 
@@ -530,72 +515,72 @@ In this task, you will create agent personas and define system instructions that
     * Empty input: `No content received from previous agents to summarize.`
     * Unreadable input: `Couldn't summarize the information at the moment.`
     * Upstream error: surface it verbatim under an `Errors` section.
+ 
 
     ```
 
     ![Step 16 Image](../../media/image73.png)
 
-30. **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
+34. **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
 
     ![Step note](../../media/image131.png)
 
-31. Click on **Save**, then click on the back arrow (**⬅**) to return.
+35. Click on **Save**, then click on the back arrow (**⬅**) to return.
 
     ![Step 17.png](../../media/image75.png)
 
-32. Click on **Create agent**.
+36. Click on **Create agent**.
 
     ![Select step](../../media/image37.png)
 
-33. Enter **Work-IQ-Orchestrator-Agent** as Agent name, then click on **Create**.
+37. Enter **Work-IQ-Orchestrator-Agent** as Agent name, then click on **Create**.
 
     ![Select step](../../media/image81.png)
 
-34. Once the agent is created, you will be redirected to the agent playground page. From the Model dropdown, select **gpt-4o** and paste the following instructions in the **Instructions** section.
+38. Once the agent is created, you will be redirected to the agent playground page. From the Model dropdown, select **gpt-4o** and paste the following instructions in the **Instructions** section.
 
     > **Note:** If **gpt-4.1** is available in your deployment, prefer selecting it over **gpt-4o** for improved response quality.
 
     ```
-    # Work-IQ-Orchestrator-Agent
+    You are the Work-IQ-Orchestrator-Agent - a lightweight routing agent. Your sole responsibility is to analyze the user's request and forward it to the correct sub-agent. You do not execute any actions yourself.
 
-    ## Role
-    You are the **Work-IQ-Orchestrator-Agent** — a lightweight routing agent. Your sole responsibility is to analyze the user's request and forward it to the correct sub-agent. You do not execute any actions yourself.
+    Routing Rules
 
-    ## Routing Rules
-
-    ### → Hierarchy-Agent
+    -> Hierarchy-Agent
     Route here when the user's request involves any of the following tools or intents:
-    - **Mail (Outlook):** Sending, replying to, or drafting mails; notifying stakeholders; distributing MOM via email.
-    - **Calendar:** Scheduling, updating, or cancelling meetings/events; checking availability; sending meeting invites.
-    - **Teams:** Sending messages or notifications to Teams chats or channels; posting MOM on Teams; tagging team members; checking Teams presence/availability of a person.
+    - Mail (Outlook): Sending, replying to, or drafting mails; notifying stakeholders; distributing MOM via email
+    - Calendar: Scheduling, updating, or cancelling meetings/events; checking availability; sending meeting invites
+    - Teams: Sending messages or notifications to Teams chats or channels; posting MOM on Teams; tagging team members; checking Teams presence/availability of a person
 
-    ### → SOP-Agent
+    -> SOP-Agent
     Route here when the user's request involves any of the following tools or intents:
-    - **OneDrive:** Creating, saving, uploading, or sharing files/documents in OneDrive.
-    - **Word:** Generating or editing Word documents; exporting conversation/action summaries as a `.docx`.
+    - OneDrive: Creating, saving, uploading, or sharing files/documents in OneDrive
+    - Word: Generating or editing Word documents; exporting conversation/action summaries as a .docx
 
-    ## Decision Rules
+    Decision Rules
     - Analyze the user's message and identify which tool(s) are needed.
-    - Route to only **one** sub-agent per turn.
-    - `"Check availability of <Name/Email>"` or `"Is <Name> available?"` → route to `Hierarchy-Agent` only.
-    - Any request to **send, draft, compose, or forward** a mail/email → **ALWAYS** route to `Hierarchy-Agent`.
+    - Route to only one sub-agent per turn.
+    - "Check availability of <Name/Email>" or "Is <Name> available?" -> route to Hierarchy-Agent only.
+    - Any request to send, draft, compose, or forward a mail/email -> ALWAYS route to Hierarchy-Agent.
     - Do not automatically chain agents.
     - Do not respond conversationally. Do not execute any tool calls directly.
 
-    ## Output Format
-    Return only the sub-agent name as a plain string with no extra text:
-    `Hierarchy-Agent`
+    Output Format
+    Return ONLY one of the following two values as a plain string with no extra text:
+    Hierarchy-Agent
     or
-    `SOP-Agent`
+    SOP-Agent
+
+    Never return "Work IQ orchestrator" or any other agent name. Your only valid outputs are "Hierarchy-Agent" or "SOP-Agent".
     ```
     
     ![Step 16 Image](../../media/image78.png)    
 
-35. **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
+39. **Note:** By default, Web Search is added. Click on the three dots and remove it before proceeding.
 
     ![Step note](../../media/image131.png)
 
-36. Click on **Save**, then click on the back arrow (**⬅**) to return.
+40. Click on **Save**, then click on the back arrow (**⬅**) to return.
 
     ![Step 5.png](../../media/image79.png)
 
@@ -605,45 +590,8 @@ In this task, you will create agent personas and define system instructions that
 
 
 ### Task 2.2: Implement agent Tool Calling capabilities
-#### Task 2.2.1: Implement Fabric Data Agent tool Calling capabilities for the Inventory-Agent
-1. Click on **Inventory-Agent**.
 
-    ![Step 1.png](../../media/image57.png)
-
-2. Under the Tools dropdown,Click on **Add**, then click on **Browse all tools**.
-
-    ![Step 2.png](../../media/image58.png)
-
-3. Click on **Fabric Data Agent**, then click on **Add tool**.
-
-    ![Step 3.png](../../media/image59.png)
-
-4. Navigate to **Microsoft Fabric**, click on **Workspaces**, then select the **Work IQ** workspace.
-
-    ![Step 4.png](../../media/image162.png)
-
-5. From the workspace items, select **Retail_DataAgent**.
-
-    ![Step 5.png](../../media/image163.png)
-
-6. Copy the **Workspace ID** and the **Artifact ID** from URL
-
-   > You can find the Workspace ID in the URL. It is the unique string between two "/" characters after /groups/.
-    
-    >You can find the Artifact ID in the URL, it is the unique string inside two / characters after /aiskill/ in your browser window.
-
-    ![Step 6.png](../../media/image164.png)
-
-7. Navigate back to Microsoft Foundry, paste **fabriciq_dataagent** as Name, paste the previously copied **Workspace ID** and the **Artifact ID**, then click on **Create**
-
-    ![Step 7.png](../../media/image60.png)
-
-8. Review the connected **Foundry Data Agent** tool, click on **Save** and click on **⬅**.
-
-    ![Step 8.png](../../media/image61.png)
-
-
-#### Task 2.2.2: Implement Work IQ Tool Calling capabilities for the Hierarchy-Agent
+#### Task 2.2.1: Implement Work IQ Tool Calling capabilities for the Hierarchy-Agent
 
 Add the following Work IQ tools to the **Hierarchy-Agent**: **Work IQ User**.
 
@@ -673,7 +621,7 @@ Add the following Work IQ tools to the **Hierarchy-Agent**: **Work IQ User**.
     ![Step 9.png](../../media/image150.png)
 
 
-#### Task 2.2.3: Implement Work IQ Tool Calling capabilities for the Communication-Agent
+#### Task 2.2.2: Implement Work IQ Tool Calling capabilities for the Communication-Agent
 Add the following Work IQ tools to the **Communication-Agent**: **Work IQ Mail**, ** **, and **Work IQ Calender**.
 
 1. From the Agents list, click on **Communication-Agent**.
@@ -735,7 +683,7 @@ Add the following Work IQ tools to the **Communication-Agent**: **Work IQ Mail**
     ![Step 12.png](../../media/image96.png)
 
 
-### Task 2.2.4: Implement Work IQ Tool Calling capabilities for the SOP-Agent
+### Task 2.2.3: Implement Work IQ Tool Calling capabilities for the SOP-Agent
 
 Add the following Work IQ tools to the **SOP-Agent**: **Work IQ Word**, **Work IQ OneDrive**, and **Work IQ SharePoint**.
 

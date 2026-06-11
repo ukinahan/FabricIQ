@@ -1,6 +1,6 @@
 param(
     [string]$ResourceGroup = "",
-    [string]$RGLocation    = "eastus"
+    [string]$RGLocation    = ""
 )
 
 function Load-DotEnv {
@@ -42,6 +42,42 @@ function Get-RequiredEnvValue {
     return $value
 }
 
+function Get-EnvValueOrDefault {
+    param(
+        [Parameter(Mandatory = $true)][string]$Name,
+        [Parameter(Mandatory = $true)][string]$DefaultValue
+    )
+
+    $value = [Environment]::GetEnvironmentVariable($Name)
+    if ([string]::IsNullOrWhiteSpace($value)) {
+        return $DefaultValue
+    }
+
+    return $value.Trim()
+}
+
+function Get-EnvArrayOrDefault {
+    param(
+        [Parameter(Mandatory = $true)][string]$Name,
+        [Parameter(Mandatory = $true)][string[]]$DefaultValues
+    )
+
+    $value = [Environment]::GetEnvironmentVariable($Name)
+    if ([string]::IsNullOrWhiteSpace($value)) {
+        return $DefaultValues
+    }
+
+    $items = @(
+        $value -split '[,;]' |
+        ForEach-Object { $_.Trim() } |
+        Where-Object { -not [string]::IsNullOrWhiteSpace($_) }
+    )
+    if ($items.Count -eq 0) {
+        return $DefaultValues
+    }
+    return $items
+}
+
 function Get-SourceBlobUrl {
     param([Parameter(Mandatory = $true)][string]$RelativePath)
 
@@ -55,7 +91,84 @@ Load-DotEnv -Path $envPath
 
 $script:SourceBlobBaseUrl = (Get-RequiredEnvValue -Name "SOURCE_BLOB_BASE_URL").TrimEnd("/")
 
-$ARM_TEMPLATE = "./main_template.json"
+$ArmTemplatePath = Get-EnvValueOrDefault -Name "ARM_TEMPLATE_PATH" -DefaultValue "main_template.json"
+$ARM_TEMPLATE = if ([System.IO.Path]::IsPathRooted($ArmTemplatePath)) { $ArmTemplatePath } else { Join-Path $PSScriptRoot $ArmTemplatePath }
+
+$DefaultRGLocation = Get-EnvValueOrDefault -Name "DEFAULT_RG_LOCATION" -DefaultValue "eastus"
+if ([string]::IsNullOrWhiteSpace($RGLocation)) {
+    $RGLocation = $DefaultRGLocation
+}
+
+$AutoResourceGroupPrefix = Get-EnvValueOrDefault -Name "AUTO_RESOURCE_GROUP_PREFIX" -DefaultValue "rg-fabriciqlab-"
+$CsvContainerName = Get-EnvValueOrDefault -Name "CSV_CONTAINER_NAME" -DefaultValue "fabriciqlabdata"
+$ReturnPolicyContainerName = Get-EnvValueOrDefault -Name "RETURN_POLICY_CONTAINER_NAME" -DefaultValue "returnpolicy"
+$ReturnPolicyBlobName = Get-EnvValueOrDefault -Name "RETURN_POLICY_BLOB_NAME" -DefaultValue "Zava Black Friday Return Policy.docx"
+$TempReturnPolicyFileName = Get-EnvValueOrDefault -Name "TEMP_RETURN_POLICY_FILE_NAME" -DefaultValue "returnpolicy.docx"
+$TempProductCatalogFileName = Get-EnvValueOrDefault -Name "TEMP_PRODUCT_CATALOG_FILE_NAME" -DefaultValue "product-catalog.csv"
+$CosmosApiVersion = Get-EnvValueOrDefault -Name "COSMOS_REST_API_VERSION" -DefaultValue "2018-12-31"
+$SearchApiVersion = Get-EnvValueOrDefault -Name "SEARCH_API_VERSION" -DefaultValue "2023-11-01"
+$SearchIndexName = Get-EnvValueOrDefault -Name "SEARCH_INDEX_NAME" -DefaultValue "product-catalog-index"
+$SearchDataSourceName = Get-EnvValueOrDefault -Name "SEARCH_DATASOURCE_NAME" -DefaultValue "product-catalog-datasource"
+$SearchIndexerName = Get-EnvValueOrDefault -Name "SEARCH_INDEXER_NAME" -DefaultValue "product-catalog-indexer"
+$SearchIndexerScheduleInterval = Get-EnvValueOrDefault -Name "SEARCH_INDEXER_SCHEDULE_INTERVAL" -DefaultValue "PT24H"
+$SearchSemanticConfigName = Get-EnvValueOrDefault -Name "SEARCH_SEMANTIC_CONFIGURATION_NAME" -DefaultValue "product-catalog"
+$VmTargetPath = Get-EnvValueOrDefault -Name "VM_NOTEBOOK_TARGET_PATH" -DefaultValue "C:\FabricIQLab\Notebooks"
+$VmCommandId = Get-EnvValueOrDefault -Name "VM_RUN_COMMAND_ID" -DefaultValue "RunPowerShellScript"
+$IndexerInitialWaitSeconds = [int](Get-EnvValueOrDefault -Name "INDEXER_INITIAL_WAIT_SECONDS" -DefaultValue "15")
+
+$CsvRelativePaths = Get-EnvArrayOrDefault -Name "CSV_RELATIVE_PATHS" -DefaultValues @(
+    "Lakehouse/campaigns.csv",
+    "Lakehouse/feedback.csv",
+    "Lakehouse/offlinesales.csv",
+    "Lakehouse/onlinesales.csv",
+    "Lakehouse/clickstream.csv",
+    "Lakehouse/webtraffic.csv",
+    "Lakehouse/customer.csv",
+    "Lakehouse/product.csv",
+    "Lakehouse/shiftschedule.csv",
+    "Lakehouse/store.csv",
+    "Lakehouse/storemanager.csv",
+    "Lakehouse/thermostat.csv",
+    "Lakehouse/inventory.csv",
+    "Lakehouse/storeinventory.csv"
+)
+
+$NotebookRelativePaths = Get-EnvArrayOrDefault -Name "NOTEBOOK_RELATIVE_PATHS" -DefaultValues @(
+    (Get-RequiredEnvValue -Name "BLOB_NOTEBOOK_GENERATE_REALTIME_INVENTORY_RELATIVE_PATH"),
+    (Get-RequiredEnvValue -Name "BLOB_NOTEBOOK_AUTO_CREATE_TABLES_RELATIVE_PATH")
+)
+
+# ARM template parameters (defaults preserve current behavior)
+$ArmRunDateTime = Get-EnvValueOrDefault -Name "ARM_RUN_DATETIME" -DefaultValue ""
+$ArmAiLocation = Get-EnvValueOrDefault -Name "ARM_AI_LOCATION" -DefaultValue $RGLocation
+$ArmCosmosLocation = Get-EnvValueOrDefault -Name "ARM_COSMOS_LOCATION" -DefaultValue "eastus2"
+$ArmStorageAccountPrefix = Get-EnvValueOrDefault -Name "ARM_STORAGE_ACCOUNT_PREFIX" -DefaultValue "stfiqlab"
+$ArmSearchServicePrefix = Get-EnvValueOrDefault -Name "ARM_SEARCH_SERVICE_PREFIX" -DefaultValue "srch-foundry-iq-lab-"
+$ArmCosmosAccountPrefix = Get-EnvValueOrDefault -Name "ARM_COSMOS_ACCOUNT_PREFIX" -DefaultValue "cosmos-foundry-iq-lab-"
+$ArmAiFoundryPrefix = Get-EnvValueOrDefault -Name "ARM_AI_FOUNDRY_PREFIX" -DefaultValue "foundry-iq-lab-"
+$ArmAiFoundryProjectPrefix = Get-EnvValueOrDefault -Name "ARM_AI_FOUNDRY_PROJECT_PREFIX" -DefaultValue "proj-foundry-iq-lab-"
+$ArmStorageSkuName = Get-EnvValueOrDefault -Name "ARM_STORAGE_SKU_NAME" -DefaultValue "Standard_LRS"
+$ArmStorageKind = Get-EnvValueOrDefault -Name "ARM_STORAGE_KIND" -DefaultValue "StorageV2"
+$ArmStorageIsHnsEnabled = (Get-EnvValueOrDefault -Name "ARM_STORAGE_IS_HNS_ENABLED" -DefaultValue "true").ToLower()
+$ArmStorageAllowBlobPublicAccess = (Get-EnvValueOrDefault -Name "ARM_STORAGE_ALLOW_BLOB_PUBLIC_ACCESS" -DefaultValue "false").ToLower()
+$ArmStorageMinimumTlsVersion = Get-EnvValueOrDefault -Name "ARM_STORAGE_MINIMUM_TLS_VERSION" -DefaultValue "TLS1_2"
+$ArmStorageContainerPublicAccess = Get-EnvValueOrDefault -Name "ARM_STORAGE_CONTAINER_PUBLIC_ACCESS" -DefaultValue "None"
+$ArmFabricDataContainerName = Get-EnvValueOrDefault -Name "ARM_FABRIC_DATA_CONTAINER_NAME" -DefaultValue "fabriciqlabdata"
+$ArmReturnPolicyContainerName = Get-EnvValueOrDefault -Name "ARM_RETURN_POLICY_CONTAINER_NAME" -DefaultValue "returnpolicy"
+$ArmSearchSkuName = Get-EnvValueOrDefault -Name "ARM_SEARCH_SKU_NAME" -DefaultValue "basic"
+$ArmSearchReplicaCount = Get-EnvValueOrDefault -Name "ARM_SEARCH_REPLICA_COUNT" -DefaultValue "1"
+$ArmSearchPartitionCount = Get-EnvValueOrDefault -Name "ARM_SEARCH_PARTITION_COUNT" -DefaultValue "1"
+$ArmSearchHostingMode = Get-EnvValueOrDefault -Name "ARM_SEARCH_HOSTING_MODE" -DefaultValue "default"
+$ArmSearchPublicNetworkAccess = Get-EnvValueOrDefault -Name "ARM_SEARCH_PUBLIC_NETWORK_ACCESS" -DefaultValue "enabled"
+$ArmCosmosDatabaseName = Get-EnvValueOrDefault -Name "ARM_COSMOS_DATABASE_NAME" -DefaultValue "ProductCatalogDB"
+$ArmCosmosContainerName = Get-EnvValueOrDefault -Name "ARM_COSMOS_CONTAINER_NAME" -DefaultValue "ProductCatalog"
+$ArmCosmosConsistencyLevel = Get-EnvValueOrDefault -Name "ARM_COSMOS_CONSISTENCY_LEVEL" -DefaultValue "Session"
+$ArmCosmosCapabilityName = Get-EnvValueOrDefault -Name "ARM_COSMOS_CAPABILITY_NAME" -DefaultValue "EnableServerless"
+$ArmAiKind = Get-EnvValueOrDefault -Name "ARM_AI_KIND" -DefaultValue "AIServices"
+$ArmAiSkuName = Get-EnvValueOrDefault -Name "ARM_AI_SKU_NAME" -DefaultValue "S0"
+$ArmAiPublicNetworkAccess = Get-EnvValueOrDefault -Name "ARM_AI_PUBLIC_NETWORK_ACCESS" -DefaultValue "Enabled"
+$ArmAiDisableLocalAuth = (Get-EnvValueOrDefault -Name "ARM_AI_DISABLE_LOCAL_AUTH" -DefaultValue "false").ToLower()
+$ArmAiAllowProjectManagement = (Get-EnvValueOrDefault -Name "ARM_AI_ALLOW_PROJECT_MANAGEMENT" -DefaultValue "true").ToLower()
 
 Write-Host ""
 Write-Host "============================================================" -ForegroundColor Cyan
@@ -63,17 +176,17 @@ Write-Host "  FabricIQ Lab - Azure Resource Setup  v3.0" -ForegroundColor Cyan
 Write-Host "============================================================" -ForegroundColor Cyan
 
 # ============================================================
-# STEP 0: Verify deploy.json exists locally
+# STEP 0: Verify template file exists locally
 # ============================================================
 Write-Host ""
-Write-Host "[0/8] Verifying deploy.json..." -ForegroundColor Cyan
+Write-Host "[0/8] Verifying template file..." -ForegroundColor Cyan
 
 if (-not (Test-Path $ARM_TEMPLATE)) {
-    Write-Host "[FAIL] deploy.json not found in current directory." -ForegroundColor Red
-    Write-Host "       Place deploy.json alongside setup.ps1 and re-run." -ForegroundColor Red
+    Write-Host "[FAIL] Template file not found: $ARM_TEMPLATE" -ForegroundColor Red
+    Write-Host "       Ensure the configured template file exists and re-run." -ForegroundColor Red
     exit 1
 }
-Write-Host "[OK] deploy.json found" -ForegroundColor Green
+Write-Host "[OK] Template file found: $ARM_TEMPLATE" -ForegroundColor Green
 
 # ============================================================
 # STEP 1: Resolve Resource Group
@@ -97,7 +210,7 @@ if ($ResourceGroup) {
     $rgList = $existingRGs -split "`n" | Where-Object { $_.Trim() -ne "" }
 
     if ($rgList.Count -eq 0) {
-        $RG = "rg-fabriciqlab-$(Get-Random -Maximum 9999)"
+        $RG = "$AutoResourceGroupPrefix$(Get-Random -Maximum 9999)"
         Write-Host "     No resource groups found. Auto-creating: $RG" -ForegroundColor Yellow
         az group create --name $RG --location $RGLocation --output none
         Write-Host "[OK] Created resource group: $RG" -ForegroundColor Green
@@ -125,11 +238,47 @@ if ($ResourceGroup) {
 # STEP 2: Deploy ARM template and fetch keys
 # ============================================================
 Write-Host ""
-Write-Host "[2/8] Deploying Azure infrastructure via deploy.json (3-5 mins)..." -ForegroundColor Cyan
+Write-Host "[2/8] Deploying Azure infrastructure via template (3-5 mins)..." -ForegroundColor Cyan
+
+$armDeploymentParameters = @(
+    "aiLocation=$ArmAiLocation"
+    "cosmosLocation=$ArmCosmosLocation"
+    "storageAccountPrefix=$ArmStorageAccountPrefix"
+    "searchServicePrefix=$ArmSearchServicePrefix"
+    "cosmosAccountPrefix=$ArmCosmosAccountPrefix"
+    "aiFoundryPrefix=$ArmAiFoundryPrefix"
+    "aiFoundryProjectPrefix=$ArmAiFoundryProjectPrefix"
+    "storageSkuName=$ArmStorageSkuName"
+    "storageKind=$ArmStorageKind"
+    "storageIsHnsEnabled=$ArmStorageIsHnsEnabled"
+    "storageAllowBlobPublicAccess=$ArmStorageAllowBlobPublicAccess"
+    "storageMinimumTlsVersion=$ArmStorageMinimumTlsVersion"
+    "storageContainerPublicAccess=$ArmStorageContainerPublicAccess"
+    "fabricDataContainerName=$ArmFabricDataContainerName"
+    "returnPolicyContainerName=$ArmReturnPolicyContainerName"
+    "searchSkuName=$ArmSearchSkuName"
+    "searchReplicaCount=$ArmSearchReplicaCount"
+    "searchPartitionCount=$ArmSearchPartitionCount"
+    "searchHostingMode=$ArmSearchHostingMode"
+    "searchPublicNetworkAccess=$ArmSearchPublicNetworkAccess"
+    "cosmosDatabaseName=$ArmCosmosDatabaseName"
+    "cosmosContainerName=$ArmCosmosContainerName"
+    "cosmosConsistencyLevel=$ArmCosmosConsistencyLevel"
+    "cosmosCapabilityName=$ArmCosmosCapabilityName"
+    "aiKind=$ArmAiKind"
+    "aiSkuName=$ArmAiSkuName"
+    "aiPublicNetworkAccess=$ArmAiPublicNetworkAccess"
+    "aiDisableLocalAuth=$ArmAiDisableLocalAuth"
+    "aiAllowProjectManagement=$ArmAiAllowProjectManagement"
+)
+if (-not [string]::IsNullOrWhiteSpace($ArmRunDateTime)) {
+    $armDeploymentParameters += "runDateTime=$ArmRunDateTime"
+}
 
 $deployRaw = az deployment group create `
     --resource-group $RG `
     --template-file  $ARM_TEMPLATE `
+    --parameters     $armDeploymentParameters `
     --query          "properties.outputs" `
     -o json 2>&1
 
@@ -154,7 +303,7 @@ Write-Host "     Search:     $SEARCH_SERVICE"
 Write-Host "     Cosmos DB:  $COSMOS_ACCOUNT"
 Write-Host "     AI Foundry: $AI_FOUNDRY"
 
-# ── Fetch storage key ────────────────────────────────────────────────────────
+# -- Fetch storage key --------------------------------------------------------
 # NOTE: No 2>&1 here. az CLI warnings go to stderr (not captured).
 #       Only the actual key value goes to stdout (captured cleanly).
 #       Select-Object -Last 1 picks the last output line as a safety net.
@@ -174,7 +323,7 @@ if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($targetStorageKey)) {
 $targetStorageKey = $targetStorageKey.Trim()
 Write-Host " [OK]" -ForegroundColor Green
 
-# ── Fetch Cosmos DB key ───────────────────────────────────────────────────────
+# -- Fetch Cosmos DB key ------------------------------------------------------
 Write-Host "     Fetching Cosmos DB key..." -NoNewline
 
 $cosmosKey = (az cosmosdb keys list `
@@ -191,7 +340,7 @@ if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($cosmosKey)) {
 $cosmosKey = $cosmosKey.Trim()
 Write-Host " [OK]" -ForegroundColor Green
 
-# ── Validate Cosmos key is proper Base64 before proceeding ───────────────────
+# -- Validate Cosmos key is proper Base64 before proceeding -------------------
 try {
     $null = [Convert]::FromBase64String($cosmosKey)
 } catch {
@@ -200,7 +349,7 @@ try {
     exit 1
 }
 
-# ── Build connection strings ─────────────────────────────────────────────────
+# -- Build connection strings -------------------------------------------------
 $TARGET_STORAGE_CONNSTR = "DefaultEndpointsProtocol=https;AccountName=$STORAGE_ACCOUNT;AccountKey=$targetStorageKey;EndpointSuffix=core.windows.net"
 $COSMOS_CONNSTR         = "AccountEndpoint=https://$COSMOS_ACCOUNT.documents.azure.com:443/;AccountKey=$cosmosKey;Database=$COSMOS_DB"
 $COSMOS_ENDPOINT        = "https://$COSMOS_ACCOUNT.documents.azure.com:443"
@@ -208,28 +357,13 @@ $COSMOS_ENDPOINT        = "https://$COSMOS_ACCOUNT.documents.azure.com:443"
 Write-Host "[OK] All connection strings ready" -ForegroundColor Green
 
 # ============================================================
-# STEP 3: Upload CSV files — sequential, one by one
+# STEP 3: Upload CSV files - sequential, one by one
 # Simple and reliable: download from source, upload to target.
 # ============================================================
 Write-Host ""
-Write-Host "[3/8] Uploading 14 CSV files to fabriciqlabdata container (sequential)..." -ForegroundColor Cyan
+Write-Host "[3/8] Uploading $($CSV_FILES.Count) CSV files to $CsvContainerName container (sequential)..." -ForegroundColor Cyan
 
-$CSV_FILES = @(
-    "Lakehouse/campaigns.csv",
-    "Lakehouse/feedback.csv",
-    "Lakehouse/offlinesales.csv",
-    "Lakehouse/onlinesales.csv",
-    "Lakehouse/clickstream.csv",
-    "Lakehouse/webtraffic.csv",
-    "Lakehouse/customer.csv",
-    "Lakehouse/product.csv",
-    "Lakehouse/shiftschedule.csv",
-    "Lakehouse/store.csv",
-    "Lakehouse/storemanager.csv",
-    "Lakehouse/thermostat.csv",
-    "Lakehouse/inventory.csv",
-    "Lakehouse/storeinventory.csv"
-)
+$CSV_FILES = $CsvRelativePaths
 
 $csvSuccess = 0
 
@@ -254,7 +388,7 @@ foreach ($file in $CSV_FILES) {
     # Step B: Upload from temp file to target storage
     az storage blob upload `
         --connection-string $TARGET_STORAGE_CONNSTR `
-        --container-name    "fabriciqlabdata" `
+        --container-name    $CsvContainerName `
         --name              $blobName `
         --file              $tmpFile `
         --overwrite `
@@ -272,7 +406,7 @@ foreach ($file in $CSV_FILES) {
     }
 }
 
-Write-Host "[OK] $csvSuccess/14 CSV files uploaded to fabriciqlabdata" -ForegroundColor Green
+Write-Host "[OK] $csvSuccess/$($CSV_FILES.Count) CSV files uploaded to $CsvContainerName" -ForegroundColor Green
 
 # ============================================================
 # STEP 4: Upload return policy document
@@ -280,7 +414,7 @@ Write-Host "[OK] $csvSuccess/14 CSV files uploaded to fabriciqlabdata" -Foregrou
 Write-Host ""
 Write-Host "[4/8] Uploading return policy document..." -ForegroundColor Cyan
 
-$tempReturn = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), "returnpolicy.docx")
+$tempReturn = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), $TempReturnPolicyFileName)
 
 az storage blob download `
     --blob-url          (Get-SourceBlobUrl -RelativePath (Get-RequiredEnvValue -Name "BLOB_RETURN_POLICY_RELATIVE_PATH")) `
@@ -290,8 +424,8 @@ az storage blob download `
 if (Test-Path $tempReturn) {
     az storage blob upload `
         --connection-string $TARGET_STORAGE_CONNSTR `
-        --container-name    "returnpolicy" `
-        --name              "Zava Black Friday Return Policy.docx" `
+        --container-name    $ReturnPolicyContainerName `
+        --name              $ReturnPolicyBlobName `
         --file              $tempReturn `
         --overwrite `
         --output none 2>&1 | Out-Null
@@ -299,7 +433,7 @@ if (Test-Path $tempReturn) {
     Remove-Item $tempReturn -Force -ErrorAction SilentlyContinue
 
     if ($LASTEXITCODE -eq 0) {
-        Write-Host "[OK] Return policy uploaded to returnpolicy container" -ForegroundColor Green
+        Write-Host "[OK] Return policy uploaded to $ReturnPolicyContainerName container" -ForegroundColor Green
     } else {
         Write-Host "[WARN] Return policy upload to target failed" -ForegroundColor Yellow
     }
@@ -312,7 +446,7 @@ if (Test-Path $tempReturn) {
 # STEP 5: Load product catalog into Cosmos DB via REST API
 #
 # Uses direct HTTP (Invoke-RestMethod) with HMAC-SHA256 auth.
-# This is the standard Cosmos DB data-plane REST API — no az CLI per-row,
+# This is the standard Cosmos DB data-plane REST API - no az CLI per-row,
 # no process launch overhead. Fast (~15 sec for 68 rows).
 # ============================================================
 Write-Host ""
@@ -335,7 +469,7 @@ function Get-CosmosAuthHeader {
     return [Uri]::EscapeDataString("type=master&ver=1.0&sig=$sig")
 }
 
-$tempCsv = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), "product-catalog.csv")
+$tempCsv = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), $TempProductCatalogFileName)
 
 az storage blob download `
     --blob-url          (Get-SourceBlobUrl -RelativePath (Get-RequiredEnvValue -Name "BLOB_PRODUCT_CATALOG_RELATIVE_PATH")) `
@@ -382,7 +516,7 @@ if (-not (Test-Path $tempCsv)) {
         $headers = @{
             "Authorization"                = $authHdr
             "x-ms-date"                    = $utcDate
-            "x-ms-version"                 = "2018-12-31"
+            "x-ms-version"                 = $CosmosApiVersion
             "x-ms-documentdb-partitionkey" = "[`"$partitionKeyValue`"]"
             "Content-Type"                 = "application/json"
         }
@@ -400,7 +534,7 @@ if (-not (Test-Path $tempCsv)) {
         } catch {
             $statusCode = $_.Exception.Response.StatusCode.value__
             if ($statusCode -eq 409) {
-                # Document already exists (re-run) — treat as success
+                # Document already exists (re-run) - treat as success
                 $skippedCount++
                 $uploadedCount++
             } else {
@@ -416,7 +550,7 @@ if (-not (Test-Path $tempCsv)) {
 
     Write-Host "[OK] Loaded $uploadedCount/$totalRows documents into $COSMOS_DB/$COSMOS_CONTAINER" -ForegroundColor Green
     if ($skippedCount -gt 0) {
-        Write-Host "     ($skippedCount already existed — skipped as duplicates)" -ForegroundColor Cyan
+        Write-Host "     ($skippedCount already existed - skipped as duplicates)" -ForegroundColor Cyan
     }
     if ($failedCount -gt 0) {
         Write-Host "[WARN] $failedCount documents failed" -ForegroundColor Yellow
@@ -447,11 +581,11 @@ $searchHeaders  = @{
     "api-key"      = $searchKey
 }
 
-# ── Create Index ──────────────────────────────────────────────────────────────
+# -- Create Index -------------------------------------------------------------
 Write-Host "  Creating search index..." -NoNewline
 
 $indexBody = @{
-    name   = "product-catalog-index"
+    name   = $SearchIndexName
     fields = @(
         @{ name = "id";          type = "Edm.String"; key = $true;  searchable = $false; filterable = $true;  sortable = $true  }
         @{ name = "ProductId";   type = "Edm.String"; key = $false; searchable = $true;  filterable = $true;  sortable = $true  }
@@ -460,17 +594,17 @@ $indexBody = @{
         @{ name = "Subcategory"; type = "Edm.String"; key = $false; searchable = $true;  filterable = $true;  sortable = $false }
         @{ name = "Brand";       type = "Edm.String"; key = $false; searchable = $true;  filterable = $true;  sortable = $false }
     )
-    # Semantic configuration — auto-creates the "product-catalog" entry visible
+    # Semantic configuration - auto-creates the "product-catalog" entry visible
     # under the Semantic configurations tab in Azure Portal.
     # Title field drives ranking relevance. Content fields are the main body
     # used for semantic re-ranking. Keyword fields boost exact matches.
     # NOTE: Azure AI Search REST API property is "semantic" (NOT "semanticSearch")
     # This single property name difference caused the 400 Bad Request on index creation.
     semantic = @{
-        defaultConfiguration = "product-catalog"
+        defaultConfiguration = $SearchSemanticConfigName
         configurations = @(
             @{
-                name             = "product-catalog"
+                name             = $SearchSemanticConfigName
                 prioritizedFields = @{
                     titleField = @{
                         fieldName = "Category"
@@ -492,7 +626,7 @@ $indexBody = @{
 
 try {
     $null = Invoke-RestMethod `
-        -Uri     "$searchEndpoint/indexes?api-version=2023-11-01" `
+        -Uri     "$searchEndpoint/indexes?api-version=$SearchApiVersion" `
         -Method  POST `
         -Headers $searchHeaders `
         -Body    $indexBody `
@@ -506,11 +640,11 @@ try {
     }
 }
 
-# ── Create Datasource ─────────────────────────────────────────────────────────
+# -- Create Datasource --------------------------------------------------------
 Write-Host "  Creating search datasource..." -NoNewline
 
 $dataSourceBody = @{
-    name        = "product-catalog-datasource"
+    name        = $SearchDataSourceName
     type        = "cosmosdb"
     credentials = @{ connectionString = $COSMOS_CONNSTR }
     container   = @{ name = $COSMOS_CONTAINER; query = $null }
@@ -522,7 +656,7 @@ $dataSourceBody = @{
 
 try {
     $null = Invoke-RestMethod `
-        -Uri     "$searchEndpoint/datasources?api-version=2023-11-01" `
+        -Uri     "$searchEndpoint/datasources?api-version=$SearchApiVersion" `
         -Method  POST `
         -Headers $searchHeaders `
         -Body    $dataSourceBody `
@@ -536,24 +670,24 @@ try {
     }
 }
 
-# ── Create Indexer ────────────────────────────────────────────────────────────
+# -- Create Indexer -----------------------------------------------------------
 Write-Host "  Creating search indexer..." -NoNewline
 
 $indexerBody = @{
-    name            = "product-catalog-indexer"
-    dataSourceName  = "product-catalog-datasource"
-    targetIndexName = "product-catalog-index"
-    schedule        = @{ interval = "PT24H" }
+    name            = $SearchIndexerName
+    dataSourceName  = $SearchDataSourceName
+    targetIndexName = $SearchIndexName
+    schedule        = @{ interval = $SearchIndexerScheduleInterval }
 } | ConvertTo-Json -Depth 10
 
 try {
     $null = Invoke-RestMethod `
-        -Uri     "$searchEndpoint/indexers?api-version=2023-11-01" `
+        -Uri     "$searchEndpoint/indexers?api-version=$SearchApiVersion" `
         -Method  POST `
         -Headers $searchHeaders `
         -Body    $indexerBody `
         -ErrorAction Stop
-    Write-Host " [OK] Indexer created — crawl started" -ForegroundColor Green
+    Write-Host " [OK] Indexer created - crawl started" -ForegroundColor Green
 } catch {
     if ($_.Exception.Response.StatusCode.value__ -eq 409) {
         Write-Host " [OK] already exists" -ForegroundColor Green
@@ -563,9 +697,9 @@ try {
 }
 
 Write-Host "[OK] AI Search fully configured:" -ForegroundColor Green
-Write-Host "     Index:      product-catalog-index (6 fields)"
-Write-Host "     Datasource: product-catalog-datasource"
-Write-Host "     Indexer:    product-catalog-indexer (crawling Cosmos DB)"
+Write-Host "     Index:      $SearchIndexName (6 fields)"
+Write-Host "     Datasource: $SearchDataSourceName"
+Write-Host "     Indexer:    $SearchIndexerName (crawling Cosmos DB)"
 
 # ============================================================
 # STEP 7: Push notebooks to VM
@@ -573,15 +707,12 @@ Write-Host "     Indexer:    product-catalog-indexer (crawling Cosmos DB)"
 Write-Host ""
 Write-Host "[7/8] Pushing notebooks to VM..." -ForegroundColor Cyan
 
-$VM_TARGET_PATH = "C:\FabricIQLab\Notebooks"
-$NOTEBOOKS = @(
-    (Get-RequiredEnvValue -Name "BLOB_NOTEBOOK_GENERATE_REALTIME_INVENTORY_RELATIVE_PATH"),
-    (Get-RequiredEnvValue -Name "BLOB_NOTEBOOK_AUTO_CREATE_TABLES_RELATIVE_PATH")
-)
+$VM_TARGET_PATH = $VmTargetPath
+$NOTEBOOKS = $NotebookRelativePaths
 
 # Null-safe VM lookup: az vm list outputs nothing when no VMs exist.
 # Using conditional array index [-1] picks the last element if output exists,
-# otherwise defaults to "" — no string method calls needed.
+# otherwise defaults to "" - no string method calls needed.
 $vmRawOut = @(az vm list --resource-group $RG --query "[0].name" -o tsv 2>$null)
 $vmName   = if ($vmRawOut.Count -gt 0) { $vmRawOut[-1] } else { "" }
 $vmRg     = $RG
@@ -601,7 +732,7 @@ if ($vmName -and $vmName -ne "") {
     $null = az vm run-command invoke `
         --resource-group $vmRg `
         --name           $vmName `
-        --command-id     RunPowerShellScript `
+        --command-id     $VmCommandId `
         --scripts        "New-Item -ItemType Directory -Path '$VM_TARGET_PATH' -Force | Out-Null" `
         --output none 2>&1
 
@@ -625,7 +756,7 @@ if ($vmName -and $vmName -ne "") {
             az vm run-command invoke `
                 --resource-group $vmRg `
                 --name           $vmName `
-                --command-id     RunPowerShellScript `
+                --command-id     $VmCommandId `
                 --scripts        $vmScript `
                 --output none 2>&1 | Out-Null
 
@@ -641,7 +772,7 @@ if ($vmName -and $vmName -ne "") {
             Write-Host " [WARN] Could not download $notebookName" -ForegroundColor Yellow
         }
     }
-    Write-Host "[OK] $nbSuccess/2 notebooks pushed to $VM_TARGET_PATH on $vmName" -ForegroundColor Green
+    Write-Host "[OK] $nbSuccess/$($NOTEBOOKS.Count) notebooks pushed to $VM_TARGET_PATH on $vmName" -ForegroundColor Green
 } else {
     Write-Host "[WARN] No VM found. Re-run script after VM is available." -ForegroundColor Yellow
 }
@@ -652,11 +783,11 @@ if ($vmName -and $vmName -ne "") {
 Write-Host ""
 Write-Host "[8/8] Verifying indexer status..." -ForegroundColor Cyan
 
-Start-Sleep -Seconds 15
+Start-Sleep -Seconds $IndexerInitialWaitSeconds
 
 try {
     $indexerStatus = Invoke-RestMethod `
-        -Uri         "$searchEndpoint/indexers/product-catalog-indexer/status?api-version=2023-11-01" `
+        -Uri         "$searchEndpoint/indexers/$SearchIndexerName/status?api-version=$SearchApiVersion" `
         -Method      GET `
         -Headers     $searchHeaders `
         -ErrorAction Stop
@@ -666,15 +797,15 @@ try {
         $status   = $lastResult.status
         $docCount = $lastResult.itemsProcessed
         switch ($status) {
-            "success"    { Write-Host "[OK] Indexer completed — $docCount documents indexed" -ForegroundColor Green }
+            "success"    { Write-Host "[OK] Indexer completed - $docCount documents indexed" -ForegroundColor Green }
             "inProgress" {
-                Write-Host "[OK] Indexer running — $docCount documents indexed so far" -ForegroundColor Yellow
-                Write-Host "     Check later: az search indexer show --service-name $SEARCH_SERVICE --resource-group $RG --name product-catalog-indexer" -ForegroundColor Yellow
+                Write-Host "[OK] Indexer running - $docCount documents indexed so far" -ForegroundColor Yellow
+                Write-Host "     Check later: az search indexer show --service-name $SEARCH_SERVICE --resource-group $RG --name $SearchIndexerName" -ForegroundColor Yellow
             }
             default      { Write-Host "[WARN] Indexer status: $status" -ForegroundColor Yellow }
         }
     } else {
-        Write-Host "[OK] Indexer created — crawl will start within 1-2 minutes" -ForegroundColor Green
+        Write-Host "[OK] Indexer created - crawl will start within 1-2 minutes" -ForegroundColor Green
     }
 } catch {
     Write-Host "[WARN] Could not retrieve indexer status: $($_.Exception.Message)" -ForegroundColor Yellow
@@ -689,15 +820,15 @@ Write-Host " Setup Complete!" -ForegroundColor Green
 Write-Host "============================================================" -ForegroundColor Cyan
 Write-Host " Resource Group:  $RG"
 Write-Host " Storage:         $STORAGE_ACCOUNT"
-Write-Host "   fabriciqlabdata  -> 14 CSV files"
-Write-Host "   returnpolicy     -> Zava Black Friday Return Policy.docx"
+Write-Host "   $CsvContainerName  -> $($CSV_FILES.Count) CSV files"
+Write-Host "   $ReturnPolicyContainerName     -> $ReturnPolicyBlobName"
 Write-Host " Cosmos DB:       $COSMOS_ACCOUNT"
 Write-Host "   Database:        $COSMOS_DB"
 Write-Host "   Container:       $COSMOS_CONTAINER (product catalog loaded)"
 Write-Host " AI Search:       $SEARCH_SERVICE"
-Write-Host "   Index:           product-catalog-index"
-Write-Host "   Datasource:      product-catalog-datasource"
-Write-Host "   Indexer:         product-catalog-indexer (crawling)"
+Write-Host "   Index:           $SearchIndexName"
+Write-Host "   Datasource:      $SearchDataSourceName"
+Write-Host "   Indexer:         $SearchIndexerName (crawling)"
 Write-Host " AI Foundry:      $AI_FOUNDRY"
 Write-Host " Notebooks:       $VM_TARGET_PATH"
 Write-Host "============================================================" -ForegroundColor Cyan

@@ -59,14 +59,132 @@ function Get-RequiredEnvValue {
     return $value
 }
 
-if ([string]::IsNullOrWhiteSpace($TemplateFile)) {
-    $TemplateFile = Join-Path $scriptDir "main.bicep"
+function Get-EnvValueOrDefault {
+    param(
+        [Parameter(Mandatory = $true)][string]$Name,
+        [Parameter(Mandatory = $true)][string]$DefaultValue
+    )
+
+    $value = [Environment]::GetEnvironmentVariable($Name)
+    if ([string]::IsNullOrWhiteSpace($value)) {
+        return $DefaultValue
+    }
+    return $value.Trim()
+}
+
+function Get-EnvIntOrDefault {
+    param(
+        [Parameter(Mandatory = $true)][string]$Name,
+        [Parameter(Mandatory = $true)][int]$DefaultValue
+    )
+
+    $raw = [Environment]::GetEnvironmentVariable($Name)
+    if ([string]::IsNullOrWhiteSpace($raw)) {
+        return $DefaultValue
+    }
+
+    $parsed = 0
+    if ([int]::TryParse($raw, [ref]$parsed)) {
+        return $parsed
+    }
+
+    Write-Host "Invalid integer in .env for '$Name': '$raw'. Using default $DefaultValue." -ForegroundColor Yellow
+    return $DefaultValue
+}
+
+function Get-EnvBoolOrDefault {
+    param(
+        [Parameter(Mandatory = $true)][string]$Name,
+        [Parameter(Mandatory = $true)][bool]$DefaultValue
+    )
+
+    $raw = [Environment]::GetEnvironmentVariable($Name)
+    if ([string]::IsNullOrWhiteSpace($raw)) {
+        return $DefaultValue
+    }
+
+    $normalized = $raw.Trim().ToLowerInvariant()
+    switch ($normalized) {
+        "true" { return $true }
+        "1" { return $true }
+        "yes" { return $true }
+        "y" { return $true }
+        "false" { return $false }
+        "0" { return $false }
+        "no" { return $false }
+        "n" { return $false }
+        default {
+            Write-Host "Invalid boolean in .env for '$Name': '$raw'. Using default $DefaultValue." -ForegroundColor Yellow
+            return $DefaultValue
+        }
+    }
 }
 
 $envPath = Join-Path $scriptDir ".env"
 Load-DotEnv -Path $envPath
 
-$userProvisionScript = Join-Path $scriptDir "create_users.ps1"
+if ([string]::IsNullOrWhiteSpace($TemplateFile)) {
+    $templateFromEnv = Get-EnvValueOrDefault -Name "TEMPLATE_FILE_PATH" -DefaultValue "main.bicep"
+    $TemplateFile = if ([System.IO.Path]::IsPathRooted($templateFromEnv)) { $templateFromEnv } else { Join-Path $scriptDir $templateFromEnv }
+}
+
+$FoundryHubPrefix = Get-EnvValueOrDefault -Name "FOUNDRY_HUB_NAME_PREFIX" -DefaultValue "aihub"
+$FoundryProjectPrefix = Get-EnvValueOrDefault -Name "FOUNDRY_PROJECT_NAME_PREFIX" -DefaultValue "aiproj"
+$DeploymentNamePrefix = Get-EnvValueOrDefault -Name "DEPLOYMENT_NAME_PREFIX" -DefaultValue "foundry-bootstrap"
+$FoundrySkuName = Get-EnvValueOrDefault -Name "FOUNDRY_SKU_NAME" -DefaultValue "S0"
+$FoundryKind = Get-EnvValueOrDefault -Name "FOUNDRY_KIND" -DefaultValue "AIServices"
+$FoundryPublicNetworkAccess = Get-EnvValueOrDefault -Name "FOUNDRY_PUBLIC_NETWORK_ACCESS" -DefaultValue "Enabled"
+$FoundryDisableLocalAuth = Get-EnvBoolOrDefault -Name "FOUNDRY_DISABLE_LOCAL_AUTH" -DefaultValue $false
+$FoundryAllowProjectManagement = Get-EnvBoolOrDefault -Name "FOUNDRY_ALLOW_PROJECT_MANAGEMENT" -DefaultValue $true
+$FoundryHubIdentityType = Get-EnvValueOrDefault -Name "FOUNDRY_HUB_IDENTITY_TYPE" -DefaultValue "SystemAssigned"
+$FoundryProjectIdentityType = Get-EnvValueOrDefault -Name "FOUNDRY_PROJECT_IDENTITY_TYPE" -DefaultValue "SystemAssigned"
+$OpenAiModelFormat = Get-EnvValueOrDefault -Name "OPENAI_MODEL_FORMAT" -DefaultValue "OpenAI"
+$NotebookOutputPath = Get-EnvValueOrDefault -Name "NOTEBOOK_OUTPUT_PATH" -DefaultValue "C:\FabricIQLab\Notebooks"
+$OntologyOutputPath = Get-EnvValueOrDefault -Name "ONTOLOGY_OUTPUT_PATH" -DefaultValue "C:\FabricIQLab\Ontology"
+$NotebookBlobPattern = Get-EnvValueOrDefault -Name "NOTEBOOK_BLOB_PATTERN" -DefaultValue "Notebook/*"
+$OntologyBlobPattern = Get-EnvValueOrDefault -Name "ONTOLOGY_BLOB_PATTERN" -DefaultValue "Ontology/*"
+$UserProvisionScriptPath = Get-EnvValueOrDefault -Name "USER_PROVISION_SCRIPT_PATH" -DefaultValue "create_users.ps1"
+$userProvisionScript = if ([System.IO.Path]::IsPathRooted($UserProvisionScriptPath)) { $UserProvisionScriptPath } else { Join-Path $scriptDir $UserProvisionScriptPath }
+
+if (-not $PSBoundParameters.ContainsKey("Location")) {
+    $Location = Get-EnvValueOrDefault -Name "DEPLOYMENT_LOCATION" -DefaultValue ""
+}
+if (-not $PSBoundParameters.ContainsKey("FoundryHubName")) {
+    $FoundryHubName = Get-EnvValueOrDefault -Name "FOUNDRY_HUB_NAME" -DefaultValue ""
+}
+if (-not $PSBoundParameters.ContainsKey("FoundryProjectName")) {
+    $FoundryProjectName = Get-EnvValueOrDefault -Name "FOUNDRY_PROJECT_NAME" -DefaultValue ""
+}
+if (-not $PSBoundParameters.ContainsKey("OpenAiDeploymentName")) {
+    $OpenAiDeploymentName = Get-EnvValueOrDefault -Name "OPENAI_DEPLOYMENT_NAME" -DefaultValue $OpenAiDeploymentName
+}
+if (-not $PSBoundParameters.ContainsKey("OpenAiModelName")) {
+    $OpenAiModelName = Get-EnvValueOrDefault -Name "OPENAI_MODEL_NAME" -DefaultValue $OpenAiModelName
+}
+if (-not $PSBoundParameters.ContainsKey("OpenAiModelVersion")) {
+    $OpenAiModelVersion = Get-EnvValueOrDefault -Name "OPENAI_MODEL_VERSION" -DefaultValue $OpenAiModelVersion
+}
+if (-not $PSBoundParameters.ContainsKey("OpenAiDeploymentCapacity")) {
+    $OpenAiDeploymentCapacity = Get-EnvIntOrDefault -Name "OPENAI_DEPLOYMENT_CAPACITY" -DefaultValue $OpenAiDeploymentCapacity
+}
+if (-not $PSBoundParameters.ContainsKey("OpenAiDeploymentSkuName")) {
+    $OpenAiDeploymentSkuName = Get-EnvValueOrDefault -Name "OPENAI_DEPLOYMENT_SKU_NAME" -DefaultValue $OpenAiDeploymentSkuName
+}
+if (-not $PSBoundParameters.ContainsKey("ConfigureFoundryUsers")) {
+    $ConfigureFoundryUsers = Get-EnvBoolOrDefault -Name "CONFIGURE_FOUNDRY_USERS" -DefaultValue $ConfigureFoundryUsers
+}
+if (-not $PSBoundParameters.ContainsKey("Ashley_Lab01UserPrincipalName")) {
+    $Ashley_Lab01UserPrincipalName = Get-EnvValueOrDefault -Name "ASHLEY_LAB01_USER_PRINCIPAL_NAME" -DefaultValue $Ashley_Lab01UserPrincipalName
+}
+if (-not $PSBoundParameters.ContainsKey("Robin_Lab01UserPrincipalName")) {
+    $Robin_Lab01UserPrincipalName = Get-EnvValueOrDefault -Name "ROBIN_LAB01_USER_PRINCIPAL_NAME" -DefaultValue $Robin_Lab01UserPrincipalName
+}
+if (-not $PSBoundParameters.ContainsKey("Ryan_Lab0101UserPrincipalName")) {
+    $Ryan_Lab0101UserPrincipalName = Get-EnvValueOrDefault -Name "RYAN_LAB01_USER_PRINCIPAL_NAME" -DefaultValue $Ryan_Lab0101UserPrincipalName
+}
+if (-not $PSBoundParameters.ContainsKey("DefaultUserPassword")) {
+    $DefaultUserPassword = Get-EnvValueOrDefault -Name "DEFAULT_USER_PASSWORD" -DefaultValue $DefaultUserPassword
+}
 
 if ($SkipUserCreation) {
     $ConfigureFoundryUsers = $false
@@ -235,6 +353,7 @@ function Ensure-ModelDeployment {
         [Parameter(Mandatory = $true)][string]$DeploymentName,
         [Parameter(Mandatory = $true)][string]$ModelName,
         [Parameter(Mandatory = $true)][string]$ModelVersion,
+        [Parameter(Mandatory = $true)][string]$ModelFormat,
         [Parameter(Mandatory = $true)][string]$SkuName,
         [Parameter(Mandatory = $true)][int]$Capacity
     )
@@ -247,7 +366,7 @@ function Ensure-ModelDeployment {
         "--deployment-name", $DeploymentName,
         "--model-name", $ModelName,
         "--model-version", $ModelVersion,
-        "--model-format", "OpenAI",
+        "--model-format", $ModelFormat,
         "--sku-name", $SkuName,
         "--sku-capacity", "$Capacity",
         "--only-show-errors"
@@ -270,11 +389,11 @@ $rgBase = Get-AlphanumericBase -InputText $RG
 $deploymentSuffix = New-DeploymentSuffix
 
 if (-not $FoundryHubName) {
-    $FoundryHubName = "aihub-$rgBase-$deploymentSuffix"
+    $FoundryHubName = "$FoundryHubPrefix-$rgBase-$deploymentSuffix"
 }
 
 if (-not $FoundryProjectName) {
-    $FoundryProjectName = "aiproj-$rgBase-$deploymentSuffix"
+    $FoundryProjectName = "$FoundryProjectPrefix-$rgBase-$deploymentSuffix"
 }
 
 if ($ConfigureFoundryUsers -and -not (Test-Path -LiteralPath $userProvisionScript)) {
@@ -295,7 +414,7 @@ $totalSteps = if ($ConfigureFoundryUsers) { 4 } else { 3 }
 Write-Host ""
 Write-Host "[1/$totalSteps] Deploying Foundry Hub and Foundry Project..." -ForegroundColor Cyan
 
-$deploymentName = "foundry-bootstrap-$(Get-Date -Format 'yyyyMMdd-HHmmss')"
+$deploymentName = "$DeploymentNamePrefix-$(Get-Date -Format 'yyyyMMdd-HHmmss')"
 
 Invoke-AzCliStrict -Args @(
     "deployment", "group", "create",
@@ -305,6 +424,13 @@ Invoke-AzCliStrict -Args @(
     "--parameters", "location=$Location",
     "--parameters", "foundryHubName=$FoundryHubName",
     "--parameters", "foundryProjectName=$FoundryProjectName",
+    "--parameters", "foundrySkuName=$FoundrySkuName",
+    "--parameters", "foundryKind=$FoundryKind",
+    "--parameters", "foundryPublicNetworkAccess=$FoundryPublicNetworkAccess",
+    "--parameters", "foundryDisableLocalAuth=$FoundryDisableLocalAuth",
+    "--parameters", "foundryAllowProjectManagement=$FoundryAllowProjectManagement",
+    "--parameters", "foundryHubIdentityType=$FoundryHubIdentityType",
+    "--parameters", "foundryProjectIdentityType=$FoundryProjectIdentityType",
     "--only-show-errors"
 ) -Action "Deploying Foundry hub/project" | Out-Null
 
@@ -321,6 +447,7 @@ Ensure-ModelDeployment `
     -DeploymentName $OpenAiDeploymentName `
     -ModelName $OpenAiModelName `
     -ModelVersion $OpenAiModelVersion `
+    -ModelFormat $OpenAiModelFormat `
     -SkuName $OpenAiDeploymentSkuName `
     -Capacity $OpenAiDeploymentCapacity
 
@@ -337,10 +464,10 @@ $UrlMap = @{
     "Ontology/Zava Black Friday Return Policy.docx" = (Get-RequiredEnvValue -Name "BLOB_ONTOLOGY_ZAVA_RETURN_POLICY_DOCX")
 }
 
-$path = "C:\FabricIQLab\Notebooks"
+$path = $NotebookOutputPath
 New-Item -ItemType Directory -Path $path -Force | Out-Null
 
-$UrlMap.Keys | Where-Object { $_ -like "Notebook/*" } | ForEach-Object {
+$UrlMap.Keys | Where-Object { $_ -like $NotebookBlobPattern } | ForEach-Object {
     $name = Split-Path $_ -Leaf
     $blobUrl = $UrlMap[$_] # Look up the unique URL
 
@@ -350,10 +477,10 @@ $UrlMap.Keys | Where-Object { $_ -like "Notebook/*" } | ForEach-Object {
     }
 }
 
-$path = "C:\FabricIQLab\Ontology"
+$path = $OntologyOutputPath
 New-Item -ItemType Directory -Path $path -Force | Out-Null
 
-$UrlMap.Keys | Where-Object { $_ -like "Ontology/*" } | ForEach-Object {
+$UrlMap.Keys | Where-Object { $_ -like $OntologyBlobPattern } | ForEach-Object {
     $name = Split-Path $_ -Leaf
     $blobUrl = $UrlMap[$_] # Look up the unique URL
 
@@ -374,7 +501,7 @@ if ($ConfigureFoundryUsers) {
         -SubscriptionId $subscriptionId `
         -Ashley_Lab01UserPrincipalName $Ashley_Lab01UserPrincipalName `
         -Robin_Lab01UserPrincipalName $Robin_Lab01UserPrincipalName `
-        -Ryan_Lab0101UserPrincipalName $Ryan_Lab0101UserPrincipalName `
+        -Ryan_Lab01UserPrincipalName $Ryan_Lab0101UserPrincipalName `
         -DefaultUserPassword $DefaultUserPassword
 }
 

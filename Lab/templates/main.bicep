@@ -13,21 +13,39 @@ param foundryProjectName string
 ])
 param foundrySkuName string = 'S0'
 
+@description('Foundry resource kind.')
+param foundryKind string = 'AIServices'
+
+@description('Public network access setting.')
+param foundryPublicNetworkAccess string = 'Enabled'
+
+@description('Disable local auth flag.')
+param foundryDisableLocalAuth bool = false
+
+@description('Allow project management flag.')
+param foundryAllowProjectManagement bool = true
+
+@description('Managed identity type for Foundry hub.')
+param foundryHubIdentityType string = 'SystemAssigned'
+
+@description('Managed identity type for Foundry project.')
+param foundryProjectIdentityType string = 'SystemAssigned'
+
 resource foundryHub 'Microsoft.CognitiveServices/accounts@2025-04-01-preview' = {
   name: foundryHubName
   location: location
-  kind: 'AIServices'
+  kind: foundryKind
   identity: {
-    type: 'SystemAssigned'
+    type: foundryHubIdentityType
   }
   sku: {
     name: foundrySkuName
   }
   properties: {
     customSubDomainName: foundryHubName
-    publicNetworkAccess: 'Enabled'
-    disableLocalAuth: false
-    allowProjectManagement: true
+    publicNetworkAccess: foundryPublicNetworkAccess
+    disableLocalAuth: foundryDisableLocalAuth
+    allowProjectManagement: foundryAllowProjectManagement
   }
 }
 
@@ -36,7 +54,7 @@ resource foundryProject 'Microsoft.CognitiveServices/accounts/projects@2025-04-0
   name: foundryProjectName
   location: location
   identity: {
-    type: 'SystemAssigned'
+    type: foundryProjectIdentityType
   }
   properties: {
   }

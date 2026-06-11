@@ -1,16 +1,99 @@
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory = $true)][string]$ResourceGroup,
-    [Parameter(Mandatory = $true)][string]$FoundryHubName,
-    [Parameter(Mandatory = $true)][string]$FoundryProjectName,
+    [string]$ResourceGroup = "",
+    [string]$FoundryHubName = "",
+    [string]$FoundryProjectName = "",
     [string]$SubscriptionId = "",
     [string]$Ashley_Lab01UserPrincipalName = "",
     [string]$Robin_Lab01UserPrincipalName = "",
     [string]$Ryan_Lab01UserPrincipalName = "",
-    [string]$DefaultUserPassword = "ChangeM3Now!234"
+    [string]$DefaultUserPassword = "ChangeM3Now!234",
+    [string]$EnvFilePath = ""
 )
 
 $ErrorActionPreference = "Stop"
+$scriptDir = if ($PSScriptRoot) { $PSScriptRoot } elseif ($MyInvocation.MyCommand.Path) { Split-Path -Parent $MyInvocation.MyCommand.Path } else { (Get-Location).Path }
+
+function Load-DotEnv {
+    param([Parameter(Mandatory = $true)][string]$Path)
+
+    if (-not (Test-Path -LiteralPath $Path)) {
+        return
+    }
+
+    Get-Content -LiteralPath $Path | ForEach-Object {
+        $line = $_.Trim()
+        if ([string]::IsNullOrWhiteSpace($line) -or $line.StartsWith("#")) {
+            return
+        }
+
+        $delimiterIndex = $line.IndexOf("=")
+        if ($delimiterIndex -lt 1) {
+            return
+        }
+
+        $key = $line.Substring(0, $delimiterIndex).Trim()
+        $value = $line.Substring($delimiterIndex + 1).Trim()
+
+        if (($value.StartsWith('"') -and $value.EndsWith('"')) -or ($value.StartsWith("'") -and $value.EndsWith("'"))) {
+            $value = $value.Substring(1, $value.Length - 2)
+        }
+
+        Set-Item -Path "Env:$key" -Value $value
+    }
+}
+
+function Get-EnvValueOrDefault {
+    param(
+        [Parameter(Mandatory = $true)][string]$Name,
+        [Parameter(Mandatory = $true)][string]$DefaultValue
+    )
+
+    $value = [Environment]::GetEnvironmentVariable($Name)
+    if ([string]::IsNullOrWhiteSpace($value)) {
+        return $DefaultValue
+    }
+
+    return $value.Trim()
+}
+
+$effectiveEnvPath = if ([string]::IsNullOrWhiteSpace($EnvFilePath)) {
+    Join-Path $scriptDir ".env"
+} elseif ([System.IO.Path]::IsPathRooted($EnvFilePath)) {
+    $EnvFilePath
+} else {
+    Join-Path $scriptDir $EnvFilePath
+}
+Load-DotEnv -Path $effectiveEnvPath
+
+if (-not $PSBoundParameters.ContainsKey("ResourceGroup")) {
+    $ResourceGroup = Get-EnvValueOrDefault -Name "TARGET_RESOURCE_GROUP" -DefaultValue $ResourceGroup
+}
+if (-not $PSBoundParameters.ContainsKey("FoundryHubName")) {
+    $FoundryHubName = Get-EnvValueOrDefault -Name "FOUNDRY_HUB_NAME" -DefaultValue $FoundryHubName
+}
+if (-not $PSBoundParameters.ContainsKey("FoundryProjectName")) {
+    $FoundryProjectName = Get-EnvValueOrDefault -Name "FOUNDRY_PROJECT_NAME" -DefaultValue $FoundryProjectName
+}
+if (-not $PSBoundParameters.ContainsKey("SubscriptionId")) {
+    $SubscriptionId = Get-EnvValueOrDefault -Name "TARGET_SUBSCRIPTION_ID" -DefaultValue $SubscriptionId
+}
+if (-not $PSBoundParameters.ContainsKey("Ashley_Lab01UserPrincipalName")) {
+    $Ashley_Lab01UserPrincipalName = Get-EnvValueOrDefault -Name "ASHLEY_LAB01_USER_PRINCIPAL_NAME" -DefaultValue $Ashley_Lab01UserPrincipalName
+}
+if (-not $PSBoundParameters.ContainsKey("Robin_Lab01UserPrincipalName")) {
+    $Robin_Lab01UserPrincipalName = Get-EnvValueOrDefault -Name "ROBIN_LAB01_USER_PRINCIPAL_NAME" -DefaultValue $Robin_Lab01UserPrincipalName
+}
+if (-not $PSBoundParameters.ContainsKey("Ryan_Lab01UserPrincipalName")) {
+    $Ryan_Lab01UserPrincipalName = Get-EnvValueOrDefault -Name "RYAN_LAB01_USER_PRINCIPAL_NAME" -DefaultValue $Ryan_Lab01UserPrincipalName
+}
+if (-not $PSBoundParameters.ContainsKey("DefaultUserPassword")) {
+    $DefaultUserPassword = Get-EnvValueOrDefault -Name "DEFAULT_USER_PASSWORD" -DefaultValue $DefaultUserPassword
+}
+
+if ([string]::IsNullOrWhiteSpace($ResourceGroup)) { throw "ResourceGroup is required. Pass -ResourceGroup or set TARGET_RESOURCE_GROUP in .env." }
+if ([string]::IsNullOrWhiteSpace($FoundryHubName)) { throw "FoundryHubName is required. Pass -FoundryHubName or set FOUNDRY_HUB_NAME in .env." }
+if ([string]::IsNullOrWhiteSpace($FoundryProjectName)) { throw "FoundryProjectName is required. Pass -FoundryProjectName or set FOUNDRY_PROJECT_NAME in .env." }
 
 function Require-AzCli {
     if (-not (Get-Command az -ErrorAction SilentlyContinue)) {
@@ -360,14 +443,23 @@ if ([string]::IsNullOrWhiteSpace($Ryan_Lab01UserPrincipalName)) {
     $Ryan_Lab01UserPrincipalName = "Ryan_Lab01@$defaultDomain"
 }
 
+$AshleyDisplayName = Get-EnvValueOrDefault -Name "ASHLEY_LAB01_DISPLAY_NAME" -DefaultValue "Ashley_Lab01"
+$RobinDisplayName = Get-EnvValueOrDefault -Name "ROBIN_LAB01_DISPLAY_NAME" -DefaultValue "Robin_Lab01"
+$RyanDisplayName = Get-EnvValueOrDefault -Name "RYAN_LAB01_DISPLAY_NAME" -DefaultValue "Ryan_Lab01"
+$AshleyJobTitle = Get-EnvValueOrDefault -Name "ASHLEY_LAB01_JOB_TITLE" -DefaultValue "Store Manager"
+$RobinJobTitle = Get-EnvValueOrDefault -Name "ROBIN_LAB01_JOB_TITLE" -DefaultValue "Store Associate"
+$RyanJobTitle = Get-EnvValueOrDefault -Name "RYAN_LAB01_JOB_TITLE" -DefaultValue "Store Associate"
+$ManagerRoleName = Get-EnvValueOrDefault -Name "FOUNDRY_MANAGER_ROLE_NAME" -DefaultValue "Foundry Project Manager"
+$UserRoleName = Get-EnvValueOrDefault -Name "FOUNDRY_USER_ROLE_NAME" -DefaultValue "Foundry User"
+
 Write-Host "Creating Foundry users with the following UPNs:" -ForegroundColor Cyan
 Write-Host "  Ashley_Lab01 UPN       : $Ashley_Lab01UserPrincipalName"
 Write-Host "  Robin_Lab01 UPN        : $Robin_Lab01UserPrincipalName"
 Write-Host "  Ryan_Lab01 UPN         : $Ryan_Lab01UserPrincipalName"
 
-Ensure-EntraUser -UserPrincipalName $Ashley_Lab01UserPrincipalName -DisplayName "Ashley_Lab01" -JobTitle "Store Manager" -Password $DefaultUserPassword
-Ensure-EntraUser -UserPrincipalName $Robin_Lab01UserPrincipalName -DisplayName "Robin_Lab01" -JobTitle "Store Associate" -Password $DefaultUserPassword
-Ensure-EntraUser -UserPrincipalName $Ryan_Lab01UserPrincipalName -DisplayName "Ryan_Lab01" -JobTitle "Store Associate" -Password $DefaultUserPassword
+Ensure-EntraUser -UserPrincipalName $Ashley_Lab01UserPrincipalName -DisplayName $AshleyDisplayName -JobTitle $AshleyJobTitle -Password $DefaultUserPassword
+Ensure-EntraUser -UserPrincipalName $Robin_Lab01UserPrincipalName -DisplayName $RobinDisplayName -JobTitle $RobinJobTitle -Password $DefaultUserPassword
+Ensure-EntraUser -UserPrincipalName $Ryan_Lab01UserPrincipalName -DisplayName $RyanDisplayName -JobTitle $RyanJobTitle -Password $DefaultUserPassword
 
 Set-EntraManager -UserPrincipalName $Robin_Lab01UserPrincipalName -ManagerUserPrincipalName $Ashley_Lab01UserPrincipalName
 Set-EntraManager -UserPrincipalName $Ryan_Lab01UserPrincipalName -ManagerUserPrincipalName $Ashley_Lab01UserPrincipalName
@@ -375,13 +467,13 @@ Set-EntraManager -UserPrincipalName $Ryan_Lab01UserPrincipalName -ManagerUserPri
 $hubScope = "/subscriptions/$SubscriptionId/resourceGroups/$ResourceGroup/providers/Microsoft.CognitiveServices/accounts/$FoundryHubName"
 $projectScope = "$hubScope/projects/$FoundryProjectName"
 
-Ensure-RoleAssignment -Assignee $Ashley_Lab01UserPrincipalName -RoleName "Foundry Project Manager" -Scope $hubScope
-Ensure-RoleAssignment -Assignee $Ashley_Lab01UserPrincipalName -RoleName "Foundry Project Manager" -Scope $projectScope
+Ensure-RoleAssignment -Assignee $Ashley_Lab01UserPrincipalName -RoleName $ManagerRoleName -Scope $hubScope
+Ensure-RoleAssignment -Assignee $Ashley_Lab01UserPrincipalName -RoleName $ManagerRoleName -Scope $projectScope
 
-Ensure-RoleAssignment -Assignee $Robin_Lab01UserPrincipalName -RoleName "Foundry User" -Scope $hubScope
-Ensure-RoleAssignment -Assignee $Robin_Lab01UserPrincipalName -RoleName "Foundry User" -Scope $projectScope
+Ensure-RoleAssignment -Assignee $Robin_Lab01UserPrincipalName -RoleName $UserRoleName -Scope $hubScope
+Ensure-RoleAssignment -Assignee $Robin_Lab01UserPrincipalName -RoleName $UserRoleName -Scope $projectScope
 
-Ensure-RoleAssignment -Assignee $Ryan_Lab01UserPrincipalName -RoleName "Foundry User" -Scope $hubScope
-Ensure-RoleAssignment -Assignee $Ryan_Lab01UserPrincipalName -RoleName "Foundry User" -Scope $projectScope
+Ensure-RoleAssignment -Assignee $Ryan_Lab01UserPrincipalName -RoleName $UserRoleName -Scope $hubScope
+Ensure-RoleAssignment -Assignee $Ryan_Lab01UserPrincipalName -RoleName $UserRoleName -Scope $projectScope
 
 Write-Host "[OK] Foundry user provisioning completed." -ForegroundColor Green

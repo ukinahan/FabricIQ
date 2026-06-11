@@ -9,6 +9,9 @@ param capacityLocation string
 @description('Fabric capacity SKU name (for example: F2, F4, F8).')
 param skuName string = 'F2'
 
+@description('Fabric capacity SKU tier (typically Fabric).')
+param skuTier string = 'Fabric'
+
 @description('UPNs/object IDs to assign as Fabric capacity administrators.')
 param administrators array = []
 
@@ -17,7 +20,7 @@ resource fabricCapacity 'Microsoft.Fabric/capacities@2023-11-01' = {
   location: capacityLocation
   sku: {
     name: skuName
-    tier: 'Fabric'
+    tier: skuTier
   }
   properties: {
     administration: {

@@ -23,6 +23,21 @@ The setup workflow performs the following operations:
 
 ---
 
+# Quick Note on `.env` vs `.env.example`
+
+- `.env.example` is a template file checked into source control. It shows all supported keys and safe defaults/placeholders.
+- `.env` is your local runtime config file. `setup.ps1` reads this file at execution time.
+- Copy once, then edit:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+- Required values are the `BLOB_*` URLs.
+- Other keys are optional tuning values (location/SKU, capacity template file, output paths, blob patterns, retry settings).
+
+---
+
 # Local Machine Setup (PowerShell)
 
 This section explains the complete process for running the setup from a local Windows machine using PowerShell.

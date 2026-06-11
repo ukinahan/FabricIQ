@@ -59,6 +59,26 @@ function Get-OptionalEnvValue {
     return $value.Trim()
 }
 
+function Get-OptionalEnvInt {
+    param(
+        [Parameter(Mandatory = $true)][string]$Name,
+        [Parameter(Mandatory = $true)][int]$DefaultValue
+    )
+
+    $value = Get-OptionalEnvValue -Name $Name
+    if ([string]::IsNullOrWhiteSpace($value)) {
+        return $DefaultValue
+    }
+
+    $parsed = 0
+    if (-not [int]::TryParse($value, [ref]$parsed)) {
+        Write-Host "Invalid integer in .env for '$Name': '$value'. Using default $DefaultValue." -ForegroundColor Yellow
+        return $DefaultValue
+    }
+
+    return $parsed
+}
+
 function Get-OptionalEnvArray {
     param([Parameter(Mandatory = $true)][string]$Name)
 
@@ -78,12 +98,18 @@ function Get-SetupConfiguration {
     return @{
         DefaultLocation = Get-OptionalEnvValue -Name "DEFAULT_LOCATION"
         DefaultSku = Get-OptionalEnvValue -Name "DEFAULT_SKU"
+        CapacitySkuTier = Get-OptionalEnvValue -Name "FABRIC_CAPACITY_SKU_TIER"
         CapacityLocation = Get-OptionalEnvValue -Name "FABRIC_CAPACITY_LOCATION"
         CapacitySku = Get-OptionalEnvValue -Name "FABRIC_CAPACITY_SKU"
         CapacityNamePrefix = Get-OptionalEnvValue -Name "FABRIC_CAPACITY_NAME_PREFIX"
         CapacityAdministrators = Get-OptionalEnvArray -Name "FABRIC_CAPACITY_ADMINISTRATORS"
+        CapacityTemplateFile = Get-OptionalEnvValue -Name "FABRIC_CAPACITY_TEMPLATE_FILE"
         NotebookOutputPath = Get-OptionalEnvValue -Name "NOTEBOOK_OUTPUT_PATH"
         OntologyOutputPath = Get-OptionalEnvValue -Name "ONTOLOGY_OUTPUT_PATH"
+        NotebookBlobPattern = Get-OptionalEnvValue -Name "NOTEBOOK_BLOB_PATTERN"
+        OntologyBlobPattern = Get-OptionalEnvValue -Name "ONTOLOGY_BLOB_PATTERN"
+        DownloadRetryCount = Get-OptionalEnvInt -Name "ASSET_DOWNLOAD_RETRY_COUNT" -DefaultValue 3
+        DownloadRetryDelaySeconds = Get-OptionalEnvInt -Name "ASSET_DOWNLOAD_RETRY_DELAY_SECONDS" -DefaultValue 2
         UrlMap = @{
             "Notebook/Create Ontology from Package.ipynb" = Get-RequiredEnvValue -Name "BLOB_NOTEBOOK_CREATE_ONTOLOGY_FROM_PACKAGE"
             "Notebook/Generate Ontology Data.ipynb" = Get-RequiredEnvValue -Name "BLOB_NOTEBOOK_GENERATE_ONTOLOGY_DATA"
@@ -319,7 +345,7 @@ function Deploy-FabricCapacity {
     $sku = if ($Config.CapacitySku) { $Config.CapacitySku } else { $DefaultSkuName }
     Write-Host "Using default SKU: $sku" -ForegroundColor Green
 
-    $capacityLocation = if ($Config.CapacityLocation) { $Config.CapacityLocation } else { "eastus2" }
+    $capacityLocation = if ($Config.CapacityLocation) { $Config.CapacityLocation } else { $ResourceGroupLocation }
     Write-Host "Using default capacity location: $capacityLocation" -ForegroundColor Green
 
     $prefixSource = if ($Config.CapacityNamePrefix) { $Config.CapacityNamePrefix } else { ($ResourceGroupName -replace '^rg-', '') }
@@ -332,7 +358,8 @@ function Deploy-FabricCapacity {
     }
     $adminMembers = if ($Config.CapacityAdministrators.Count -gt 0) { $Config.CapacityAdministrators } else { @($upn) }
 
-    $templateFile = Join-Path $PSScriptRoot "fabric-capacity.bicep"
+    $templateFileName = if ($Config.CapacityTemplateFile) { $Config.CapacityTemplateFile } else { "fabric-capacity.bicep" }
+    $templateFile = if ([System.IO.Path]::IsPathRooted($templateFileName)) { $templateFileName } else { Join-Path $PSScriptRoot $templateFileName }
     if (-not (Test-Path $templateFile)) {
         throw "Missing template file: $templateFile"
     }
@@ -349,6 +376,7 @@ function Deploy-FabricCapacity {
                 capacityName = @{ value = $capacityName }
                 capacityLocation = @{ value = $capacityLocation }
                 skuName = @{ value = $sku }
+                skuTier = @{ value = (if ($Config.CapacitySkuTier) { $Config.CapacitySkuTier } else { "Fabric" }) }
                 administrators = @{ value = $adminMembers }
             }
         }
@@ -408,6 +436,10 @@ function Download-LabAssets {
     $urlMap = $Config.UrlMap
     $notebookPath = if ($Config.NotebookOutputPath) { $Config.NotebookOutputPath } else { "C:\FabricIQLab\Notebooks" }
     $ontologyPath = if ($Config.OntologyOutputPath) { $Config.OntologyOutputPath } else { "C:\FabricIQLab\Ontology" }
+    $notebookPattern = if ($Config.NotebookBlobPattern) { $Config.NotebookBlobPattern } else { "Notebook/*" }
+    $ontologyPattern = if ($Config.OntologyBlobPattern) { $Config.OntologyBlobPattern } else { "Ontology/*" }
+    $maxAttempts = if ($Config.DownloadRetryCount -gt 0) { $Config.DownloadRetryCount } else { 3 }
+    $retryDelaySeconds = if ($Config.DownloadRetryDelaySeconds -ge 0) { $Config.DownloadRetryDelaySeconds } else { 2 }
 
     New-Item -ItemType Directory -Path $notebookPath -Force | Out-Null
 
@@ -418,7 +450,6 @@ function Download-LabAssets {
             [string] $Label
         )
 
-        $maxAttempts = 3
         for ($attempt = 1; $attempt -le $maxAttempts; $attempt++) {
             try {
                 Invoke-WebRequest -Uri $Uri -OutFile $OutFile -UseBasicParsing -ErrorAction Stop | Out-Null
@@ -428,12 +459,12 @@ function Download-LabAssets {
                 if ($attempt -eq $maxAttempts) {
                     throw "Failed to download '$Label' after $maxAttempts attempts.`nDetails: $($_.Exception.Message)"
                 }
-                Start-Sleep -Seconds 2
+                Start-Sleep -Seconds $retryDelaySeconds
             }
         }
     }
 
-    $urlMap.Keys | Where-Object { $_ -like "Notebook/*" } | ForEach-Object {
+    $urlMap.Keys | Where-Object { $_ -like $notebookPattern } | ForEach-Object {
         $name = Split-Path $_ -Leaf
         $blobUrl = $urlMap[$_]
         $blobUrl = $blobUrl -replace ' ', '%20'
@@ -442,7 +473,7 @@ function Download-LabAssets {
 
     New-Item -ItemType Directory -Path $ontologyPath -Force | Out-Null
 
-    $urlMap.Keys | Where-Object { $_ -like "Ontology/*" } | ForEach-Object {
+    $urlMap.Keys | Where-Object { $_ -like $ontologyPattern } | ForEach-Object {
         $name = Split-Path $_ -Leaf
         $blobUrl = $urlMap[$_]
         $blobUrl = $blobUrl -replace ' ', '%20'

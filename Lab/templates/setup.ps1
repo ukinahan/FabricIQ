@@ -1,3 +1,9 @@
+param(
+    [string]$EnvFilePath = "",
+    [string]$NotebookPath = "",
+    [string]$OntologyPath = ""
+)
+
 function Load-DotEnv {
     param([Parameter(Mandatory = $true)][string]$Path)
 
@@ -38,6 +44,20 @@ function Get-RequiredEnv {
     return $value
 }
 
+function Get-EnvValueOrDefault {
+    param(
+        [Parameter(Mandatory = $true)][string]$Name,
+        [Parameter(Mandatory = $true)][string]$DefaultValue
+    )
+
+    $value = [Environment]::GetEnvironmentVariable($Name)
+    if ([string]::IsNullOrWhiteSpace($value)) {
+        return $DefaultValue
+    }
+
+    return $value
+}
+
 function Download-Blobs {
     param(
         [Parameter(Mandatory = $true)][hashtable]$Map,
@@ -60,8 +80,30 @@ function Download-Blobs {
     }
 }
 
-$envPath = Join-Path $PSScriptRoot ".env"
+$envPath = if ([string]::IsNullOrWhiteSpace($EnvFilePath)) {
+    Join-Path $PSScriptRoot ".env"
+} elseif ([System.IO.Path]::IsPathRooted($EnvFilePath)) {
+    $EnvFilePath
+} else {
+    Join-Path $PSScriptRoot $EnvFilePath
+}
+
 Load-DotEnv -Path $envPath
+
+$NotebookBlobPattern = Get-EnvValueOrDefault -Name "NOTEBOOK_BLOB_PATTERN" -DefaultValue "Notebook/*"
+$OntologyBlobPattern = Get-EnvValueOrDefault -Name "ONTOLOGY_BLOB_PATTERN" -DefaultValue "Ontology/*"
+
+$NotebookDestination = if (-not [string]::IsNullOrWhiteSpace($NotebookPath)) {
+    $NotebookPath
+} else {
+    Get-EnvValueOrDefault -Name "NOTEBOOK_LOCAL_PATH" -DefaultValue "C:\FabricIQLab\Notebooks"
+}
+
+$OntologyDestination = if (-not [string]::IsNullOrWhiteSpace($OntologyPath)) {
+    $OntologyPath
+} else {
+    Get-EnvValueOrDefault -Name "ONTOLOGY_LOCAL_PATH" -DefaultValue "C:\FabricIQLab\Ontology"
+}
 
 $UrlMap = @{
     "Notebook/Create Ontology from Package.ipynb" = Get-RequiredEnv "BLOB_NOTEBOOK_CREATE_ONTOLOGY_FROM_PACKAGE"
@@ -71,5 +113,5 @@ $UrlMap = @{
     "Ontology/Zava Black Friday Return Policy.docx" = Get-RequiredEnv "BLOB_ONTOLOGY_ZAVA_RETURN_POLICY_DOCX"
 }
 
-Download-Blobs -Map $UrlMap -Pattern "Notebook/*" -Destination "C:\FabricIQLab\Notebooks"
-Download-Blobs -Map $UrlMap -Pattern "Ontology/*" -Destination "C:\FabricIQLab\Ontology"
+Download-Blobs -Map $UrlMap -Pattern $NotebookBlobPattern -Destination $NotebookDestination
+Download-Blobs -Map $UrlMap -Pattern $OntologyBlobPattern -Destination $OntologyDestination

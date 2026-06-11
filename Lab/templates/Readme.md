@@ -17,6 +17,21 @@ When you run `setup.ps1`, it automates the full FoundryIQ lab setup:
 7. Downloads lab notebook and ontology files to local `C:\FabricIQLab\...`.
 8. Checks indexer status and prints a summary.
 
+## `.env` and `.env.example`
+
+- `.env.example` is the template/reference file committed in source control.
+- `.env` is the runtime configuration file used by `setup.ps1`.
+- By default, `setup.ps1` expects `.env` in this same folder (`Lab/templates/.env`).
+
+Create `.env` from template:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Then set required `BLOB_*` values.
+All other keys in `.env` are optional tuning parameters with defaults (paths, names, API versions, etc.).
+
 ### Azure resources created/configured by the script
 
 - Azure Resource Group (new or existing one selected)

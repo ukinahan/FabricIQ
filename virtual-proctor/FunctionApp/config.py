@@ -1,0 +1,35 @@
+import os
+from dotenv import load_dotenv
+
+load_dotenv('.env')
+
+CHAT_HISTORY_LIMIT = 20
+
+EXPECTED_BEARER_TOKEN_LAB_USE = os.getenv("EXPECTED_BEARER_TOKEN_LAB_USE")
+EXPECTED_BEARER_TOKEN_TEST_USE = os.getenv("EXPECTED_BEARER_TOKEN_TEST_USE")
+
+ALLOWED_LAB_IDS = os.getenv("ALLOWED_LAB_IDS")
+ALLOWED_LAB_ID = os.getenv("ALLOWED_LAB_ID")
+
+AZURE_OPENAI_ENDPOINT = os.environ["AZURE_OPENAI_ENDPOINT"]
+AZURE_OPENAI_KEY = os.environ["AZURE_OPENAI_KEY"]
+CHAT_DEPLOYMENT = os.getenv("CHAT_DEPLOYMENT", "gpt-4o-mini")
+
+STORAGE_CONNECTION_STRING = os.getenv("STORAGE_CONNECTION_STRING")
+BLOB_CONTAINER_NAME = os.getenv("BLOB_CONTAINER_NAME")
+
+AZURE_CODEX_ENDPOINT = os.getenv("AZURE_CODEX_ENDPOINT", "https://aoai-deployments.openai.azure.com")
+AZURE_CODEX_API_KEY = os.getenv("AZURE_CODEX_API_KEY", os.environ.get("AZURE_OPENAI_KEY"))
+CODEX_DEPLOYMENT = os.getenv("CODEX_DEPLOYMENT", "gpt-5.3-codex")
+CODEX_API_VERSION = "2025-04-01-preview"
+
+GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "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")
+GITHUB_OWNER = os.getenv("GITHUB_OWNER", "TechExperiences")
+GITHUB_REPO = os.getenv("GITHUB_REPO", "Microsoft-Fabric-and-Foundry-IQ-v2")
+GITHUB_BRANCH = os.getenv("GITHUB_BRANCH", "main")
+COMBINED_OUTPUT_FILE = "combined_output.txt"
+
+COSMOS_ENDPOINT = os.getenv("COSMOS_ENDPOINT")
+COSMOS_KEY = os.getenv("COSMOS_KEY")
+COSMOS_DATABASE_NAME = os.getenv("COSMOS_DATABASE_NAME", "labproctor-db")
+COSMOS_CHAT_CONTAINER_NAME = os.getenv("COSMOS_CHAT_CONTAINER_NAME", "chat-items")
